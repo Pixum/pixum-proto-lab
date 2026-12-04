@@ -185,6 +185,34 @@ importers:
 
   .: {}
 
+  projects/design-system-showcase:
+    dependencies:
+      '@pixum/design-system':
+        specifier: workspace:*
+        version: link:../../shared/design-system
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.3)
+      '@vitejs/plugin-react':
+        specifier: ^6.3.1
+        version: 6.3.1(vite@8.4.1)
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vite:
+        specifier: ^8.4.1
+        version: 8.4.1
+
   projects/new-project-template:
     dependencies:
       '@pixum/design-system':
@@ -218,6 +246,13 @@ importers:
       material-symbols:
         specifier: ^0.49.0
         version: 0.49.0
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.3)
       react:
         specifier: ^19.0.0
         version: 19.3.1

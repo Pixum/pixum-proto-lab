@@ -8,14 +8,14 @@
 
   /* Border radius */
   --border-radius-none: 0;
-  --border-radius-3xs: 4px;
-  --border-radius-2xs: 8px;
-  --border-radius-xs: 12px;
-  --border-radius-sm: 16px;
-  --border-radius-md: 24px;
-  --border-radius-lg: 28px;
-  --border-radius-xl: 32px;
-  --border-radius-2xl: 48px;
-  --border-radius-3xl: 64px;
+  --border-radius-3xs: 2px;
+  --border-radius-2xs: 4px;
+  --border-radius-xs: 8px;
+  --border-radius-sm: 12px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 20px;
+  --border-radius-xl: 24px;
+  --border-radius-2xl: 32px;
+  --border-radius-3xl: 48px;
   --border-radius-full: 999px;
 }

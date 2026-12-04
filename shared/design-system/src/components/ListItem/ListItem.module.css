@@ -1,0 +1,87 @@
+/* List item, from the Figma "List Item" (Is selected = false / true). Picks one option, usually closing the page after.
+   Figma defines no hover or pressed state. Figma strokes are inside the box, so the padding shrinks by the border. */
+
+.item {
+  --bw: var(--border-width-medium);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: calc(8px - var(--bw)) calc(16px - var(--bw)) calc(8px - var(--bw)) calc(8px - var(--bw));
+  border: var(--bw) solid transparent;
+  border-radius: var(--border-radius-lg);
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.item:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: 2px;
+}
+.selected {
+  border-color: var(--color-primary-fixed);
+  background-color: var(--color-surface-container);
+}
+
+.icon {
+  display: flex;
+  flex: none;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  margin: 2px 0;
+  padding: 8px;
+  border-radius: var(--border-radius-sm);
+  background-color: var(--color-surface-container-high);
+  color: var(--color-primary);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 0 8px 8px;
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.title {
+  color: var(--color-on-surface);
+  font-family: var(--text-subheadline-font-family);
+  font-weight: var(--text-subheadline-font-weight);
+  font-size: var(--text-subheadline-font-size);
+  line-height: var(--text-subheadline-line-height);
+  letter-spacing: var(--text-subheadline-letter-spacing);
+}
+.selected .title {
+  color: var(--color-on-primary-container);
+}
+.meta {
+  color: var(--color-on-surface-variant);
+  font-family: var(--text-footnote-font-family);
+  font-weight: var(--text-footnote-font-weight);
+  font-size: var(--text-footnote-font-size);
+  line-height: var(--text-footnote-line-height);
+  letter-spacing: var(--text-footnote-letter-spacing);
+}
+
+.check {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  width: 32px;
+  height: 40px;
+  color: var(--color-primary-fixed);
+}

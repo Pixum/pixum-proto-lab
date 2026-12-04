@@ -1,0 +1,170 @@
+/* Bottom sheet, from the Figma "modal-bottom-sheet" and "interactive-bottom-sheet" (+ ".bottom sheet header", ".drawer-tipp").
+   Width is 100%, max 640px (Figma: 392px prototype width). Figma defines no hover or pressed state. */
+
+.sheet {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.handle {
+  width: 40px;
+  height: 6px;
+  margin: 12px 0;
+  border-radius: 10px;
+  background-color: var(--color-outline);
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  box-sizing: border-box;
+}
+.titles {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.title {
+  margin: 0;
+  color: var(--color-on-surface);
+  font-family: var(--text-headline-font-family);
+  font-weight: var(--text-headline-font-weight);
+  font-size: var(--text-headline-font-size);
+  line-height: var(--text-headline-line-height);
+  letter-spacing: var(--text-headline-letter-spacing);
+  overflow-wrap: anywhere;
+}
+.description {
+  margin: 0;
+  color: var(--color-on-surface-variant);
+  font-family: var(--text-callout-font-family);
+  font-weight: var(--text-callout-font-weight);
+  font-size: var(--text-callout-font-size);
+  line-height: var(--text-callout-line-height);
+  letter-spacing: var(--text-callout-letter-spacing);
+}
+
+/* Modal: white, rounded top, elevated. The handle row is 6 + 24px, the content has 16px side padding. */
+.modal {
+  position: relative;
+  border-radius: var(--border-radius-2xl) var(--border-radius-2xl) 0 0;
+  background-color: var(--color-surface);
+  box-shadow: var(--elevation-3);
+}
+.modal .header {
+  padding: 0 16px;
+}
+.modal .handle {
+  margin-bottom: 8px;
+}
+.modal .titleRow {
+  padding: 0 8px;
+}
+.modal .content {
+  padding: 16px 16px 24px;
+}
+/* Without a header text the content sits right under the handle */
+.modal .content:first-child {
+  padding-top: 0;
+}
+
+/* Interactive: slides inside the screen (nearest positioned parent). 90% tall, 40/90 of it down at half, 0 at full. */
+.interactive {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  height: 90%;
+  container-type: size; /* cqh below = 1% of the sheet's height */
+  transform: translateY(0);
+  transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s;
+}
+.interactive.half {
+  transform: translateY(44.4444%);
+}
+.interactive.closed {
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s 300ms;
+}
+.interactive.dragging {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .interactive,
+  .interactive.closed {
+    transition: none;
+  }
+}
+
+/* The drag area: the whole row above the title, 12px above and below the visible handle */
+.grip {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.grip:active {
+  cursor: grabbing;
+}
+.grip:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: -2px;
+}
+
+/* Interactive: same blue as the screen below, hairline above and below the header, 360px content column
+   inside a 16px gutter (Figma: 392px wide). */
+.interactive {
+  background-color: var(--color-surface-container);
+}
+.interactive .header {
+  flex: none;
+  padding: 0 16px 4px;
+  border-top: var(--border-width-hairline) solid var(--color-outline);
+  border-bottom: var(--border-width-hairline) solid var(--color-outline);
+  background-color: var(--color-surface-container);
+}
+.interactive .header > :not(.grip) {
+  width: 100%;
+  max-width: 360px;
+}
+.interactive .headerContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 4px;
+}
+.interactive .titles {
+  padding: 8px 0;
+}
+.interactive .content {
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  width: 100%;
+  max-width: 392px;
+  margin: 0 auto;
+  padding: 24px 16px 32px;
+}
+/* At half the lower part is off screen, so keep the end of the content above the bottom edge */
+.interactive.half .content {
+  padding-bottom: calc(32px + 44.4444cqh);
+}

@@ -1,0 +1,121 @@
+/* Toast, from the Figma "Toast" (Variant Neutral, Success, Error). Figma defines no hover or pressed state and no animation.
+   Width is 100%, so the container sets it (Figma: 360px). */
+
+.toast {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 4px;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--elevation-2);
+  background-color: var(--toast-bg);
+  color: var(--toast-text);
+}
+
+.neutral {
+  --toast-bg: var(--color-on-primary-fixed-dim);
+  --toast-text: var(--color-primary-fixed-dim);
+  --toast-icon: var(--color-primary-fixed);
+  --toast-icon-bg: var(--color-on-primary-fixed);
+  --toast-icon-bg-opacity: 0.5;
+}
+.success {
+  --toast-bg: var(--color-success-container);
+  --toast-text: var(--color-on-success-container);
+  --toast-icon: var(--color-success);
+  --toast-icon-bg: var(--color-on-success);
+  --toast-icon-bg-opacity: 1;
+}
+.error {
+  --toast-bg: var(--color-error-container);
+  --toast-text: var(--color-on-error-container);
+  --toast-icon: var(--color-error);
+  --toast-icon-bg: var(--color-on-error);
+  --toast-icon-bg-opacity: 0.5;
+}
+
+.icon {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  overflow: clip;
+  border-radius: var(--border-radius-sm);
+  color: var(--toast-icon);
+}
+.icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--toast-icon-bg);
+  opacity: var(--toast-icon-bg-opacity);
+}
+.icon > span {
+  position: relative;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 40px;
+  padding: 2px 0 2px 4px;
+}
+.title {
+  font-family: var(--text-subheadline-font-family);
+  font-weight: var(--text-subheadline-font-weight);
+  font-size: var(--text-subheadline-font-size);
+  line-height: var(--text-subheadline-line-height);
+  letter-spacing: var(--text-subheadline-letter-spacing);
+}
+.description {
+  font-family: var(--text-callout-font-family);
+  font-weight: var(--text-callout-font-weight);
+  font-size: var(--text-callout-font-size);
+  line-height: var(--text-callout-line-height);
+  letter-spacing: var(--text-callout-letter-spacing);
+}
+
+/* Text button. Blue in the neutral toast, the text color in the others (as in Figma). */
+.action {
+  margin: 0;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: var(--toast-action, var(--toast-text));
+  cursor: pointer;
+  font-family: var(--text-button-font-family);
+  font-weight: var(--text-button-font-weight);
+  font-size: var(--text-button-font-size);
+  line-height: var(--text-button-line-height);
+  letter-spacing: var(--text-button-letter-spacing);
+  -webkit-tap-highlight-color: transparent;
+}
+.neutral .action {
+  --toast-action: var(--color-primary-fixed);
+}
+.action:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+}
+
+.spacer {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+/* The 44px touch area sits in the top right corner. The extra class beats IconButton's own text color. */
+.toast .close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--toast-text);
+}

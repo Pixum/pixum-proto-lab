@@ -1,0 +1,157 @@
+/* Text field, from the Figma "Text field" component (variants default, pressed, rested, error, disabled).
+   Empty and not focused: the label sits inside the field (Figma "default"). Focused or filled: it moves above.
+   Focused = :focus-within. Figma defines no hover state. Width is 100%, so the container sets it (Figma: 360px).
+   Figma strokes are inside the box, so the padding shrinks by the border width to keep the 49px box height. */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+  color: var(--color-on-surface-variant);
+  font-family: var(--text-footnote-font-family);
+  font-weight: var(--text-footnote-font-weight);
+  font-size: var(--text-footnote-font-size);
+  line-height: var(--text-footnote-line-height);
+  letter-spacing: var(--text-footnote-letter-spacing);
+}
+
+.optional {
+  margin-left: auto;
+  font-family: var(--text-caption-font-family);
+  font-weight: var(--text-caption-font-weight);
+  font-size: var(--text-caption-font-size);
+  line-height: var(--text-caption-line-height);
+  letter-spacing: var(--text-caption-letter-spacing);
+}
+
+.box {
+  --bw: var(--border-width-hairline);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: calc(12px - var(--bw));
+  border: var(--bw) solid var(--color-outline);
+  border-radius: var(--border-radius-xs);
+  background-color: var(--color-surface-container);
+}
+
+.box:focus-within {
+  --bw: var(--border-width-thin);
+  border-color: var(--color-primary-fixed-dim);
+}
+
+.field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none; /* the box border is the focus indicator */
+  background: transparent;
+  color: var(--color-on-surface);
+  text-overflow: ellipsis;
+  font-family: var(--text-body-font-family);
+  font-weight: var(--text-body-font-weight);
+  font-size: var(--text-body-font-size);
+  line-height: var(--text-body-line-height);
+  letter-spacing: var(--text-body-letter-spacing);
+}
+
+/* The in-field label, only while the field is empty and not focused */
+.floating {
+  position: absolute;
+  inset: 0 0 0 4px;
+  display: none;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+  color: var(--color-on-surface-variant);
+  font-family: var(--text-body-font-family);
+  font-weight: var(--text-body-font-weight);
+  font-size: var(--text-body-font-size);
+  line-height: var(--text-body-line-height);
+  letter-spacing: var(--text-body-letter-spacing);
+}
+.input:placeholder-shown:not(:focus) ~ .floating {
+  display: flex;
+}
+/* The label above keeps its space but is hidden, so the field does not jump */
+.root:has(.input:placeholder-shown:not(:focus)) .label,
+.root:has(.input:placeholder-shown:not(:focus)) .label .optional {
+  color: transparent;
+}
+
+.icon,
+.toggle {
+  flex: none;
+  color: var(--color-on-surface-variant);
+}
+
+.toggle {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  border-radius: var(--border-radius-2xs);
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.toggle:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+}
+
+.message {
+  margin: 0;
+  padding: 0 4px;
+  color: var(--color-on-surface-variant);
+  font-family: var(--text-caption-font-family);
+  font-weight: var(--text-caption-font-weight);
+  font-size: var(--text-caption-font-size);
+  line-height: var(--text-caption-line-height);
+  letter-spacing: var(--text-caption-letter-spacing);
+}
+
+/* Error */
+.error .box {
+  --bw: var(--border-width-thin);
+  border-color: var(--color-error);
+  background-color: var(--color-error-container);
+}
+.error .label,
+.error .input,
+.error .floating,
+.error .message,
+.error .errorIcon {
+  color: var(--color-error);
+}
+.errorIcon {
+  flex: none;
+}
+
+/* Disabled */
+.disabled .box {
+  background-color: var(--color-surface);
+}
+.disabled .input {
+  color: var(--color-on-surface-variant);
+  -webkit-text-fill-color: var(--color-on-surface-variant); /* iOS dims disabled inputs otherwise */
+}

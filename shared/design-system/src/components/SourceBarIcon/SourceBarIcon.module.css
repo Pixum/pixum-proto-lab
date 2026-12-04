@@ -1,0 +1,51 @@
+/* Source bar item, from the Figma "sourceBarIcon" (Is active false / true).
+   Pressed = :active, focused = :focus-visible. Figma defines no hover state. */
+
+.item {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  box-sizing: border-box;
+  height: 58px;
+  margin: 0;
+  padding: 8px 4px 0;
+  border: 0;
+  background: none;
+  color: var(--color-on-surface);
+  font-family: var(--text-caption-font-family);
+  font-weight: var(--text-caption-font-weight);
+  font-size: var(--text-caption-font-size);
+  line-height: var(--text-caption-line-height);
+  letter-spacing: var(--text-caption-letter-spacing);
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: -2px;
+}
+
+.image {
+  display: block;
+  flex: none;
+}
+
+.active {
+  color: var(--color-primary);
+}
+
+/* "on-indicator" */
+.active::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+}

@@ -1,0 +1,95 @@
+/* Icon button, from the Figma "button-icon" component.
+   The button is the touch area (48 or 44px). The visible circle inside it is smaller for medium and small.
+   Pressed = :active, focused = :focus-visible. Figma defines no hover and no disabled state. */
+
+.button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: var(--border-radius-full);
+  color: var(--color-on-surface);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Focus: 2px ring around the whole touch area (Large: with an extra 2px gap, as in Figma) */
+.button:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: 0;
+}
+
+.circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: var(--border-radius-full);
+}
+
+/* Sizes: touch area, visible circle, icon */
+.large {
+  --icon-size: 24px;
+  width: 48px;
+  height: 48px;
+}
+.large .circle {
+  width: 48px;
+  height: 48px;
+}
+.large:focus-visible {
+  outline-offset: 2px;
+}
+
+.medium {
+  --icon-size: 20px;
+  width: 48px;
+  height: 48px;
+  padding: 6px;
+}
+.medium .circle {
+  width: 36px;
+  height: 36px;
+}
+
+.small {
+  --icon-size: 16px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+}
+.small .circle {
+  width: 24px;
+  height: 24px;
+}
+
+/* Border variants */
+.bordered .circle {
+  border: var(--border-width-hairline) solid var(--color-outline-variant);
+  background-color: var(--icon-button-bg, var(--color-surface-container));
+}
+.bordered:active .circle {
+  background-color: var(--color-surface-container-high);
+}
+.borderless:active .circle {
+  background-color: var(--color-surface-container);
+}
+
+/* Icon: decorative, sized by the button size */
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  font-size: var(--icon-size);
+}
+.icon :global(.material-symbols-rounded) {
+  font-size: inherit;
+}
