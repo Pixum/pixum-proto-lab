@@ -10,6 +10,9 @@
       "default": "./src/styles/index.css"
     }
   },
+  "bin": {
+    "pixum-icons": "./scripts/generate-icons.mjs"
+  },
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

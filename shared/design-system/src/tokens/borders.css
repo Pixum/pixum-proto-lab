@@ -1,0 +1,21 @@
+:root {
+  /* Border width */
+  --border-width-none: 0;
+  --border-width-hairline: 0.5px;
+  --border-width-thin: 1px;
+  --border-width-medium: 2px;
+  --border-width-thick: 4px;
+
+  /* Border radius */
+  --border-radius-none: 0;
+  --border-radius-3xs: 4px;
+  --border-radius-2xs: 8px;
+  --border-radius-xs: 12px;
+  --border-radius-sm: 16px;
+  --border-radius-md: 24px;
+  --border-radius-lg: 28px;
+  --border-radius-xl: 32px;
+  --border-radius-2xl: 48px;
+  --border-radius-3xl: 64px;
+  --border-radius-full: 999px;
+}
