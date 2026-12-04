@@ -1,0 +1,75 @@
+:root {
+  /* Font families, with fallbacks defined once */
+  --font-family-heading: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-family-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Titel 1 — "Headline large" */
+  --text-titel-1-font-family: var(--font-family-heading);
+  --text-titel-1-font-weight: 800;
+  --text-titel-1-font-size: 3rem;
+  --text-titel-1-line-height: 3.25rem;
+  --text-titel-1-letter-spacing: -0.075rem;
+
+  /* Titel 2 — "Headline medium" */
+  --text-titel-2-font-family: var(--font-family-heading);
+  --text-titel-2-font-weight: 800;
+  --text-titel-2-font-size: 2rem;
+  --text-titel-2-line-height: 2.25rem;
+  --text-titel-2-letter-spacing: -0.04rem;
+
+  /* Titel 3 — "Headline small" */
+  --text-titel-3-font-family: var(--font-family-heading);
+  --text-titel-3-font-weight: 800;
+  --text-titel-3-font-size: 1.5rem;
+  --text-titel-3-line-height: 1.875rem;
+  --text-titel-3-letter-spacing: -0.015rem;
+
+  /* Headline — "Titel large" */
+  --text-headline-font-family: var(--font-family-heading);
+  --text-headline-font-weight: 700;
+  --text-headline-font-size: 1.125rem;
+  --text-headline-line-height: 1.5rem;
+  --text-headline-letter-spacing: 0.009375rem;
+
+  /* Subheadline — "Titel medium" */
+  --text-subheadline-font-family: var(--font-family-heading);
+  --text-subheadline-font-weight: 600;
+  --text-subheadline-font-size: 1rem;
+  --text-subheadline-line-height: 1.4375rem;
+  --text-subheadline-letter-spacing: -0.00625rem;
+
+  /* Body — "Body large" */
+  --text-body-font-family: var(--font-family-body);
+  --text-body-font-weight: 400;
+  --text-body-font-size: 1rem;
+  --text-body-line-height: 1.5625rem;
+  --text-body-letter-spacing: 0.00625rem;
+
+  /* Callout — "Titel small" */
+  --text-callout-font-family: var(--font-family-body);
+  --text-callout-font-weight: 400;
+  --text-callout-font-size: 0.9375rem;
+  --text-callout-line-height: 1.3125rem;
+  --text-callout-letter-spacing: 0.01125rem;
+
+  /* Footnote — "Body medium" */
+  --text-footnote-font-family: var(--font-family-body);
+  --text-footnote-font-weight: 400;
+  --text-footnote-font-size: 0.8125rem;
+  --text-footnote-line-height: 1.1875rem;
+  --text-footnote-letter-spacing: 0.00625rem;
+
+  /* Caption — "Body small" */
+  --text-caption-font-family: var(--font-family-body);
+  --text-caption-font-weight: 400;
+  --text-caption-font-size: 0.75rem;
+  --text-caption-line-height: 1.125rem;
+  --text-caption-letter-spacing: 0.03rem;
+
+  /* Button — weight to be confirmed (Figma variable says Bold, label says SemiBold) */
+  --text-button-font-family: var(--font-family-body);
+  --text-button-font-weight: 700;
+  --text-button-font-size: 0.875rem;
+  --text-button-line-height: 1.25rem;
+  --text-button-letter-spacing: 0.015625rem;
+}

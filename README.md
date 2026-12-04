@@ -52,7 +52,9 @@ The template already does. For a project without it, add `"@pixum/design-system"
 import '@pixum/design-system/styles'
 ```
 
-To skip the design system, remove that dependency and the import.
+For icons, each project lists the Material Symbols it uses in `icons.json` and generates its own small font with `pnpm --filter <name> icons`. See the [design-system README](shared/design-system/README.md#icons).
+
+To skip the design system, remove that dependency and the imports.
 
 ## Deployment
 

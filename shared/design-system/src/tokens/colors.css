@@ -1,0 +1,121 @@
+:root {
+  /* Surface */
+  --color-surface: #ffffff;
+  --color-surface-container: #f3f9ff;
+  --color-surface-container-high: #dcefff;
+  --color-surface-container-highest: #c9e5ff;
+  --color-on-surface: #262433;
+  --color-on-surface-variant: #485262;
+
+  /* Outline */
+  --color-outline: #a6b0c1;
+  --color-outline-variant: #d3dceb;
+
+  /* Primary */
+  --color-primary: #1e5cff;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #dcefff;
+  --color-on-primary-container: #1540b2;
+
+  /* Secondary */
+  --color-secondary: #fcd441;
+  --color-on-secondary: #000000;
+  --color-secondary-container: #fff8cf;
+  --color-on-secondary-container: #613800;
+
+  /* Tertiary */
+  --color-tertiary: #e0335b;
+  --color-on-tertiary: #fff6f6;
+  --color-tertiary-container: #ffecee;
+  --color-on-tertiary-container: #82002a;
+
+  /* Fixed Primary */
+  --color-primary-fixed: #1e5cff;
+  --color-primary-fixed-dim: #1540b2;
+  --color-on-primary-fixed: #ffffff;
+  --color-on-primary-fixed-dim: #dcefff;
+
+  /* Inverse */
+  --color-inverse-surface: #262433;
+  --color-inverse-surface-container: #485262;
+  --color-inverse-on-surface: #ffffff;
+  --color-inverse-primary: #1e5cff;
+
+  /* Error */
+  --color-error: #de0000;
+  --color-on-error: #fff4f1;
+  --color-error-container: #ffe5e1;
+  --color-on-error-container: #6f0000;
+
+  /* Success */
+  --color-success: #008800;
+  --color-on-success: #f1f9f2;
+  --color-success-container: #dff2e2;
+  --color-on-success-container: #003601;
+
+  /* Solid */
+  --color-high-contrast: #000000;
+  --color-high-contrast-fixed: #000000;
+  --color-low-contrast: #ffffff;
+  --color-low-contrast-fixed: #ffffff;
+
+  /* Transparency */
+  --color-shadow: #0f0c1229;
+  --color-shadow-variant: rgb(38 36 51 / 8%); /* used by elevation; Dark value not provided yet */
+  --color-shadow-blue: rgb(30 92 255 / 8%); /* used by elevation; Dark value not provided yet */
+  --color-on-scrim: #ffffff;
+  --color-scrim: #0f0c1252;
+  --color-scrim-variant: #0f0c12a3;
+  --color-transparent: #ffffff00;
+  --color-transparent-86: #ffffffdb;
+}
+
+
+/* Dark mode: only tokens whose value differs from Light. Enable with <html data-theme="dark">. */
+:root[data-theme='dark'] {
+  /* Surface */
+  --color-surface: #121119;
+  --color-surface-container: #221f2e;
+  --color-surface-container-high: #2f3241;
+  --color-surface-container-highest: #485262;
+  --color-on-surface: #f5f9ff;
+  --color-on-surface-variant: #c1ccdc;
+
+  /* Outline */
+  --color-outline: #737d8d;
+  --color-outline-variant: #485262;
+
+  /* Primary */
+  --color-primary: #85b4ff;
+  --color-on-primary: #f3f9ff;
+  --color-primary-container: #0f2e7f;
+  --color-on-primary-container: #dcefff;
+
+  /* Inverse */
+  --color-inverse-surface: #c9e5ff;
+  --color-inverse-surface-container: #a8ceff;
+  --color-inverse-on-surface: #262433;
+
+  /* Error */
+  --color-error: #ffe5e1;
+  --color-on-error: #bd0000;
+  --color-error-container: #530302;
+  --color-on-error-container: #fdc7be;
+
+  /* Success */
+  --color-success: #dff2e2;
+  --color-on-success: #007d00;
+  --color-success-container: #003601;
+  --color-on-success-container: #bae2c0;
+
+  /* Solid */
+  --color-high-contrast: #ffffff;
+  --color-low-contrast: #000000;
+
+  /* Transparency */
+  --color-shadow: #00000080;
+  --color-scrim: #0f0c1285;
+  --color-scrim-variant: #0f0c12d6;
+  --color-transparent: #00000000;
+  --color-transparent-86: #121119db;
+}
