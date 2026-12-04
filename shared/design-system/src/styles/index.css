@@ -1,0 +1,2 @@
+/* Entry point for `@pixum/design-system/styles`. Tokens and base styles are added when the design system is configured. */
+@import 'material-symbols/outlined.css';
