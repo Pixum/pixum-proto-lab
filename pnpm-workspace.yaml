@@ -1,0 +1,7 @@
+packages:
+  - shared/*
+  - projects/*
+  # Legacy projects stay on npm with their own package-lock.json.
+  # They are not workspace members and never see shared/.
+  - '!projects/smart-select-prototype'
+  - '!projects/layouts-experimental'
