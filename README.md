@@ -7,6 +7,7 @@ pixum-proto-lab/
 ├── projects/
 │   ├── smart-select-prototype/   legacy, npm
 │   ├── layouts-experimental/     legacy, npm
+│   ├── design-system-showcase/   every design-system component and state, published like a project
 │   └── new-project-template/     template, pnpm, uses the shared design system
 ├── shared/
 │   └── design-system/            @pixum/design-system (foundation only, see its README)

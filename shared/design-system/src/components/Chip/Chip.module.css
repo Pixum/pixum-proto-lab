@@ -1,0 +1,60 @@
+/* Chip, from the Figma "chip" component. Pressed = none, hover = none, disabled = none: not defined in Figma.
+   Figma strokes sit inside the box, so horizontal padding is reduced by the border width
+   to keep the same outer width as in the design. */
+
+.chip {
+  --bw: var(--border-width-hairline);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: 4px;
+  height: 42px;
+  min-width: 48px;
+  margin: 0;
+  padding: 0 calc(12px - var(--bw));
+  border: var(--bw) solid var(--color-outline);
+  border-radius: var(--border-radius-xs);
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface);
+  cursor: pointer;
+  font-family: var(--text-callout-font-family);
+  font-weight: var(--text-callout-font-weight);
+  font-size: var(--text-callout-font-size);
+  line-height: var(--text-callout-line-height);
+  letter-spacing: var(--text-callout-letter-spacing);
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Focus: 2px ring with a 2px gap (Figma hard-codes #1E5CFF = primary-fixed) */
+.chip:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: 2px;
+}
+
+.selected {
+  --bw: var(--border-width-medium);
+  padding-left: calc(10px - var(--bw));
+  border-color: var(--color-primary-fixed);
+  background-color: var(--color-surface-container-high);
+  color: var(--color-on-primary-container);
+}
+
+/* Check icon: the Figma SVG, colored by this color (#1E5CFF in Figma = primary-fixed) */
+.check {
+  display: block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background-color: var(--color-primary-fixed);
+  -webkit-mask: url('../../icons/check.svg') center / contain no-repeat;
+  mask: url('../../icons/check.svg') center / contain no-repeat;
+}
+
+/* Group: Figma shows chips side by side with an 8px gap. Wrapping is my addition, so narrow screens don't overflow. */
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

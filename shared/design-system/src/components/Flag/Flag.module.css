@@ -1,0 +1,24 @@
+/* Flag, from the Figma "Recomandation flag" (State Primary, Secondary). */
+
+.flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 6px;
+  border-radius: var(--border-radius-xs);
+  font-family: var(--text-callout-font-family);
+  font-weight: var(--text-callout-font-weight);
+  font-size: var(--text-callout-font-size);
+  line-height: var(--text-callout-line-height);
+  letter-spacing: var(--text-callout-letter-spacing);
+  white-space: nowrap;
+}
+
+.primary {
+  background-color: var(--color-primary-fixed);
+  color: var(--color-on-primary-fixed);
+}
+.secondary {
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+}

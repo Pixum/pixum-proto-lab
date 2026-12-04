@@ -1,0 +1,134 @@
+/* Image picker, from the Figma "Image-picker" (Selection type checkbox, stepper, favorite; Is selected; State Is excluded).
+   Figma defines no hover or pressed state. The tile is square and as wide as its container (Figma: 169px, 128px in a grid). */
+
+.picker {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 1;
+  background-color: var(--color-surface-container);
+}
+.selected {
+  background-color: var(--color-surface-container-high);
+}
+
+/* The photo is the select button. object-fit contain keeps the whole photo visible, with bars as in Figma. */
+.photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+div.photo {
+  cursor: auto;
+}
+.photo:disabled {
+  cursor: default;
+}
+.photo:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: -2px;
+}
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Selected: 20% blue over the photo. Excluded: the scrim. Both let clicks through. */
+.tint,
+.scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tint {
+  background-color: var(--color-primary-fixed);
+  opacity: 0.2;
+}
+.scrim {
+  background-color: var(--color-scrim);
+}
+
+/* The 40px corner area of Figma, with the 18px box in the middle */
+.check {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  background-color: var(--color-primary-fixed);
+  color: var(--color-on-primary-fixed);
+  pointer-events: none;
+}
+.check > span {
+  font-size: 16px;
+}
+
+.stepper {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* IconButton small is 44px with the 24px circle centered, Figma's area is 40px: pull it 2px into the corner */
+.overlayButton {
+  --icon-button-bg: var(--color-transparent-86);
+  position: absolute;
+}
+.expand {
+  bottom: -2px;
+  left: -2px;
+}
+.heart {
+  top: -2px;
+  right: -2px;
+}
+.heartOn {
+  color: var(--color-error);
+}
+
+.label {
+  position: absolute;
+  right: 4px;
+  bottom: 9px;
+  pointer-events: none;
+}
+
+.excluded {
+  position: absolute;
+  top: 8px;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  box-sizing: border-box;
+  height: 22px;
+  padding: 4px 4px 4px 2px;
+  border: var(--border-width-hairline) solid var(--color-outline-variant);
+  border-radius: var(--border-radius-full);
+  background-color: var(--color-error-container);
+  color: var(--color-on-error-container);
+  font-family: var(--text-caption-font-family);
+  font-weight: var(--text-caption-font-weight);
+  font-size: var(--text-caption-font-size);
+  line-height: var(--text-caption-line-height);
+  letter-spacing: var(--text-caption-letter-spacing);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.excludedIcon {
+  font-size: 16px;
+  color: var(--color-error);
+}

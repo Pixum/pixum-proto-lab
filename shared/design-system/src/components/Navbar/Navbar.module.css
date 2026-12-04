@@ -1,0 +1,106 @@
+/* Navbar, from the Figma ".Navbar" (Type Home, Page Navigation, Project builder, Page editor, Search, Photo picker).
+   The status bar of the Figma "Topbar" is not built: the device draws it. Width is 100%, so the container sets it (Figma: 395px).
+   Pressed = :active, focused = :focus-visible. Figma defines no hover state. */
+
+.navbar {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Three columns: left and right are equally wide, so the title stays centered */
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  box-sizing: border-box;
+  height: 48px;
+  padding: 0 16px;
+}
+
+.left,
+.right {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.left {
+  gap: 8px;
+  justify-content: flex-start;
+}
+.right {
+  justify-content: flex-end;
+}
+
+/* The arrow is 24px at the page edge. The button around it is the touch area. */
+.back {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  margin: 0;
+  padding: 0 12px 0 0;
+  border: 0;
+  background: none;
+  color: var(--color-on-surface);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.back:focus-visible,
+.textButton:focus-visible,
+.titleButton:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: -2px;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-on-surface);
+  font-family: var(--text-subheadline-font-family);
+  font-weight: var(--text-subheadline-font-weight);
+  font-size: var(--text-subheadline-font-size);
+  line-height: var(--text-subheadline-line-height);
+  letter-spacing: var(--text-subheadline-letter-spacing);
+  white-space: nowrap;
+}
+
+.titleButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.textButton {
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-on-surface);
+  font-family: var(--text-callout-font-family);
+  font-weight: var(--text-callout-font-weight);
+  font-size: var(--text-callout-font-size);
+  line-height: var(--text-callout-line-height);
+  letter-spacing: var(--text-callout-letter-spacing);
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Figma frame 92 x 30, logo 81 x 20 inside it */
+.logo {
+  display: block;
+  margin-left: 6px;
+}
+
+.withSearch {
+  padding: 4px 0;
+}
+
+.searchBar {
+  padding: 0 16px;
+}

@@ -1,0 +1,72 @@
+/* Single choice item, from the Figma "Single choice Item" (is selected = false / true).
+   A native radio input covers the whole item (invisible), like Checkbox and Radio.
+   Figma defines no hover or pressed state. Figma strokes are inside the box, so the padding shrinks by the border. */
+
+.item {
+  --bw: var(--border-width-medium);
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  padding: calc(8px - var(--bw)) calc(8px - var(--bw)) calc(12px - var(--bw));
+  border: var(--bw) solid transparent;
+  border-radius: var(--border-radius-lg);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.item:has(.input:checked) {
+  border-color: var(--color-primary-fixed);
+  background-color: var(--color-surface-container);
+}
+.item:has(.input:focus-visible) {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: 2px;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 8px;
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.headline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+}
+.title {
+  color: var(--color-on-surface);
+  font-family: var(--text-subheadline-font-family);
+  font-weight: var(--text-subheadline-font-weight);
+  font-size: var(--text-subheadline-font-size);
+  line-height: var(--text-subheadline-line-height);
+  letter-spacing: var(--text-subheadline-letter-spacing);
+}
+.meta {
+  color: var(--color-on-surface-variant);
+  font-family: var(--text-footnote-font-family);
+  font-weight: var(--text-footnote-font-weight);
+  font-size: var(--text-footnote-font-size);
+  line-height: var(--text-footnote-line-height);
+  letter-spacing: var(--text-footnote-letter-spacing);
+}

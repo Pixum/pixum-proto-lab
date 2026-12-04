@@ -1,0 +1,8 @@
+/* Topbar, from the Figma "Topbar". The status bar and the Figma safe-area height are not built:
+   the device draws the status bar. Width is 100%, so the container sets it (Figma: 392px). */
+
+.topbar {
+  box-sizing: border-box;
+  width: 100%;
+  background: linear-gradient(to bottom, var(--color-transparent-86), var(--color-transparent));
+}

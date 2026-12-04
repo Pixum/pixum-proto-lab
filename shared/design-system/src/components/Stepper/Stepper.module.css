@@ -1,0 +1,53 @@
+/* Stepper, from the Figma "Stepper" component (1-trash, 1-minus, 2): 98 x 36px.
+   Figma defines no hover, pressed or disabled state. A button that cannot act (minus at the minimum) looks like the others. */
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  /* Figma strokes are inside the box, so the padding shrinks by the border width */
+  padding: calc(6px - var(--border-width-thin)) calc(10px - var(--border-width-thin));
+  border: var(--border-width-thin) solid var(--color-outline-variant);
+  border-radius: var(--border-radius-xs);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface-variant);
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--border-radius-2xs);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.button:disabled {
+  cursor: default;
+}
+/* Larger touch area than the 24px icon (36px high) */
+.button::after {
+  content: '';
+  position: absolute;
+  inset: -6px -5px;
+}
+.button:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+}
+
+.value {
+  flex: none;
+  width: 30px;
+  text-align: center;
+  font-family: var(--text-body-font-family);
+  font-weight: var(--text-body-font-weight);
+  font-size: var(--text-body-font-size);
+  line-height: 24px;
+  letter-spacing: var(--text-body-letter-spacing);
+  font-variant-numeric: tabular-nums;
+}

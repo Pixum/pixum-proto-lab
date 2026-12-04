@@ -1,0 +1,105 @@
+/* Product tile, from the Figma "product-tile" (variants Big product, Small product, optional flag and description).
+   The whole tile is one link or button. Figma defines no hover or pressed state. Width is 100%, so the container
+   sets it (Figma: 360px big, 172px small). */
+
+.tile {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tile:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: 2px;
+}
+
+.image {
+  display: block;
+  object-fit: cover;
+}
+
+/* Position only: the look is the Flag component */
+.flag {
+  position: absolute;
+}
+
+/* Big: the image fills the tile, the pill sits at the bottom */
+.big {
+  align-items: flex-end;
+  justify-content: center;
+  aspect-ratio: 360 / 287.5;
+  padding: 12px;
+  overflow: hidden;
+  border-radius: var(--border-radius-2xl);
+  background-color: var(--color-surface-container);
+}
+.big .image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.big .flag {
+  top: 16px;
+  left: 16px;
+}
+.pill {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 150px;
+  padding: 10px 20px;
+  border-radius: var(--border-radius-full);
+  background-color: var(--color-low-contrast-fixed);
+  color: var(--color-high-contrast-fixed);
+  text-align: center;
+  font-family: var(--text-button-font-family);
+  font-weight: var(--text-button-font-weight);
+  font-size: var(--text-button-font-size);
+  line-height: var(--text-button-line-height);
+  letter-spacing: var(--text-button-letter-spacing);
+}
+
+/* Small: square image, text below */
+.small {
+  flex-direction: column;
+  gap: 8px;
+}
+.small .image {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--border-radius-xl);
+}
+.small .flag {
+  top: 8px;
+  left: 8px;
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  padding: 0 6px;
+}
+.title {
+  color: var(--color-on-surface);
+  font-family: var(--text-subheadline-font-family);
+  font-weight: var(--text-subheadline-font-weight);
+  font-size: var(--text-subheadline-font-size);
+  line-height: var(--text-subheadline-line-height);
+  letter-spacing: var(--text-subheadline-letter-spacing);
+}
+.description {
+  color: var(--color-on-surface-variant);
+  font-family: var(--text-footnote-font-family);
+  font-weight: var(--text-footnote-font-weight);
+  font-size: var(--text-footnote-font-size);
+  line-height: var(--text-footnote-line-height);
+  letter-spacing: var(--text-footnote-letter-spacing);
+}

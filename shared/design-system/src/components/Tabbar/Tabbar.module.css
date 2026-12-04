@@ -1,0 +1,163 @@
+/* Tabbar, from the Figma ".Tabbar" (Type Home, Page editor, Project builder, Configuration, Button, Photo selection).
+   The Figma home indicator is not built: the device draws it. Width is 100%, so the container sets it (Figma: 393px).
+   Focus = :focus-visible. Figma defines no hover state. */
+
+.tabbar {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 16px;
+}
+
+.home,
+.pageEditor {
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  height: 66px;
+}
+
+/* Page editor tab: same look as a BottomBarIcon without the active state */
+.tab {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 85px;
+  height: 66px;
+  margin: 0;
+  padding: 12px 0 8px;
+  border: 0;
+  border-radius: var(--border-radius-xs);
+  background: none;
+  color: var(--color-on-surface);
+  font-family: var(--text-caption-font-family);
+  font-weight: var(--text-caption-font-weight);
+  font-size: var(--text-caption-font-size);
+  line-height: var(--text-caption-line-height);
+  letter-spacing: var(--text-caption-letter-spacing);
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: -2px;
+}
+
+/* Embossing icon: the Figma SVG, colored by the text color */
+.embossing {
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask: url('../../icons/embossing.svg') center / contain no-repeat;
+  mask: url('../../icons/embossing.svg') center / contain no-repeat;
+}
+
+/* Cart icon of the project builder button: the Figma SVG, colored by the text color */
+.cart {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  -webkit-mask: url('../../icons/cart.svg') center / contain no-repeat;
+  mask: url('../../icons/cart.svg') center / contain no-repeat;
+}
+
+.projectBuilder {
+  align-items: center;
+  gap: 16px;
+  height: 64px;
+  padding-top: 8px;
+  padding-bottom: 4px;
+}
+
+.configuration {
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.buttons {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding-top: 8px;
+  padding-bottom: 4px;
+}
+
+.photoSelection {
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.info {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.price,
+.note,
+.count,
+.subline {
+  margin: 0;
+}
+
+.price {
+  color: var(--color-on-surface);
+  font-family: var(--text-subheadline-font-family);
+  font-weight: var(--text-subheadline-font-weight);
+  font-size: var(--text-subheadline-font-size);
+  line-height: var(--text-subheadline-line-height);
+  letter-spacing: var(--text-subheadline-letter-spacing);
+}
+
+.note,
+.subline {
+  color: var(--color-on-surface-variant);
+  font-family: var(--text-caption-font-family);
+  font-weight: var(--text-caption-font-weight);
+  font-size: var(--text-caption-font-size);
+  line-height: var(--text-caption-line-height);
+  letter-spacing: var(--text-caption-letter-spacing);
+}
+
+.selection {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 8px 0;
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  backdrop-filter: blur(var(--blur-md));
+}
+
+.text {
+  min-width: 0;
+}
+
+.count {
+  color: var(--color-on-surface);
+  font-family: var(--text-callout-font-family);
+  font-weight: var(--text-callout-font-weight);
+  font-size: var(--text-callout-font-size);
+  line-height: var(--text-callout-line-height);
+  letter-spacing: var(--text-callout-letter-spacing);
+}
+
+.count strong {
+  font-weight: 700;
+}

@@ -1,0 +1,78 @@
+/* Alert, from the Figma "Alert" (Action Count Primary, Primary & Secondary). Figma defines no hover or pressed state.
+   Width is 100%, so the container sets it (Figma: 270px). */
+
+.alert {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  padding-top: 16px;
+  overflow: hidden;
+  border-radius: var(--border-radius-xl);
+  background-color: var(--color-surface-container);
+  box-shadow: var(--elevation-3);
+  text-align: center;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 16px;
+}
+.title {
+  margin: 0;
+  color: var(--color-on-surface);
+  font-family: var(--text-headline-font-family);
+  font-weight: var(--text-headline-font-weight);
+  font-size: var(--text-headline-font-size);
+  line-height: var(--text-headline-line-height);
+  letter-spacing: var(--text-headline-letter-spacing);
+  overflow-wrap: anywhere;
+}
+.description {
+  margin: 0;
+  color: var(--color-on-surface-variant);
+  font-family: var(--text-footnote-font-family);
+  font-weight: var(--text-footnote-font-weight);
+  font-size: var(--text-footnote-font-size);
+  line-height: var(--text-footnote-line-height);
+  letter-spacing: var(--text-footnote-letter-spacing);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  border-top: var(--border-width-hairline) solid var(--color-outline-variant);
+}
+.action {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  overflow: hidden;
+  font-family: var(--text-button-font-family);
+  font-weight: var(--text-button-font-weight);
+  font-size: var(--text-button-font-size);
+  line-height: var(--text-button-line-height);
+  letter-spacing: var(--text-button-letter-spacing);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.action:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: -2px;
+}
+.primary {
+  color: var(--color-primary);
+}
+.secondary {
+  color: var(--color-on-surface-variant);
+  border-right: var(--border-width-hairline) solid var(--color-outline-variant);
+}

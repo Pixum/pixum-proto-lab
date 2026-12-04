@@ -1,0 +1,41 @@
+/* Bottom bar item, from the Figma "bottomBarIcon" (Is active false / true).
+   Pressed = :active, focused = :focus-visible. Figma defines no hover state. */
+
+.item {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 85px;
+  height: 66px;
+  margin: 0;
+  padding: 12px 0 8px;
+  border: 0;
+  border-radius: var(--border-radius-xs);
+  background: none;
+  color: var(--color-on-surface);
+  font-family: var(--text-caption-font-family);
+  font-weight: var(--text-caption-font-weight);
+  font-size: var(--text-caption-font-size);
+  line-height: var(--text-caption-line-height);
+  letter-spacing: var(--text-caption-letter-spacing);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: -2px;
+}
+
+.active {
+  color: var(--color-primary);
+}
+
+.label {
+  white-space: nowrap;
+}

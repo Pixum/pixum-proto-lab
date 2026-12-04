@@ -1,0 +1,112 @@
+/* Inline tip, from the Figma "Inline tip" (Theme Default, Highlight, Success). Figma defines no hover or pressed state.
+   Width is 100%, so the container sets it (Figma: 360px). */
+
+.tip {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--border-radius-lg);
+  background-color: var(--tip-bg);
+}
+/* The 44px close button provides the right spacing */
+.tip:has(.close) {
+  padding-right: 0;
+}
+
+.default {
+  --tip-bg: var(--color-surface-container-high);
+  --tip-title: var(--color-on-surface);
+  --tip-text: var(--color-on-surface-variant);
+  --tip-icon: var(--color-primary);
+  --tip-action: var(--color-primary);
+}
+.highlight {
+  --tip-bg: var(--color-secondary);
+  --tip-title: var(--color-on-secondary);
+  --tip-text: var(--color-on-secondary);
+  --tip-icon: var(--color-on-secondary);
+  --tip-action: var(--color-on-secondary);
+}
+.success {
+  --tip-bg: var(--color-success-container);
+  --tip-title: var(--color-on-success-container);
+  --tip-text: var(--color-on-success-container);
+  --tip-icon: var(--color-success);
+  --tip-action: var(--color-on-success-container);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.icon {
+  display: flex;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  color: var(--tip-icon);
+}
+/* The default icon: the Figma SVG, colored by the theme */
+.glyph {
+  display: block;
+  width: 32px;
+  height: 32px;
+  background-color: currentColor;
+  -webkit-mask: url('../../icons/template.svg') center / contain no-repeat;
+  mask: url('../../icons/template.svg') center / contain no-repeat;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+}
+.title {
+  color: var(--tip-title);
+  font-family: var(--text-subheadline-font-family);
+  font-weight: var(--text-subheadline-font-weight);
+  font-size: var(--text-subheadline-font-size);
+  line-height: var(--text-subheadline-line-height);
+  letter-spacing: var(--text-subheadline-letter-spacing);
+}
+.description {
+  color: var(--tip-text);
+  font-family: var(--text-callout-font-family);
+  font-weight: var(--text-callout-font-weight);
+  font-size: var(--text-callout-font-size);
+  line-height: var(--text-callout-line-height);
+  letter-spacing: var(--text-callout-letter-spacing);
+}
+
+.action {
+  margin: 0;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: var(--tip-action);
+  cursor: pointer;
+  font-family: var(--text-button-font-family);
+  font-weight: var(--text-button-font-weight);
+  font-size: var(--text-button-font-size);
+  line-height: var(--text-button-line-height);
+  letter-spacing: var(--text-button-letter-spacing);
+  -webkit-tap-highlight-color: transparent;
+}
+.action:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+}
+
+/* The extra class beats IconButton's own text color. The close icon has the title's color. */
+.tip .close {
+  flex: none;
+  color: var(--tip-title);
+}
