@@ -1,0 +1,62 @@
+/* Placement of the Topbar below the simulated status bar (same as the journey screens). */
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: var(--status-bar-height);
+  z-index: 1;
+}
+
+/* Content aligned to the top: title block, then the two entry points. */
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  box-sizing: border-box;
+  padding: 32px 16px 0;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-on-surface);
+  font-family: var(--text-titel-2-font-family);
+  font-weight: var(--text-titel-2-font-weight);
+  font-size: var(--text-titel-2-font-size);
+  line-height: var(--text-titel-2-line-height);
+  letter-spacing: var(--text-titel-2-letter-spacing);
+}
+
+.subline {
+  margin: 0;
+  color: var(--color-on-surface-variant);
+  font-family: var(--text-body-font-family);
+  font-weight: var(--text-body-font-weight);
+  font-size: var(--text-body-font-size);
+  line-height: var(--text-body-line-height);
+  letter-spacing: var(--text-body-letter-spacing);
+}
+
+/* The contrast icon from Figma, drawn in the text color. */
+.icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}

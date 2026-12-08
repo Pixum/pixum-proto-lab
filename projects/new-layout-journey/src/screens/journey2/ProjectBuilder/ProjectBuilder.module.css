@@ -1,0 +1,54 @@
+/* Placement of the design-system bars: the Topbar sits below the simulated status bar, the Bottombar at the bottom. */
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: var(--status-bar-height);
+  z-index: 1;
+}
+
+.actionBar {
+  padding: 0 16px 8px;
+}
+
+.content {
+  flex: 1;
+}
+
+.bottombar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding-bottom: 16px;
+}
+
+/* The Design page fills the visible screen below the status bar, above the bars. The layer is as tall as that area
+   but takes no room in the page (negative top margin) and sticks to the bottom while the page scrolls. */
+.designLayer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  height: calc(var(--screen-height) - var(--status-bar-height));
+  margin-top: calc(-1 * (var(--screen-height) - var(--status-bar-height)));
+}
+
+/* The confirm alert: same sticky screen-height layer as the sheet, with a scrim, the alert centered (Figma: 270px). */
+.alertLayer {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  height: var(--screen-height);
+  margin-top: calc(-1 * var(--screen-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-scrim);
+}
+
+.alert {
+  width: 270px;
+}

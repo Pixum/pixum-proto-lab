@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ActionBar, ActionBarIcon, Bottombar, IconButton, Navbar, Tabbar, Topbar } from '@pixum/design-system'
+import { ActionBar, ActionBarIcon, Alert, Bottombar, IconButton, Navbar, Tabbar, Topbar } from '@pixum/design-system'
 import { DesignSheet } from './DesignSheet/DesignSheet'
 import { PageEditor } from './PageEditor/PageEditor'
 import { SpreadList } from './SpreadList/SpreadList'
@@ -8,7 +8,8 @@ import type { LayoutDef, PageTexts, TextSlot, TextStyleName } from '../layouts/t
 import { useVariables } from '../variables/store'
 import styles from './ProjectBuilder.module.css'
 
-export function ProjectBuilder() {
+export function ProjectBuilder({ onBack, onFinish }: { onBack?: () => void; onFinish?: () => void }) {
+  const [confirmOpen, setConfirmOpen] = useState(false)
   const [designOpen, setDesignOpen] = useState(false)
   const [editing, setEditing] = useState<number | null>(null)
   // Layouts picked in the page editor, by page number. The pages come from spreads.ts until a layout is picked.
@@ -31,7 +32,9 @@ export function ProjectBuilder() {
   // The page editor fills the screen and doesn't scroll: lock the document (phones) and the phone frame (desktop).
   useEffect(() => {
     if (editing === null) return
-    const targets = [document.documentElement, screen.current?.parentElement].filter((el): el is HTMLElement => !!el)
+    // On phones the frame doesn't scroll; hiding its overflow would make it a scroll container and the editor layer's sticky would never stick.
+    const frame = screen.current?.parentElement
+    const targets = [document.documentElement, frame && getComputedStyle(frame).overflowY === 'auto' ? frame : null].filter((el): el is HTMLElement => !!el)
     targets.forEach((el) => (el.style.overflow = 'hidden'))
     return () => targets.forEach((el) => (el.style.overflow = ''))
   }, [editing === null])
@@ -85,7 +88,7 @@ export function ProjectBuilder() {
       <Topbar className={styles.topbar}>
         <Navbar
           type="project-builder"
-          onBack={() => {}}
+          onBack={() => onBack?.()}
           backLabel="Zurück"
           actions={
             <IconButton bordered={false} aria-label="Einstellungen">
@@ -106,12 +109,23 @@ export function ProjectBuilder() {
         <SpreadList spreads={pages} onSelect={setEditing} />
       </main>
       <Bottombar className={styles.bottombar}>
-        <Tabbar type="project-builder" price="Fotobuch" note="ca. 28 x 21 cm" action={{ label: 'In den Warenkorb' }} />
+        <Tabbar type="project-builder" price="Fotobuch" note="ca. 28 x 21 cm" action={{ label: 'In den Warenkorb', onClick: () => setConfirmOpen(true) }} />
       </Bottombar>
       {/* After the Bottombar: a layer sticks to the bottom only if its natural position is the end of the page. */}
       <div className={styles.sheetLayer}>
         <DesignSheet open={designOpen} onClose={() => setDesignOpen(false)} />
       </div>
+      {confirmOpen && (
+        <div className={styles.alertLayer}>
+          <Alert
+            className={styles.alert}
+            title="Bist du fertig?"
+            description="Du verlässt diesen Test und musst wieder von vorne starten."
+            secondaryAction={{ label: 'Abbrechen', onClick: () => setConfirmOpen(false) }}
+            primaryAction={{ label: 'Ja, fertig', onClick: () => onFinish?.() }}
+          />
+        </div>
+      )}
       {editing !== null && <PageEditor spreads={pages} page={editing} onPageChange={setEditing} onLayoutChange={pickLayout} onBackgroundChange={(page, color) => setBackgrounds((b) => ({ ...b, [page]: color }))} onTextAdd={addText} onTextStyle={setTextStyle} onTextDelete={deleteText} onClosed={() => setEditing(null)} />}
     </div>
   )

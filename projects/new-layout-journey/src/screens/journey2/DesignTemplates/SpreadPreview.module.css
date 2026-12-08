@@ -1,0 +1,26 @@
+.pages {
+  display: flex;
+  width: calc(100% - 32px); /* from the center of one arrow button to the center of the other (each is 48px, 8px outside the preview) */
+  box-shadow: var(--elevation-1);
+}
+
+.page {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Subtle fold line between the two pages of a spread. */
+.page + .page::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* An empty page: always white, same proportion as a layout page (1440 x 1080). */
+.empty {
+  aspect-ratio: 4 / 3;
+  background: #fff;
+}

@@ -1,0 +1,109 @@
+/* Fills the positioned layer around it (below the status bar). Only the controls scroll. */
+.page {
+  position: absolute;
+  inset: 0;
+  z-index: 3; /* above the page editor's bars and sheets */
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  /* Slides in from the bottom, like the design system's bottom sheets. */
+  animation: slide-in 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.closing {
+  pointer-events: none;
+  animation: slide-out 300ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes slide-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    animation: none;
+  }
+}
+
+.topbar {
+  position: relative;
+}
+
+/* Only "Fertig", as in Figma: the Navbar's text pill, without the Navbar's close icon and title. */
+.bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 48px;
+  padding: 0 16px;
+}
+
+.done {
+  height: 44px;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--border-radius-full);
+  background-color: var(--color-transparent-86);
+  box-shadow: var(--elevation-1);
+  color: var(--color-on-surface);
+  font-family: var(--text-callout-font-family);
+  font-weight: var(--text-callout-font-weight);
+  font-size: var(--text-callout-font-size);
+  line-height: var(--text-callout-line-height);
+  letter-spacing: var(--text-callout-letter-spacing);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.done:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: 2px;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-on-surface);
+  font-family: var(--text-headline-font-family);
+  font-weight: var(--text-headline-font-weight);
+  font-size: var(--text-headline-font-size);
+  line-height: var(--text-headline-line-height);
+  letter-spacing: var(--text-headline-letter-spacing);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 16px 16px;
+}
+
+.description {
+  margin: 0;
+  color: var(--color-on-surface-variant);
+  font-family: var(--text-callout-font-family);
+  font-weight: var(--text-callout-font-weight);
+  font-size: var(--text-callout-font-size);
+  line-height: var(--text-callout-line-height);
+  letter-spacing: var(--text-callout-letter-spacing);
+}
+
+.controls {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px 16px 32px;
+}

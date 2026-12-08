@@ -1,0 +1,43 @@
+/* Fixed height, so switching tabs doesn't move the controls: 24px, two spreads (102px) 8px apart, 24px. */
+.preview {
+  flex: none;
+  box-sizing: border-box;
+  height: 260px;
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--color-surface-container-high);
+}
+
+/* A row is wider than the screen: the first sits to the left (its first spread is cut off), the second to the right. */
+.row {
+  display: flex;
+  flex: none;
+  gap: 2cqw;
+  width: max-content;
+  align-self: flex-start;
+}
+.first {
+  margin-left: -46.5cqw;
+}
+.second {
+  margin-left: 5.5cqw;
+}
+
+/* A spread is 70% of the width. SpreadPreview is 32px narrower than its parent (room for the page editor's arrows). */
+.spread {
+  width: calc(70cqw + 32px);
+  margin: 0 -16px;
+  display: flex;
+  justify-content: center;
+}
+
+.textPage {
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--elevation-1);
+}

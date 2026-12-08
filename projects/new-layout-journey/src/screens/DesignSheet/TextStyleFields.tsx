@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { TEXT_STYLE_RANGES, type TextAlign, type TextStyleDef, type VAlign } from '../../variables/schema'
 import { useVariables } from '../../variables/store'
 import { AlignBottomIcon, AlignMiddleIcon, AlignTopIcon } from './controls/TextStyleIcons'
@@ -54,6 +54,9 @@ function Segments<T extends string>({ label, options, value, onChange }: { label
 
 const { min, max } = TEXT_STYLE_RANGES.size
 
+// The size scale of word processors (Google Docs), within the allowed range. Typing allows any size in between.
+const SCALE = [8, 9, 10, 11, 12, 14, 18, 24, 30, 36, 48, 60, 72]
+
 // The Text tab controls from Figma for one text style: font, size, alignment and color.
 // The font field opens the font sheet (onPickFont).
 export function TextStyleFields({ def, onPickFont }: { def: TextStyleDef; onPickFont: () => void }) {
@@ -66,6 +69,26 @@ export function TextStyleFields({ def, onPickFont }: { def: TextStyleDef; onPick
   const setValue = useVariables((s) => s.setValue)
 
   const setSize = (n: number) => setValue(`${p}Size`, Math.min(max, Math.max(min, n)))
+  // The text while the field has focus; it is clamped once, on blur or Enter. Empty keeps the size.
+  const [typed, setTyped] = useState<string | null>(null)
+  const [open, setOpen] = useState(false) // the scale list
+  const list = useRef<HTMLUListElement>(null)
+  const skipCommit = useRef(false) // set when a pick or Escape already decided the size, so the blur doesn't commit the typed text
+  useEffect(() => {
+    if (open) list.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' })
+  }, [open])
+  const pick = (n: number, input: HTMLInputElement | null) => {
+    skipCommit.current = true
+    setSize(n)
+    setTyped(null)
+    setOpen(false)
+    input?.blur()
+  }
+  const commitSize = () => {
+    const n = parseInt(typed ?? '', 10)
+    if (!Number.isNaN(n)) setSize(n)
+    setTyped(null)
+  }
 
   return (
     <>
@@ -75,11 +98,43 @@ export function TextStyleFields({ def, onPickFont }: { def: TextStyleDef; onPick
           <Icon src={dropdown} />
         </button>
         <div className={`${styles.box} ${styles.stepper}`} role="group" aria-label={`${def.label} Schriftgröße`}>
-          <button type="button" className={styles.step} aria-label="Schriftgröße verringern" disabled={size <= min} onClick={() => setSize(size - 1)}>
+          <button type="button" className={styles.step} aria-label="Schriftgröße verringern" disabled={size <= min} onClick={() => setSize(SCALE.filter((v) => v < size).at(-1) ?? min)}>
             <Icon src={remove} />
           </button>
-          <span className={styles.size} aria-live="polite">{size}</span>
-          <button type="button" className={styles.step} aria-label="Schriftgröße erhöhen" disabled={size >= max} onClick={() => setSize(size + 1)}>
+          <span className={styles.sizeField}>
+            <input
+              className={styles.size}
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              aria-label={`${def.label} Schriftgröße in pt`}
+              value={typed ?? String(size)}
+              onFocus={(e) => { setTyped(String(size)); setOpen(true); e.currentTarget.select() }}
+              onClick={() => setOpen(true)}
+              onChange={(e) => setTyped(e.target.value.replace(/\D/g, ''))}
+              onBlur={() => {
+                setOpen(false)
+                if (skipCommit.current) skipCommit.current = false
+                else commitSize()
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') e.currentTarget.blur()
+                if (e.key === 'Escape') pick(size, e.currentTarget)
+              }}
+            />
+            <span className={styles.unit} aria-hidden="true">pt</span>
+          </span>
+          {open && (
+            <ul className={styles.scale} ref={list} role="listbox" aria-label={`${def.label} Schriftgrößen`}>
+              {SCALE.map((n) => (
+                // The pointer down keeps the focus in the field, so a tap picks the size before the blur.
+                <li key={n} role="option" aria-selected={n === size} className={styles.scaleItem} onPointerDown={(e) => e.preventDefault()} onClick={() => pick(n, document.activeElement as HTMLInputElement)}>
+                  {n}
+                </li>
+              ))}
+            </ul>
+          )}
+          <button type="button" className={styles.step} aria-label="Schriftgröße erhöhen" disabled={size >= max} onClick={() => setSize(SCALE.find((v) => v > size) ?? max)}>
             <Icon src={add} />
           </button>
         </div>
