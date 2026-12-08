@@ -24,8 +24,7 @@ export function DesignSheet({ open, onClose }: { open: boolean; onClose: () => v
     <>
     <BottomSheet
       variant="interactive"
-      title="Design"
-      description="Passe deine Layout-Einstellungen global an."
+      title="Globale Designeinstellungen"
       open={open}
       onClose={onClose}
       headerContent={

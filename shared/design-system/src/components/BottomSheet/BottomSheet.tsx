@@ -32,6 +32,30 @@ const HIDDEN_AT_HALF = 4 / 9
  * At 90% a scrim dims the screen above the sheet and blocks it.
  * Needs the icons `info` and `close` in the project's icons.json.
  */
+// A mouse has no touch scrolling: lets the chip row in the header scroll by dragging (the wheel already works).
+const chipRow = (e: { target: EventTarget }) => (e.target as HTMLElement).closest<HTMLElement>('[role="radiogroup"]')
+const rowDrag = { row: null as HTMLElement | null, startX: 0, startLeft: 0, moved: false }
+const rowHandlers = {
+  onPointerDown: (e: PointerEvent<HTMLDivElement>) => {
+    const row = e.pointerType === 'mouse' ? chipRow(e) : null
+    if (row) Object.assign(rowDrag, { row, startX: e.clientX, startLeft: row.scrollLeft, moved: false })
+  },
+  onPointerMove: (e: PointerEvent<HTMLDivElement>) => {
+    const { row, startX, startLeft } = rowDrag
+    if (!row || !(e.buttons & 1) || (!rowDrag.moved && Math.abs(e.clientX - startX) < 5)) return
+    rowDrag.moved = true
+    row.scrollLeft = startLeft - (e.clientX - startX)
+  },
+  onPointerUp: () => {
+    rowDrag.row = null
+  },
+  // The drag must not select the chip it ends on
+  onClickCapture: (e: { stopPropagation: () => void }) => {
+    if (rowDrag.moved) e.stopPropagation()
+    rowDrag.moved = false
+  },
+}
+
 export function BottomSheet({ variant = 'modal', title, description, onInfo, onClose, open = true, actions, headerContent, children, className }: BottomSheetProps) {
   const titleId = useId()
   const interactive = variant === 'interactive'
@@ -151,7 +175,7 @@ export function BottomSheet({ variant = 'modal', title, description, onInfo, onC
             </IconButton>
           )}
         </div>
-        {interactive && headerContent && <div className={styles.headerContent}>{headerContent}</div>}
+        {interactive && headerContent && <div className={styles.headerContent} {...rowHandlers}>{headerContent}</div>}
       </header>
       <div ref={contentRef} className={styles.content}>{children}</div>
     </div>
