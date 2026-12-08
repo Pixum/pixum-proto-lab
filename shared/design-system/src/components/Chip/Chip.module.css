@@ -41,13 +41,13 @@
   color: var(--color-on-primary-container);
 }
 
-/* Check icon: the Figma SVG, colored by this color (#1E5CFF in Figma = primary-fixed) */
+/* Check icon: the Figma SVG, colored by this color (primary) */
 .check {
   display: block;
   flex: none;
   width: 16px;
   height: 16px;
-  background-color: var(--color-primary-fixed);
+  background-color: var(--color-primary);
   -webkit-mask: url('../../icons/check.svg') center / contain no-repeat;
   mask: url('../../icons/check.svg') center / contain no-repeat;
 }
