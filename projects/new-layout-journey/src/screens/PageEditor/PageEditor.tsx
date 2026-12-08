@@ -1,0 +1,190 @@
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { Bottombar, IconButton, Navbar, Tabbar, Toast, Topbar } from '@pixum/design-system'
+import LayoutPage from '../../layouts/LayoutPage'
+import type { LayoutDef, TextSlot, TextStyleName } from '../../layouts/types'
+import { library } from '../../layouts/library'
+import { DesignSheet } from '../DesignSheet/DesignSheet'
+import { LayoutsSheet } from '../LayoutsSheet/LayoutsSheet'
+import { useVariables } from '../../variables/store'
+import { AddSheet } from './AddSheet'
+import { BackgroundSheet } from './BackgroundSheet'
+import type { Spreads } from '../spreads'
+import styles from './PageEditor.module.css'
+
+const FIRST_PAGE = 1
+const ZOOM = { duration: 300, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', fill: 'both' } as const
+
+// Zoom to a text field: margin around it, the top share of the layer that the keyboard leaves free, and the largest zoom.
+const ZOOM_MARGIN = 16
+const KEYBOARD_FREE = 0.45
+const MAX_ZOOM = 4
+
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// Transform that maps the editor's page rect onto the page rect in the list (origin: top left of the layer).
+function zoomTransform(layer: HTMLElement, page: number) {
+  const dst = layer.querySelector(`[data-page="${page}"]`)!.getBoundingClientRect()
+  const src = document.querySelector(`[data-list-page="${page}"]`)!.getBoundingClientRect()
+  const box = layer.getBoundingClientRect()
+  const s = src.width / dst.width
+  return `translate(${src.left - box.left - (dst.left - box.left) * s}px, ${src.top - box.top - (dst.top - box.top) * s}px) scale(${s})`
+}
+
+// Editor for one page. It zooms in from the tapped page in the list and zooms back out to it.
+// All spreads sit in one strip that slides sideways when the page changes; the neighbour of the active page is cut off.
+// Page numbers are the same as in the list (0 and the last page are empty and not editable).
+type Props = { spreads: Spreads; page: number; onPageChange: (page: number) => void; onLayoutChange: (page: number, layout: LayoutDef) => number; onBackgroundChange: (page: number, color: string) => void; onTextAdd: (page: number, slot: TextSlot, value: string) => void; onTextStyle: (page: number, slot: TextSlot, style: TextStyleName) => void; onTextDelete: (page: number, slot: TextSlot) => void; onClosed: () => void }
+
+export function PageEditor({ spreads, page, onPageChange, onLayoutChange, onBackgroundChange, onTextAdd, onTextStyle, onTextDelete, onClosed }: Props) {
+  const lastPage = spreads.length * 2 - 2
+  const layer = useRef<HTMLDivElement>(null)
+  const [closing, setClosing] = useState(false)
+  const [layoutsOpen, setLayoutsOpen] = useState(false)
+  const [addOpen, setAddOpen] = useState(false)
+  const [backgroundOpen, setBackgroundOpen] = useState(false)
+  const [designOpen, setDesignOpen] = useState(false)
+  // While true, the current page offers its free slots for a text; any tap outside a slot ends it.
+  const [textMode, setTextMode] = useState(false)
+  // True once a slot is tapped: the page zooms to the text field until the text is saved.
+  const [typing, setTyping] = useState(false)
+  // A placed text selected by tapping it (it gets the toolbar), and the placed text being edited from the toolbar.
+  const [selected, setSelected] = useState<TextSlot | null>(null)
+  const [editSlot, setEditSlot] = useState<TextSlot>()
+  // Shown for a few seconds when a layout change left texts without a block.
+  const [unplacedToast, setUnplacedToast] = useState(false)
+  useEffect(() => {
+    if (!unplacedToast) return
+    const id = setTimeout(() => setUnplacedToast(false), 4000)
+    return () => clearTimeout(id)
+  }, [unplacedToast])
+  const [zoom, setZoom] = useState<CSSProperties>()
+  const content = useRef<HTMLElement>(null)
+  const globalBackground = useVariables((s) => s.values.background as string)
+
+  useLayoutEffect(() => {
+    if (reducedMotion()) return
+    layer.current!.animate(
+      { transform: [zoomTransform(layer.current!, page), 'none'], opacity: [0, 1] },
+      { ...ZOOM, fill: 'none' },
+    )
+    // Only on mount: later page changes slide the strip instead.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Zoom the page so the text field fills the free area above the keyboard. Measured before the zoom is applied.
+  useLayoutEffect(() => {
+    if (!typing) return setZoom(undefined)
+    const field = content.current!.querySelector('textarea')
+    if (!field) return
+    const f = field.getBoundingClientRect()
+    const box = layer.current!.getBoundingClientRect()
+    const o = content.current!.getBoundingClientRect()
+    const top = box.top // the top bar is hidden while typing
+    const area = { left: box.left + ZOOM_MARGIN, width: box.width - 2 * ZOOM_MARGIN, top: top + ZOOM_MARGIN, height: box.top + box.height * KEYBOARD_FREE - top - 2 * ZOOM_MARGIN }
+    const s = Math.min(area.width / f.width, area.height / f.height, MAX_ZOOM)
+    const tx = area.left + area.width / 2 - o.left - s * (f.left + f.width / 2 - o.left)
+    const ty = area.top + area.height / 2 - o.top - s * (f.top + f.height / 2 - o.top)
+    setZoom({ transform: `translate(${tx}px, ${ty}px) scale(${s})`, transformOrigin: '0 0' })
+  }, [typing])
+
+  const endText = () => {
+    setTextMode(false)
+    setTyping(false)
+    setSelected(null)
+    setEditSlot(undefined)
+  }
+
+  const close = () => {
+    if (closing) return
+    setClosing(true)
+    const el = layer.current!
+    el.getAnimations().forEach((a) => a.cancel())
+    if (reducedMotion()) return onClosed()
+    // The page may be scrolled out of sight in the list; bring it in so the zoom has a place to land.
+    document.querySelector(`[data-list-page="${page}"]`)!.scrollIntoView({ block: 'center' })
+    el.animate({ transform: ['none', zoomTransform(el, page)], opacity: [1, 0] }, ZOOM).finished.then(onClosed)
+  }
+
+  // A random other layout with the same number of photos as the current one.
+  const shuffle = () => {
+    const current = spreads[page >> 1][page % 2]?.layout
+    if (!current) return
+    const others = library.layouts.filter((l) => l.placeholderCount === current.placeholderCount && l.id !== current.id)
+    if (others.length) setUnplacedToast(onLayoutChange(page, others[Math.floor(Math.random() * others.length)]) > 0)
+  }
+
+  const go = (delta: number) => !closing && onPageChange(Math.min(lastPage, Math.max(FIRST_PAGE, page + delta)))
+  const x = `calc(-1 * (${page >> 1} * (200% + var(--spread-gap)) + ${page % 2} * 100%))`
+  return (
+    <div className={styles.layer} ref={layer} data-toolbar-bounds>
+      <Topbar className={`${styles.topbar} ${typing ? styles.hidden : ''}`}>
+        <Navbar type="page-editor" title={`Seite ${page}`} onClose={close} closeLabel="Schließen" done={{ label: 'Fertig', onClick: close }} />
+      </Topbar>
+      <main ref={content} className={`${styles.content} ${layoutsOpen || backgroundOpen || designOpen ? styles.sheetOpen : ''}`} style={zoom} onClick={endText}>
+        <div className={styles.viewport}>
+          <div className={styles.sizer}>
+            <div className={styles.strip} style={{ transform: `translateX(${x})` }}>
+              {spreads.map((spread, i) => (
+                <div className={styles.spread} key={i}>
+                  {spread.map((p, j) => (
+                    <div className={styles.page} key={j} data-page={i * 2 + j}>
+                      {p ? <LayoutPage
+                          layout={p.layout}
+                          photos={p.photos}
+                          background={p.background}
+                          texts={p.texts}
+                          textEdit={textMode && i * 2 + j === page ? { onCommit: (slot, value) => { endText(); if (value) onTextAdd(page, slot, value) }, onEdit: () => setTyping(true), initial: editSlot } : undefined}
+                          textSelect={!textMode && i * 2 + j === page ? {
+                            selected,
+                            onSelect: setSelected,
+                            onStyle: (style) => selected !== null && onTextStyle(page, selected, style),
+                            onEdit: () => { setEditSlot(selected ?? undefined); setTextMode(true); setTyping(true) },
+                            onDelete: () => { if (selected !== null) onTextDelete(page, selected); setSelected(null) },
+                          } : undefined}
+                        /> : <div className={styles.empty} />}
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className={styles.arrows} style={typing ? { visibility: 'hidden' } : undefined}>
+          <IconButton aria-label="Vorherige Seite" onClick={() => go(-1)}>
+            <span className="material-symbols-rounded">arrow_back</span>
+          </IconButton>
+          <IconButton aria-label="Nächste Seite" onClick={() => go(1)}>
+            <span className="material-symbols-rounded">arrow_forward</span>
+          </IconButton>
+        </div>
+      </main>
+      <Bottombar className={styles.bottombar}>
+        <Tabbar
+          type="page-editor"
+          tabs={[
+            { id: 'add', label: 'Hinzufügen', onClick: () => { setSelected(null); setAddOpen(true) } },
+            { id: 'layouts', label: 'Layouts', onClick: () => { setSelected(null); setLayoutsOpen(true) } },
+            { id: 'background', label: 'Hintergrund', onClick: () => { setSelected(null); setBackgroundOpen(true) } },
+          ]}
+        />
+      </Bottombar>
+      <LayoutsSheet
+        open={layoutsOpen}
+        onClose={() => setLayoutsOpen(false)}
+        selectedId={spreads[page >> 1][page % 2]?.layout.id}
+        onSelect={(layout) => setUnplacedToast(onLayoutChange(page, layout) > 0)}
+        onSettings={() => { setLayoutsOpen(false); setDesignOpen(true) }}
+        onShuffle={shuffle}
+      />
+      <DesignSheet open={designOpen} onClose={() => setDesignOpen(false)} />
+      <BackgroundSheet
+        open={backgroundOpen}
+        onClose={() => setBackgroundOpen(false)}
+        background={spreads[page >> 1][page % 2]?.background ?? globalBackground}
+        onChange={(color) => onBackgroundChange(page, color)}
+      />
+      {unplacedToast && <Toast className={styles.toast} variant="error" title="Text konnte nicht platziert werden" description="Das Layout hat nicht genug freie Blöcke." onClose={() => setUnplacedToast(false)} />}
+      <AddSheet open={addOpen} onClose={() => setAddOpen(false)} onAddText={() => { setAddOpen(false); setTextMode(true) }} />
+    </div>
+  )
+}

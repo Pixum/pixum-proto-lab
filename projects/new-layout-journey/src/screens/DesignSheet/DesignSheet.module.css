@@ -1,0 +1,88 @@
+/* Layout tab, from the Figma "interactive-bottom-sheet": variables 24px apart, label 4px above its control. */
+.tab {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.variable {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  min-height: 24px;
+}
+
+.label,
+.labelSmall {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-on-surface-variant);
+}
+.label {
+  font-family: var(--text-callout-font-family);
+  font-weight: var(--text-callout-font-weight);
+  font-size: var(--text-callout-font-size);
+  line-height: var(--text-callout-line-height);
+  letter-spacing: var(--text-callout-letter-spacing);
+}
+.labelSmall {
+  font-family: var(--text-footnote-font-family);
+  font-weight: var(--text-footnote-font-weight);
+  font-size: var(--text-footnote-font-size);
+  line-height: var(--text-footnote-line-height);
+  letter-spacing: var(--text-footnote-letter-spacing);
+}
+
+/* Link toggle: the 24px icon from Figma, drawn in the text color. */
+.linkButton {
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--border-radius-full);
+  background: none;
+  color: var(--color-on-surface);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.linkButton:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: 2px;
+}
+.maskIcon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.groupTitle {
+  margin: 0;
+  color: var(--color-on-surface);
+  font-family: var(--text-subheadline-font-family);
+  font-weight: var(--text-subheadline-font-weight);
+  font-size: var(--text-subheadline-font-size);
+  line-height: var(--text-subheadline-line-height);
+  letter-spacing: var(--text-subheadline-letter-spacing);
+}

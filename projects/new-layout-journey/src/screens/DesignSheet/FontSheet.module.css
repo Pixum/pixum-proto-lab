@@ -1,0 +1,65 @@
+/* A modal over the whole screen: a scrim, with the sheet at the bottom. */
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3; /* above the interactive sheets (z-index 2 in the page editor) */
+  display: flex;
+  align-items: flex-end;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-scrim);
+}
+
+.layer > :last-child {
+  position: relative;
+}
+
+/* Slide in from the bottom with the scrim fading in, like the interactive sheet in the design system. */
+.sheet {
+  animation: slide-in 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.scrim {
+  animation: fade-in 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Closing: slides out and the scrim fades out; taps are ignored meanwhile. */
+.closing {
+  pointer-events: none;
+}
+.closing .sheet {
+  animation: slide-out 300ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+.closing .scrim {
+  animation: fade-out 300ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes slide-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .scrim {
+    animation: none;
+  }
+}
