@@ -1,0 +1,7 @@
+[
+  {"id": "gold", "name": "Goldfolie", "price": "6,00 €"},
+  {"id": "silver", "name": "Silberfolie", "price": "6,00 €"},
+  {"id": "rosegold", "name": "Rosegoldfolie", "price": "6,00 €"},
+  {"id": "varnish", "name": "Effektlack", "price": "6,00 €"},
+  {"id": "none", "name": "Keine Veredelung", "price": "0,00 €"}
+]

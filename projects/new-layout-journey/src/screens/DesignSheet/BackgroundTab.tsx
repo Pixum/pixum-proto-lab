@@ -31,7 +31,7 @@ export function BackgroundTab({ background, onChange }: { background: string; on
             style={{ background: c }}
             onClick={() => onChange(c)}
           >
-            {selected && <span className={`${styles.icon} ${contrastRatio('#000000', c) < 3 ? styles.onDark : ''}`} style={mask(check)} aria-hidden="true" />}
+            {selected && <span className={`${styles.icon} ${contrastRatio('#000000', c) >= contrastRatio('#ffffff', c) ? styles.checkDark : styles.checkLight}`} style={mask(check)} aria-hidden="true" />}
           </button>
         )
       })}

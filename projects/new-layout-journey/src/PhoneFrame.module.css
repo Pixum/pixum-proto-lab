@@ -66,6 +66,11 @@
     position: absolute;
     right: 32px;
     top: 21px;
+    width: 78.4px;
+    height: 13px;
+    background-color: var(--color-on-surface); /* the icons are drawn in the text color, so they follow the theme */
+    -webkit-mask: center / contain no-repeat;
+    mask: center / contain no-repeat;
   }
 
   /* Dynamic Island: 126 x 37, 11px from the top. Hardware, so always black. */

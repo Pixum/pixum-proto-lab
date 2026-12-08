@@ -28,24 +28,46 @@
   justify-content: flex-start;
 }
 .right {
+  gap: 8px;
   justify-content: flex-end;
 }
 
-/* The arrow is 24px at the page edge. The button around it is the touch area. */
-.back {
+/* Pill, styled like the action bar (translucent, elevation 1). All pills are 44px high. */
+.pill {
   display: inline-flex;
+  flex: none;
   align-items: center;
-  height: 48px;
-  margin: 0;
-  padding: 0 12px 0 0;
-  border: 0;
-  background: none;
+  box-sizing: border-box;
+  height: 44px;
+  border-radius: var(--border-radius-full);
+  background-color: var(--color-transparent-86);
+  box-shadow: var(--elevation-1);
   color: var(--color-on-surface);
+}
+
+/* Icon buttons inside the actions pill: the pill sets the height */
+.actions {
+  padding: 0 6px;
+}
+.actions > button,
+.actions > button > :first-child {
+  height: 44px;
+}
+
+.pillButton {
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.back:focus-visible,
-.textButton:focus-visible,
+.iconPill {
+  padding: 0 10px;
+}
+.pillButton:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: 2px;
+}
 .titleButton:focus-visible {
   outline: 2px solid var(--color-primary-fixed);
   outline-offset: -2px;
@@ -75,20 +97,13 @@
 }
 
 .textButton {
-  height: 48px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-on-surface);
+  justify-content: center;
   font-family: var(--text-callout-font-family);
   font-weight: var(--text-callout-font-weight);
   font-size: var(--text-callout-font-size);
   line-height: var(--text-callout-line-height);
   letter-spacing: var(--text-callout-letter-spacing);
   white-space: nowrap;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 /* Figma frame 92 x 30, logo 81 x 20 inside it */

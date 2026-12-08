@@ -1,0 +1,71 @@
+.tabs.tabs {
+  flex-wrap: nowrap; /* one row that scrolls sideways: ten tabs would wrap into three rows */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs > * {
+  flex: none;
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.heading {
+  margin: 0 0 8px;
+  font-family: var(--text-callout-font-family);
+  font-size: var(--text-callout-font-size);
+  font-weight: var(--text-callout-font-weight);
+  line-height: var(--text-callout-line-height);
+  letter-spacing: var(--text-callout-letter-spacing);
+  color: var(--color-on-surface);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+/* A layout card: always white like a page, same proportion as a layout page (1440 x 1080). */
+.thumb {
+  display: block;
+  padding: 0;
+  border: 0;
+  aspect-ratio: 4 / 3;
+  background: #fff;
+  cursor: pointer;
+}
+
+.thumb svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--color-outline-variant);
+}
+
+.thumb[aria-checked='true'] {
+  outline: 2px solid var(--color-primary);
+}
+
+.thumb:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: 2px;
+}
+
+/* The Figma header icons (tune, shuffle), 24px, in the icon button's text color. */
+.icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}

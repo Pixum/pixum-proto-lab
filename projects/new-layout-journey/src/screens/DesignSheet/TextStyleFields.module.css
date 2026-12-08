@@ -98,9 +98,29 @@
   outline: 2px solid var(--color-primary-fixed);
   outline-offset: 2px;
 }
+.sizeField {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
 .size {
-  min-width: 2ch;
-  text-align: center;
+  box-sizing: content-box;
+  width: 2ch;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: right;
+}
+.size:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: 2px;
+}
+.unit {
+  color: var(--color-on-surface-variant);
 }
 
 .alignment {
@@ -158,4 +178,31 @@
   top: 73.2%;
   bottom: 12.5%;
   border-radius: 1px;
+}
+
+/* The size scale: a list under the stepper, the current size highlighted. */
+.scale {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  max-height: 264px;
+  margin: 4px 0 0;
+  padding: 8px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border-radius: var(--border-radius-sm);
+  background: var(--color-surface);
+  box-shadow: var(--elevation-2);
+}
+.scaleItem {
+  padding: 10px 16px;
+  text-align: center;
+  cursor: pointer;
+}
+.scaleItem[aria-selected='true'] {
+  background: var(--color-surface-container-high);
 }

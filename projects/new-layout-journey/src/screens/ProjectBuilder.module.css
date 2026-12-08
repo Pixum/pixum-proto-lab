@@ -41,3 +41,20 @@
 .sheetLayer > * {
   pointer-events: auto;
 }
+
+/* The confirm alert: same sticky screen-height layer as the sheet, with a scrim, the alert centered (Figma: 270px). */
+.alertLayer {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  height: var(--screen-height);
+  margin-top: calc(-1 * var(--screen-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-scrim);
+}
+
+.alert {
+  width: 270px;
+}

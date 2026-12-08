@@ -1,0 +1,57 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 16px 20px;
+}
+
+.spread {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pages {
+  display: flex;
+  box-shadow: var(--elevation-1);
+}
+
+.page {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Subtle fold line between the two pages of a spread. */
+.page + .page::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.labels {
+  display: flex;
+}
+
+.label {
+  flex: 1;
+  text-align: center;
+  font-family: var(--text-caption-font-family);
+  font-size: var(--text-caption-font-size);
+  line-height: var(--text-caption-line-height);
+  letter-spacing: var(--text-caption-letter-spacing);
+  color: var(--color-on-surface-variant);
+}
+
+/* An empty page: always white, same proportion as a layout page (1440 x 1080). */
+.empty {
+  aspect-ratio: 4 / 3;
+  background: #fff;
+}

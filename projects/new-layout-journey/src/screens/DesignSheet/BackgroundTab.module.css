@@ -48,9 +48,12 @@
   mask-size: contain;
 }
 
-/* The check on a dark swatch (black) would vanish in the dark text color. */
-.onDark {
-  background-color: var(--color-surface);
+/* The check is black or white, whichever contrasts more with the swatch. The fixed tokens don't change with the theme, as a swatch doesn't. */
+.checkDark {
+  background-color: var(--color-high-contrast-fixed);
+}
+.checkLight {
+  background-color: var(--color-low-contrast-fixed);
 }
 
 /* An invisible native control covering its swatch. */

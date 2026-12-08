@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import logo from '../../icons/pixum-logo.svg'
-import { IconButton } from '../IconButton/IconButton'
 import { SearchBar, type SearchBarProps } from '../SearchBar/SearchBar'
 import { SourceBar, type SourceBarProps } from '../SourceBar/SourceBar'
 import styles from './Navbar.module.css'
@@ -54,19 +53,28 @@ function Row({ left, center, right }: { left?: ReactNode; center?: ReactNode; ri
   )
 }
 
-function BackButton({ onBack, backLabel = 'Back' }: Back) {
+function IconPill({ icon, label, onClick }: { icon: string; label: string; onClick?: () => void }) {
   return (
-    <button type="button" className={styles.back} aria-label={backLabel} onClick={onBack}>
+    <button type="button" className={`${styles.pill} ${styles.pillButton} ${styles.iconPill}`} aria-label={label} onClick={onClick}>
       <span className="material-symbols-rounded" aria-hidden="true">
-        arrow_back
+        {icon}
       </span>
     </button>
   )
 }
 
+function BackButton({ onBack, backLabel = 'Back' }: Back) {
+  return <IconPill icon="arrow_back" label={backLabel} onClick={onBack} />
+}
+
+// All `actions` share one pill
+function Actions({ children }: { children: ReactNode }) {
+  return children ? <div className={`${styles.pill} ${styles.actions}`}>{children}</div> : null
+}
+
 function TextButton({ label, onClick }: TextAction) {
   return (
-    <button type="button" className={styles.textButton} onClick={onClick}>
+    <button type="button" className={`${styles.pill} ${styles.pillButton} ${styles.textButton}`} onClick={onClick}>
       {label}
     </button>
   )
@@ -80,21 +88,21 @@ export function Navbar(props: NavbarProps) {
     case 'home':
       return (
         <div className={className}>
-          <Row left={<img className={styles.logo} src={logo} width={81} height={20} alt="Pixum" />} right={props.actions} />
+          <Row left={<img className={styles.logo} src={logo} width={81} height={20} alt="Pixum" />} right={<Actions>{props.actions}</Actions>} />
         </div>
       )
 
     case 'page-navigation':
       return (
         <div className={className}>
-          <Row left={<BackButton {...props} />} center={<p className={styles.title}>{props.title}</p>} right={props.actions} />
+          <Row left={<BackButton {...props} />} center={<p className={styles.title}>{props.title}</p>} right={<Actions>{props.actions}</Actions>} />
         </div>
       )
 
     case 'project-builder':
       return (
         <div className={className}>
-          <Row left={<BackButton {...props} />} right={props.actions} />
+          <Row left={<BackButton {...props} />} right={<Actions>{props.actions}</Actions>} />
         </div>
       )
 
@@ -102,11 +110,7 @@ export function Navbar(props: NavbarProps) {
       return (
         <div className={className}>
           <Row
-            left={
-              <IconButton aria-label={props.closeLabel ?? 'Close'} size="small" onClick={props.onClose}>
-                <span className="material-symbols-rounded">close</span>
-              </IconButton>
-            }
+            left={<IconPill icon="close" label={props.closeLabel ?? 'Close'} onClick={props.onClose} />}
             center={
               <button type="button" className={`${styles.title} ${styles.titleButton}`} onClick={props.onTitleClick}>
                 {props.title}
@@ -143,11 +147,7 @@ export function Navbar(props: NavbarProps) {
             center={<p className={styles.title}>{props.title}</p>}
             right={
               <>
-                {props.onSearch && (
-                  <IconButton aria-label={props.searchLabel ?? 'Search'} bordered={false} onClick={props.onSearch}>
-                    <span className="material-symbols-rounded">search</span>
-                  </IconButton>
-                )}
+                {props.onSearch && <IconPill icon="search" label={props.searchLabel ?? 'Search'} onClick={props.onSearch} />}
                 {props.done && <TextButton {...props.done} />}
               </>
             }
