@@ -1,14 +1,29 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { Overview } from './Overview'
 import fotobuch from './assets/fotobuch.jpg'
 import tassen from './assets/tassen.jpg'
 import thumbBack from './assets/thumb-back.jpg'
 import thumbFront from './assets/thumb-front.jpg'
-import { ActionSheet, Alert, BottomBarIcon, Bottombar, BottomSheet, Button, Checkbox, Chip, ChipGroup, Flag, FolderThumbnail, IconButton, ImageLabel, ImagePicker, InlineTip, List, ListItem, ListRow, Navbar, PhotoFolder, ProductTile, Radio, SearchBar, SelectionPreview, SingleChoiceItem, SourceBar, SourceBarIcon, Stepper, Switch, Tabbar, TextField, Toast, Topbar, type SourceVariant } from '@pixum/design-system'
+import { ActionBar, ActionBarIcon, ActionSheet, Alert, BottomBarIcon, Bottombar, BottomSheet, Button, Checkbox, Chip, ChipGroup, Flag, FolderThumbnail, IconButton, ImageLabel, ImagePicker, InlineTip, List, ListItem, ListRow, Navbar, PhotoFolder, ProductTile, Radio, SearchBar, SegmentedControl, SelectionPreview, SingleChoiceItem, SourceBar, SourceBarIcon, Stepper, Switch, Tabbar, TextField, Toast, ToolbarEditor, Topbar, type SourceVariant, type ToolbarEditorStyle } from '@pixum/design-system'
+import margin1 from './assets/margin-1.svg'
+import shuffle from './assets/shuffle.svg'
+import tune from './assets/tune.svg'
+import margin2 from './assets/margin-2.svg'
+import margin3 from './assets/margin-3.svg'
+import margin4 from './assets/margin-4.svg'
+
+const marginOptions = [
+  { value: '1', label: 'No margin', icon: margin1 },
+  { value: '2', label: 'Small margin', icon: margin2 },
+  { value: '3', label: 'Medium margin', icon: margin3 },
+  { value: '4', label: 'Large margin', icon: margin4 },
+]
 
 const add = <span className="material-symbols-rounded">add</span>
 const arrow = <span className="material-symbols-rounded">arrow_forward</span>
 const photo = <span className="material-symbols-rounded">add_photo_alternate</span>
+// The Figma header icons of the interactive bottom sheet (tune, shuffle), drawn from the SVG in the icon button's text color.
+const mask = (src: string): CSSProperties => ({ WebkitMaskImage: `url("${src}")`, maskImage: `url("${src}")` })
 const settings = <span className="material-symbols-rounded">settings</span>
 const close = <span className="material-symbols-rounded">close</span>
 const person = <span className="material-symbols-rounded">person</span>
@@ -25,6 +40,8 @@ export function App() {
   const [navQuery, setNavQuery] = useState('')
   const [dark, setDark] = useState(false)
   const [chip, setChip] = useState(false)
+  const [margin, setMargin] = useState('3')
+  const [textStyle, setTextStyle] = useState<ToolbarEditorStyle>('body')
   const [format, setFormat] = useState<string | undefined>('square')
   const [agree, setAgree] = useState(false)
   const [paper, setPaper] = useState('matte')
@@ -147,6 +164,51 @@ export function App() {
             <Chip value="portrait">Portrait</Chip>
             <Chip value="panorama">Panorama</Chip>
           </ChipGroup>
+        </div>
+      </section>
+      <section id="segmented-control">
+        <div className="section-head">
+          <h2>Segmented control</h2>
+          <Button size="link" href="#overview">Back to overview</Button>
+        </div>
+        <p className="note">
+          One choice from icon segments (Figma shows 4). Each option needs an accessible label. The arrow keys move the selection.
+        </p>
+
+        <div className="row">
+          <small>Selected: first, second, third, fourth</small>
+          {['1', '2', '3', '4'].map((v) => (
+            <div key={v} style={{ width: 360 }}>
+              <SegmentedControl aria-label={`Margin, option ${v} selected`} options={marginOptions} value={v} onChange={() => {}} />
+            </div>
+          ))}
+        </div>
+
+        <div className="row">
+          <small>Interactive</small>
+          <div style={{ width: 360 }}>
+            <SegmentedControl aria-label="Margin" options={marginOptions} value={margin} onChange={setMargin} />
+          </div>
+        </div>
+      </section>
+      <section id="toolbar-editor">
+        <div className="section-head">
+          <h2>Toolbar editor</h2>
+          <Button size="link" href="#overview">Back to overview</Button>
+        </div>
+        <p className="note">
+          Floating contextual toolbar for the selected element: text style, edit, delete. The text style button morphs the pill into a
+          segmented control with a back arrow. The container positions it.
+        </p>
+
+        <div className="row">
+          <small>Interactive (tap the Aa button, then pick a style)</small>
+          <ToolbarEditor value={textStyle} onChange={setTextStyle} onEdit={() => {}} onDelete={() => {}} />
+        </div>
+
+        <div className="row">
+          <small>Without text style (images): edit and delete only</small>
+          <ToolbarEditor onEdit={() => {}} onDelete={() => {}} />
         </div>
       </section>
       <section id="checkbox">
@@ -522,6 +584,12 @@ export function App() {
               open={sheetOpen}
               onClose={() => setSheetOpen(false)}
               title="Headline"
+              actions={
+                <>
+                  <IconButton aria-label="Settings" size="small"><span className="header-icon" style={mask(tune)} aria-hidden="true" /></IconButton>
+                  <IconButton aria-label="Shuffle" size="small"><span className="header-icon" style={mask(shuffle)} aria-hidden="true" /></IconButton>
+                </>
+              }
               headerContent={
                 <>
                   <ChipGroup aria-label="Filter" value={sheetFilter} onChange={setSheetFilter}>
@@ -1003,6 +1071,35 @@ export function App() {
           <small>Multiple</small>
           <div style={{ paddingLeft: 4 }}>
             <SelectionPreview aria-label="Edit selection" front={thumbFront} back={thumbBack} />
+          </div>
+        </div>
+      </section>
+
+      <section id="action-bar">
+        <div className="section-head">
+          <h2>Action bar</h2>
+          <Button size="link" href="#overview">Back to overview</Button>
+        </div>
+        <p className="note">The pill below the navbar of the project builder. Each action is also a component of its own. Figma labels the second action "Templates", the project builder screen calls it "Design", so the label can be replaced.</p>
+
+        <div className="row">
+          <small>Action bar</small>
+          <div className="phone">
+            <ActionBar>
+              <ActionBarIcon variant="add-photos" />
+              <ActionBarIcon variant="templates" />
+              <ActionBarIcon variant="preview" />
+              <ActionBarIcon variant="more" />
+            </ActionBar>
+          </div>
+        </div>
+        <div className="row">
+          <small>Action</small>
+          <div className="phones">
+            <ActionBarIcon variant="add-photos" />
+            <ActionBarIcon variant="templates" />
+            <ActionBarIcon variant="preview" />
+            <ActionBarIcon variant="more" />
           </div>
         </div>
       </section>
