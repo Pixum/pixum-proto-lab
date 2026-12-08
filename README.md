@@ -43,6 +43,8 @@ pixum-proto-lab/
 4. Develop with `pnpm --filter <name> dev`.
 5. Add a link to `site-index/index.html`. This step is manual.
 
+The template shows each screen full-bleed on phones and in a centered phone frame (with a simulated status bar) on desktop. Screens go in `src/screens/` and have no bars or navigation by default. Nothing persists, so reloading the page resets the prototype. See [docs/prototype-template.md](docs/prototype-template.md).
+
 Do not create a `package-lock.json` in a new project. Its absence is what tells the deploy workflow to build it with pnpm.
 
 ### Opt into the shared design system

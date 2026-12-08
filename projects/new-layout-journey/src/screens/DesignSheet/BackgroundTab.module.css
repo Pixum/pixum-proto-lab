@@ -1,0 +1,67 @@
+/* Background tab, from the Figma "Color-swatches": 41px swatches, 8px apart, wrapping. */
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.swatch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 41px;
+  height: 41px;
+  margin: 0;
+  padding: 0;
+  border: var(--border-width-thin) solid var(--color-outline);
+  border-radius: var(--border-radius-xs);
+  color: var(--color-on-surface);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.swatch:focus-visible,
+.swatch:has(:focus-visible) {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: 2px;
+}
+
+.picker {
+  background: var(--color-surface-container);
+}
+
+.selected {
+  border: var(--border-width-medium) solid var(--color-primary);
+}
+
+.icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* The check on a dark swatch (black) would vanish in the dark text color. */
+.onDark {
+  background-color: var(--color-surface);
+}
+
+/* An invisible native control covering its swatch. */
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+}

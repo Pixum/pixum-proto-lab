@@ -11,8 +11,10 @@ export type BottomSheetProps = {
   onInfo?: () => void
   /** Shows the close button. An interactive sheet also calls it when dragged down off the screen. */
   onClose?: () => void
-  /** Interactive only. The sheet opens at 50% of its positioned parent (the screen) and slides out when false. Default true. */
+  /** Slides the sheet in and out when it changes. Interactive: opens at 50% of its positioned parent (the screen). Modal: stays where the screen places it and slides down out of view; the scrim is up to the screen. Default true. */
   open?: boolean
+  /** Icon buttons (`IconButton size="small"`) left of the close button (interactive only). */
+  actions?: ReactNode
   /** Under the title, e.g. chips or a checkbox (interactive only). */
   headerContent?: ReactNode
   children: ReactNode
@@ -24,15 +26,17 @@ type Snap = 'half' | 'full'
 const HIDDEN_AT_HALF = 4 / 9
 
 /**
- * Modal: the look only. Placing it at the bottom of the screen and the scrim are up to the screen.
+ * Modal: the look only, plus the slide when `open` changes. Placing it at the bottom of the screen and the scrim are up to the screen.
  * Interactive: fills the bottom of the nearest positioned parent (the screen). It opens at 50% of that height.
  * Dragging the handle up opens it to 90%, dragging it down closes it. Clicking the handle switches between the two.
+ * At 90% a scrim dims the screen above the sheet and blocks it.
  * Needs the icons `info` and `close` in the project's icons.json.
  */
-export function BottomSheet({ variant = 'modal', title, description, onInfo, onClose, open = true, headerContent, children, className }: BottomSheetProps) {
+export function BottomSheet({ variant = 'modal', title, description, onInfo, onClose, open = true, actions, headerContent, children, className }: BottomSheetProps) {
   const titleId = useId()
   const interactive = variant === 'interactive'
   const sheetRef = useRef<HTMLDivElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
   const [snap, setSnap] = useState<Snap>('half')
   const [dragY, setDragY] = useState<number | null>(null) // px moved from the snap position while dragging
   const drag = useRef({ startY: 0, startT: 0, moved: false })
@@ -41,6 +45,26 @@ export function BottomSheet({ variant = 'modal', title, description, onInfo, onC
   useEffect(() => {
     if (open) setSnap('half')
   }, [open])
+
+  // The page behind never scrolls while the sheet is open. Only the sheet's content scrolls,
+  // and an interactive sheet at half lets the page above it scroll.
+  useEffect(() => {
+    // Only the screen (nearest positioned parent) is locked. A sheet outside any screen, e.g. a demo on a long page, never blocks the page.
+    const screen = sheetRef.current?.offsetParent
+    if (!open || !screen || screen === document.body) return
+    const block = (e: Event) => {
+      const target = e.target as Node
+      if (contentRef.current?.contains(target)) return // shortcut: content may chain on old iOS (no overscroll-behavior), tolerated
+      if (interactive && snap === 'half' && !sheetRef.current?.contains(target)) return
+      if (e.cancelable) e.preventDefault()
+    }
+    screen.addEventListener('wheel', block, { passive: false })
+    screen.addEventListener('touchmove', block, { passive: false })
+    return () => {
+      screen.removeEventListener('wheel', block)
+      screen.removeEventListener('touchmove', block)
+    }
+  }, [open, interactive, snap])
 
   const base = (snap === 'half' ? HIDDEN_AT_HALF : 0) * (sheetRef.current?.offsetHeight ?? 0)
   // Never above full
@@ -84,14 +108,15 @@ export function BottomSheet({ variant = 'modal', title, description, onInfo, onC
         styles.sheet,
         styles[variant],
         interactive && snap === 'half' && styles.half,
-        interactive && !open && styles.closed,
+        !open && styles.closed,
         interactive && dragY !== null && styles.dragging,
         className,
       ].filter(Boolean).join(' ')}
       style={interactive && dragY !== null ? { transform: `translateY(calc(${snap === 'half' ? HIDDEN_AT_HALF * 100 : 0}% + ${offset}px))` } : undefined}
-      inert={interactive && !open ? true : undefined}
+      inert={!open ? true : undefined}
       onKeyDown={interactive ? onKeyDown : undefined}
     >
+      {interactive && <div className={[styles.scrim, open && snap === 'full' && styles.scrimOn].filter(Boolean).join(' ')} aria-hidden="true" />}
       <header className={styles.header}>
         {interactive ? (
           <button
@@ -119,6 +144,7 @@ export function BottomSheet({ variant = 'modal', title, description, onInfo, onC
               <span className="material-symbols-rounded icon-outlined">info</span>
             </IconButton>
           )}
+          {interactive && actions}
           {onClose && (
             <IconButton aria-label="Close" size="small" onClick={onClose}>
               <span className="material-symbols-rounded">close</span>
@@ -127,7 +153,7 @@ export function BottomSheet({ variant = 'modal', title, description, onInfo, onC
         </div>
         {interactive && headerContent && <div className={styles.headerContent}>{headerContent}</div>}
       </header>
-      <div className={styles.content}>{children}</div>
+      <div ref={contentRef} className={styles.content}>{children}</div>
     </div>
   )
 }

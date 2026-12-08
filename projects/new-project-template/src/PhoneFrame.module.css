@@ -1,0 +1,75 @@
+:global(body) {
+  margin: 0;
+  font-family: var(--text-body-font-family);
+  font-size: var(--text-body-font-size);
+  line-height: var(--text-body-line-height);
+}
+
+/* Simulated status bar. Hidden on phones, where the real one is shown. */
+.statusBar {
+  display: none;
+}
+
+/* Phones: the screen fills the viewport. Wider viewports: a centered phone-sized frame. */
+.frame {
+  min-height: 100dvh;
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  overflow-x: clip; /* not hidden: hidden makes the frame a scroll container and breaks the sticky bars on phones */
+}
+
+@media (min-width: 600px) {
+  .stage {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: var(--color-surface-container);
+  }
+
+  .frame {
+    width: 390px;
+    height: 844px;
+    min-height: 0;
+    max-height: 100dvh;
+    overflow-y: auto;
+    border-radius: var(--border-radius-3xl);
+    box-shadow: var(--elevation-3);
+  }
+
+  .statusBar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: block;
+    height: 54px;
+    background: var(--color-surface);
+  }
+
+  .time {
+    position: absolute;
+    left: 40px;
+    top: 17px;
+    font-weight: 600;
+    font-size: var(--text-subheadline-font-size);
+    line-height: 22px;
+    color: var(--color-on-surface);
+  }
+
+  .indicators {
+    position: absolute;
+    right: 32px;
+    top: 21px;
+  }
+
+  /* Dynamic Island: 126 x 37, 11px from the top. Hardware, so always black. */
+  .island {
+    position: absolute;
+    left: 50%;
+    top: 11px;
+    width: 126px;
+    height: 37px;
+    transform: translateX(-50%);
+    border-radius: var(--border-radius-full);
+    background: #000;
+  }
+}

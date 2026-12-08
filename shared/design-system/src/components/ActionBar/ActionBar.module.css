@@ -1,0 +1,12 @@
+/* Action bar, from the Figma "actionBar": a translucent pill with elevation 1. */
+
+.actionBar {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px 16px 4px;
+  border-radius: var(--border-radius-full);
+  background-color: var(--color-transparent-86);
+  box-shadow: var(--elevation-1);
+}

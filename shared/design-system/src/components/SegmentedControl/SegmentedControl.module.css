@@ -1,0 +1,57 @@
+/* Segmented Control, from the Figma "Segmented Control" (icon segments). Pressed, hover and disabled are not defined in Figma. */
+
+.control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 2px;
+  border-radius: var(--border-radius-full);
+  background-color: var(--color-surface-container-high);
+  overflow: clip;
+}
+
+.segment {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 48px;
+  margin: 0;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: var(--border-radius-full);
+  background: none;
+  color: var(--color-on-surface);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Focus: 2px ring with a 2px gap, as on Chip (the control clips, so the ring sits inside) */
+.segment:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: -2px;
+}
+
+.selected {
+  background-color: var(--color-surface);
+  box-shadow: var(--elevation-1);
+  color: var(--color-on-primary-container);
+}
+
+/* The icon is a one-color SVG drawn in the segment's text color. */
+.icon {
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}

@@ -19,9 +19,7 @@ export type TabbarProps = { className?: string } & (
   | { type: 'photo-selection'; preview: SelectionPreviewProps; count: number; label: string; subline?: string; action: Action }
 )
 
-const TAB_ICONS = { add: 'add', layouts: 'dashboard', background: 'water_drop' } as const
-
-/** Needs the icons `add`, `dashboard` and `water_drop` for the page editor, and `edit` for the photo selection. */
+/** Needs the icon `edit` for the photo selection. The page editor tabs use the Figma SVGs. */
 export function Tabbar(props: TabbarProps) {
   const className = (own: string) => [styles.tabbar, own, props.className].filter(Boolean).join(' ')
 
@@ -38,13 +36,7 @@ export function Tabbar(props: TabbarProps) {
         <div className={className(styles.pageEditor)}>
           {props.tabs.map((tab) => (
             <button key={tab.id} type="button" className={styles.tab} onClick={tab.onClick}>
-              {tab.id === 'embossing' ? (
-                <span className={styles.embossing} aria-hidden="true" />
-              ) : (
-                <span className="material-symbols-rounded" aria-hidden="true">
-                  {TAB_ICONS[tab.id]}
-                </span>
-              )}
+              <span className={`${styles.tabIcon} ${styles[tab.id]}`} aria-hidden="true" />
               <span>{tab.label}</span>
             </button>
           ))}

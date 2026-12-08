@@ -175,3 +175,15 @@ section {
   grid-template-columns: repeat(auto-fill, 85px);
   gap: 8px;
 }
+.header-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}

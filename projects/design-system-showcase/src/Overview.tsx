@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react'
 import tassen from './assets/tassen.jpg'
-import { ActionSheet, Alert, BottomBarIcon, BottomSheet, Button, Checkbox, Chip, Flag, FolderThumbnail, IconButton, ImageLabel, ImagePicker, InlineTip, List, ListItem, ListRow, Navbar, PhotoFolder, ProductTile, Radio, SearchBar, SelectionPreview, SingleChoiceItem, SourceBar, Stepper, Switch, Tabbar, TextField, Toast } from '@pixum/design-system'
+import { ActionBar, ActionBarIcon, ActionSheet, Alert, BottomBarIcon, BottomSheet, Button, Checkbox, Chip, Flag, FolderThumbnail, IconButton, ImageLabel, ImagePicker, InlineTip, List, ListItem, ListRow, Navbar, PhotoFolder, ProductTile, Radio, SearchBar, SegmentedControl, SelectionPreview, SingleChoiceItem, SourceBar, Stepper, Switch, Tabbar, TextField, Toast, ToolbarEditor } from '@pixum/design-system'
+
+import margin1 from './assets/margin-1.svg'
+import margin3 from './assets/margin-3.svg'
 
 const settings = <span className="material-symbols-rounded">settings</span>
 const close = <span className="material-symbols-rounded">close</span>
@@ -11,7 +14,7 @@ const entries: { id: string; name: string; description: string; preview: ReactNo
   {
     id: 'button',
     name: 'Button',
-    description: 'Primary, secondary, tertiary and highlighted buttons in medium, large and link sizes.',
+    description: 'Primäre, sekundäre, tertiäre und hervorgehobene Buttons in den Größen Medium, Large und Link.',
     preview: (
       <>
         <Button>Button</Button>
@@ -21,20 +24,20 @@ const entries: { id: string; name: string; description: string; preview: ReactNo
   },
   {
     id: 'icon-button',
-    name: 'Icon button',
-    description: 'Round icon-only button in three sizes, with or without a border.',
+    name: 'Icon-Button',
+    description: 'Runder Button nur mit Icon in drei Größen, mit oder ohne Rahmen.',
     preview: (
       <>
-        <IconButton aria-label="Close" size="large">{close}</IconButton>
-        <IconButton aria-label="Close" size="medium">{close}</IconButton>
-        <IconButton aria-label="Close" size="small">{close}</IconButton>
+        <IconButton aria-label="Schließen" size="large">{close}</IconButton>
+        <IconButton aria-label="Schließen" size="medium">{close}</IconButton>
+        <IconButton aria-label="Schließen" size="small">{close}</IconButton>
       </>
     ),
   },
   {
     id: 'chip',
-    name: 'Chip and chip group',
-    description: 'A selectable label. In a group, one chip is selected at a time.',
+    name: 'Chip und Chip-Gruppe',
+    description: 'Ein auswählbares Label. In einer Gruppe ist jeweils ein Chip ausgewählt.',
     preview: (
       <>
         <Chip selected>Label</Chip>
@@ -43,61 +46,85 @@ const entries: { id: string; name: string; description: string; preview: ReactNo
     ),
   },
   {
+    id: 'segmented-control',
+    name: 'Segmented Control',
+    description: 'Eine Auswahl aus Icon-Segmenten.',
+    preview: (
+      <div style={{ width: 240 }}>
+        <SegmentedControl
+          aria-label="Rand"
+          options={[
+            { value: '1', label: 'Kein Rand', icon: margin1 },
+            { value: '3', label: 'Mittlerer Rand', icon: margin3 },
+          ]}
+          value="3"
+          onChange={() => {}}
+        />
+      </div>
+    ),
+  },
+  {
+    id: 'toolbar-editor',
+    name: 'Editor-Toolbar',
+    description: 'Schwebende Toolbar für das ausgewählte Element: Textstil, Bearbeiten, Löschen.',
+    preview: <ToolbarEditor value="body" onChange={() => {}} onEdit={() => {}} onDelete={() => {}} />,
+  },
+  {
     id: 'checkbox',
     name: 'Checkbox',
-    description: 'Select one or more options. Unselected, selected, intermediate and error.',
+    description: 'Eine oder mehrere Optionen auswählen. Nicht ausgewählt, ausgewählt, unbestimmt und Fehler.',
     preview: (
       <>
-        <Checkbox aria-label="Unselected" />
-        <Checkbox aria-label="Selected" defaultChecked />
-        <Checkbox aria-label="Intermediate" indeterminate />
+        <Checkbox aria-label="Nicht ausgewählt" />
+        <Checkbox aria-label="Ausgewählt" defaultChecked />
+        <Checkbox aria-label="Unbestimmt" indeterminate />
       </>
     ),
   },
   {
     id: 'radio',
     name: 'Radio',
-    description: 'Select one option from a group.',
+    description: 'Eine Option aus einer Gruppe auswählen.',
     preview: (
       <>
-        <Radio name="overview-radio" value="a" aria-label="Unselected" />
-        <Radio name="overview-radio" value="b" aria-label="Selected" defaultChecked />
+        <Radio name="overview-radio" value="a" aria-label="Nicht ausgewählt" />
+        <Radio name="overview-radio" value="b" aria-label="Ausgewählt" defaultChecked />
       </>
     ),
   },
   {
     id: 'switch',
-    name: 'Switch',
-    description: 'Turn a setting on or off.',
+    name: 'Schalter',
+    description: 'Eine Einstellung ein- oder ausschalten.',
     preview: (
       <>
-        <Switch aria-label="Off" />
-        <Switch aria-label="On" defaultChecked />
+        <Switch aria-label="Aus" />
+        <Switch aria-label="Ein" defaultChecked />
       </>
     ),
   },
   {
     id: 'text-field',
-    name: 'Text field',
-    description: 'Single-line input with label, helper text, optional, error and disabled states.',
-    preview: <TextField label="E-mail" defaultValue="pavlin@pixum.de" />,
+    name: 'Textfeld',
+    description: 'Einzeiliges Eingabefeld mit Label, Hilfetext sowie den Zuständen optional, Fehler und deaktiviert.',
+    preview: <TextField label="E-Mail" defaultValue="pavlin@pixum.de" />,
   },
   {
     id: 'stepper',
     name: 'Stepper',
-    description: 'Increase or decrease a quantity. At the minimum it can turn into a trash button.',
-    preview: <Stepper aria-label="Quantity" value={2} onChange={() => {}} />,
+    description: 'Eine Menge erhöhen oder verringern. Beim Minimum kann er zum Papierkorb-Button werden.',
+    preview: <Stepper aria-label="Menge" value={2} onChange={() => {}} />,
   },
   {
     id: 'search-bar',
-    name: 'Search bar',
-    description: 'Pill-shaped search input with a clear button and an optional cancel button.',
-    preview: <SearchBar value="searchterm" onChange={() => {}} />,
+    name: 'Suchleiste',
+    description: 'Pillenförmiges Suchfeld mit Löschen-Button und optionalem Abbrechen-Button.',
+    preview: <SearchBar value="Suchbegriff" onChange={() => {}} />,
   },
   {
     id: 'product-tile',
-    name: 'Product tile',
-    description: 'Image tile that links to a product, big with a label pill or small with a title.',
+    name: 'Produktkachel',
+    description: 'Bildkachel, die zu einem Produkt führt, groß mit Label-Pille oder klein mit Titel.',
     preview: (
       <div style={{ width: 120 }}>
         <ProductTile variant="small" image={tassen} title="Tassen" />
@@ -106,57 +133,57 @@ const entries: { id: string; name: string; description: string; preview: ReactNo
   },
   {
     id: 'list',
-    name: 'List',
-    description: 'Rows for features, settings or information, grouped on a background. With icon, chevron or switch.',
+    name: 'Liste',
+    description: 'Zeilen für Funktionen, Einstellungen oder Informationen, gruppiert auf einem Hintergrund. Mit Icon, Chevron oder Schalter.',
     preview: (
       <div style={{ width: 200 }}>
         <List>
-          <ListRow icon={settings} title="Settings" chevron onClick={() => {}} />
-          <ListRow title="Account" onClick={() => {}} />
+          <ListRow icon={settings} title="Einstellungen" chevron onClick={() => {}} />
+          <ListRow title="Konto" onClick={() => {}} />
         </List>
       </div>
     ),
   },
   {
     id: 'list-item',
-    name: 'List item',
-    description: 'One option out of several. Clicking it selects it and usually closes the page.',
+    name: 'Listeneintrag',
+    description: 'Eine Option von mehreren. Ein Klick wählt sie aus und schließt meist die Seite.',
     preview: (
       <div style={{ width: 200 }}>
-        <ListItem title="Selected" selected />
+        <ListItem title="Ausgewählt" selected />
         <ListItem title="Option" />
       </div>
     ),
   },
   {
     id: 'single-choice-item',
-    name: 'Single choice item',
-    description: 'A choice in a group, for example in a configuration. Choosing does not confirm.',
+    name: 'Einzelauswahl-Eintrag',
+    description: 'Eine Auswahl in einer Gruppe, zum Beispiel in einer Konfiguration. Die Auswahl bestätigt nichts.',
     preview: (
       <div style={{ width: 200 }}>
         <SingleChoiceItem name="overview-choice" value="a" title="A5" checked readOnly />
-        <SingleChoiceItem name="overview-choice" value="b" title="A4" description="recommended" checked={false} readOnly />
+        <SingleChoiceItem name="overview-choice" value="b" title="A4" description="empfohlen" checked={false} readOnly />
       </div>
     ),
   },
   {
     id: 'toast',
     name: 'Toast',
-    description: 'A short message that floats above the page. Neutral, success or error, with an optional action.',
+    description: 'Eine kurze Meldung, die über der Seite schwebt. Neutral, Erfolg oder Fehler, mit optionaler Aktion.',
     preview: (
       <div style={{ width: 220 }}>
-        <Toast variant="success" title="Saved" description="Your changes are in" />
+        <Toast variant="success" title="Gespeichert" description="Deine Änderungen sind übernommen" />
       </div>
     ),
   },
   {
     id: 'bottom-sheet',
-    name: 'Bottom sheet',
-    description: 'A panel from the bottom of the screen. Modal over a scrim, or interactive with a header that stays.',
+    name: 'Bottom Sheet',
+    description: 'Ein Panel vom unteren Bildschirmrand. Modal über einem Scrim oder interaktiv mit einem Header, der stehen bleibt.',
     preview: (
       <div style={{ width: 220 }}>
-        <BottomSheet title="Headline" description="Description">
-          <p style={{ margin: 0 }}>Content</p>
+        <BottomSheet title="Überschrift" description="Beschreibung">
+          <p style={{ margin: 0 }}>Inhalt</p>
         </BottomSheet>
       </div>
     ),
@@ -164,47 +191,47 @@ const entries: { id: string; name: string; description: string; preview: ReactNo
   {
     id: 'alert',
     name: 'Alert',
-    description: 'A short question the user has to answer, with a primary and an optional secondary action.',
+    description: 'Eine kurze Frage, die der Nutzer beantworten muss, mit einer primären und einer optionalen sekundären Aktion.',
     preview: (
       <div style={{ width: 220 }}>
-        <Alert title="Titel" description="Alert description line" primaryAction={{ label: 'Primary', onClick: () => {} }} secondaryAction={{ label: 'Secondary', onClick: () => {} }} />
+        <Alert title="Titel" description="Beschreibungszeile des Alerts" primaryAction={{ label: 'Primär', onClick: () => {} }} secondaryAction={{ label: 'Sekundär', onClick: () => {} }} />
       </div>
     ),
   },
   {
     id: 'action-sheet',
-    name: 'Action sheet',
-    description: 'A list of options from the bottom of the screen, with a separate cancel button.',
+    name: 'Action Sheet',
+    description: 'Eine Liste von Optionen vom unteren Bildschirmrand, mit separatem Abbrechen-Button.',
     preview: (
       <div style={{ width: 220 }}>
-        <ActionSheet aria-label="Actions" options={[{ label: 'Option', onClick: () => {} }, { label: 'Option', onClick: () => {} }]} onCancel={() => {}} />
+        <ActionSheet aria-label="Aktionen" options={[{ label: 'Option', onClick: () => {} }, { label: 'Option', onClick: () => {} }]} onCancel={() => {}} />
       </div>
     ),
   },
   {
     id: 'image-picker',
-    name: 'Image picker',
-    description: 'A photo in a picker grid. Selected with a check or a stepper, or marked as favorite.',
+    name: 'Bildauswahl',
+    description: 'Ein Foto in einem Auswahlraster. Ausgewählt mit Haken oder Stepper oder als Favorit markiert.',
     preview: (
       <div style={{ width: 96 }}>
-        <ImagePicker src={tassen} alt="Mug" selected onSelect={() => {}} onExpand={() => {}} />
+        <ImagePicker src={tassen} alt="Tasse" selected onSelect={() => {}} onExpand={() => {}} />
       </div>
     ),
   },
   {
     id: 'photo-folder',
-    name: 'Photo folder',
-    description: 'An album with its cover photo and name. Square, or round when highlighted.',
+    name: 'Fotoordner',
+    description: 'Ein Album mit Titelfoto und Name. Quadratisch oder rund, wenn hervorgehoben.',
     preview: (
       <div style={{ width: 96 }}>
-        <PhotoFolder src={tassen} title="Folder" subtitle="12 Photos" />
+        <PhotoFolder src={tassen} title="Ordner" subtitle="12 Fotos" />
       </div>
     ),
   },
   {
     id: 'folder-thumbnail',
-    name: 'Folder thumbnail',
-    description: 'The cover photo of a folder, square or round, with an optional icon or "+21".',
+    name: 'Ordner-Vorschaubild',
+    description: 'Das Titelfoto eines Ordners, quadratisch oder rund, mit optionalem Icon oder „+21“.',
     preview: (
       <div style={{ width: 72 }}>
         <FolderThumbnail shape="round" src={tassen} more="+21" />
@@ -214,44 +241,44 @@ const entries: { id: string; name: string; description: string; preview: ReactNo
   {
     id: 'flag',
     name: 'Flag',
-    description: 'A small badge, such as "recommended" or "new".',
+    description: 'Ein kleines Badge, zum Beispiel „empfohlen“ oder „neu“.',
     preview: (
       <>
-        <Flag>recommended</Flag>
-        <Flag state="secondary">new</Flag>
+        <Flag>empfohlen</Flag>
+        <Flag state="secondary">neu</Flag>
       </>
     ),
   },
   {
     id: 'image-label',
-    name: 'Image label',
-    description: 'A small label with a check, laid over an image.',
-    preview: <ImageLabel>Page 1</ImageLabel>,
+    name: 'Bild-Label',
+    description: 'Ein kleines Label mit Haken, über einem Bild.',
+    preview: <ImageLabel>Seite 1</ImageLabel>,
   },
   {
     id: 'inline-tip',
-    name: 'Inline tip',
-    description: 'A tip inside the page flow, in a default, highlight or success theme.',
+    name: 'Inline-Tipp',
+    description: 'Ein Tipp im Seitenfluss, im Standard-, Highlight- oder Erfolgs-Theme.',
     preview: (
       <div style={{ width: 220 }}>
-        <InlineTip theme="highlight" title="Tip" description="Open the layout tab." />
+        <InlineTip theme="highlight" title="Tipp" description="Öffne den Layout-Tab." />
       </div>
     ),
   },
   {
     id: 'navbar',
-    name: 'Navbar and topbar',
-    description: 'The bar at the top of a screen, in six types.',
+    name: 'Navbar und Topbar',
+    description: 'Die Leiste am oberen Bildschirmrand, in sechs Typen.',
     preview: (
       <div style={{ width: 300 }}>
-        <Navbar type="page-navigation" title="Page" onBack={() => {}} />
+        <Navbar type="page-navigation" title="Seite" onBack={() => {}} />
       </div>
     ),
   },
   {
     id: 'tabbar',
-    name: 'Tabbar, bottombar and tab items',
-    description: 'The bar at the bottom of a screen, in six types.',
+    name: 'Tabbar, Bottombar und Tab-Einträge',
+    description: 'Die Leiste am unteren Bildschirmrand, in sechs Typen.',
     preview: (
       <div style={{ width: 300 }}>
         <Tabbar type="home">
@@ -264,8 +291,8 @@ const entries: { id: string; name: string; description: string; preview: ReactNo
   },
   {
     id: 'source-bar',
-    name: 'Source bar',
-    description: 'A row of photo sources, with the selected one marked.',
+    name: 'Quellenleiste',
+    description: 'Eine Reihe von Fotoquellen, die ausgewählte ist markiert.',
     preview: (
       <div style={{ width: 300 }}>
         <SourceBar sources={['ios-gallery', 'google', 'add']} value="ios-gallery" onChange={() => {}} />
@@ -274,18 +301,33 @@ const entries: { id: string; name: string; description: string; preview: ReactNo
   },
   {
     id: 'selection-preview',
-    name: 'Selection preview',
-    description: 'Thumbnail of the selected photos with an edit icon.',
-    preview: <SelectionPreview aria-label="Edit selection" front={tassen} />,
+    name: 'Auswahlvorschau',
+    description: 'Vorschaubild der ausgewählten Fotos mit Bearbeiten-Icon.',
+    preview: <SelectionPreview aria-label="Auswahl bearbeiten" front={tassen} />,
+  },
+  {
+    id: 'action-bar',
+    name: 'Action Bar',
+    description: 'Die Pille mit den Bearbeitungsaktionen des Projekt-Builders.',
+    preview: (
+      <div style={{ width: 288 }}>
+        <ActionBar>
+          <ActionBarIcon variant="add-photos" />
+          <ActionBarIcon variant="templates" />
+          <ActionBarIcon variant="preview" />
+          <ActionBarIcon variant="more" />
+        </ActionBar>
+      </div>
+    ),
   },
 ]
 
 export function Overview() {
   return (
     <section id="overview">
-      <h2>Components</h2>
+      <h2>Komponenten</h2>
       <p className="note">
-        {entries.length} components. Open a card for every variant and state.
+        {entries.length} Komponenten. Öffne eine Karte für alle Varianten und Zustände.
       </p>
       <div className="cards">
         {entries.map((e) => (
