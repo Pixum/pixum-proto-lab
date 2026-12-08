@@ -50,15 +50,39 @@
   outline-offset: -2px;
 }
 
-/* Embossing icon: the Figma SVG, colored by the text color */
-.embossing {
+/* Page editor tab icons: the Figma SVGs, colored by the text color */
+.tabIcon {
   display: block;
   flex: none;
   width: 24px;
   height: 24px;
   background-color: currentColor;
-  -webkit-mask: url('../../icons/embossing.svg') center / contain no-repeat;
-  mask: url('../../icons/embossing.svg') center / contain no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.embossing {
+  -webkit-mask-image: url('../../icons/embossing.svg');
+  mask-image: url('../../icons/embossing.svg');
+}
+
+.add {
+  -webkit-mask-image: url('../../icons/tab-add.svg');
+  mask-image: url('../../icons/tab-add.svg');
+}
+
+.layouts {
+  -webkit-mask-image: url('../../icons/tab-layouts.svg');
+  mask-image: url('../../icons/tab-layouts.svg');
+}
+
+.background {
+  -webkit-mask-image: url('../../icons/tab-background.svg');
+  mask-image: url('../../icons/tab-background.svg');
 }
 
 /* Cart icon of the project builder button: the Figma SVG, colored by the text color */

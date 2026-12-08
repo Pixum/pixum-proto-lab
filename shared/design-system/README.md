@@ -12,7 +12,7 @@ When you add a component, add its section in the showcase's `src/App.tsx` (with 
 |---|---|---|
 | `src/tokens/` | Design tokens | `colors.css` (`--color-*`, Light in `:root`, Dark under `:root[data-theme='dark']`), `typography.css` (`--text-<style>-*`, in rem), `effects.css` (`--elevation-1..3`, `--blur-md`) and `borders.css` (`--border-width-*`, `--border-radius-*`) |
 | `src/fonts/` | Font files and `fonts.css` (`@font-face`) for Bricolage Grotesque and Inter (both variable fonts) | done |
-| `src/components/` | Reusable UI components, one folder each with a CSS Module | `Button`, `IconButton`, `Chip`, `ChipGroup`, `Checkbox`, `Radio`, `Switch`, `TextField`, `Stepper`, `SearchBar`, `ProductTile`, `List`, `ListRow`, `ListItem`, `SingleChoiceItem`, `Flag`, `ImageLabel`, `ImagePicker`, `PhotoFolder`, `FolderThumbnail`, `Toast`, `BottomSheet`, `Alert`, `ActionSheet`, `InlineTip`, `Navbar`, `Topbar`, `Tabbar`, `Bottombar`, `BottomBarIcon`, `SourceBar`, `SourceBarIcon`, `SelectionPreview` |
+| `src/components/` | Reusable UI components, one folder each with a CSS Module | `Button`, `IconButton`, `Chip`, `ChipGroup`, `SegmentedControl`, `Checkbox`, `Radio`, `Switch`, `TextField`, `Stepper`, `SearchBar`, `ProductTile`, `List`, `ListRow`, `ListItem`, `SingleChoiceItem`, `Flag`, `ImageLabel`, `ImagePicker`, `PhotoFolder`, `FolderThumbnail`, `Toast`, `BottomSheet`, `Alert`, `ActionSheet`, `InlineTip`, `Navbar`, `Topbar`, `Tabbar`, `Bottombar`, `BottomBarIcon`, `SourceBar`, `SourceBarIcon`, `SelectionPreview`, `ActionBar`, `ActionBarIcon`, `ToolbarEditor` |
 | `src/icons/` | Icon CSS defaults (`icons.css`: Rounded, weight 400, filled). The font is generated per project, see Icons | done |
 | `scripts/` | `pixum-icons`: generates the per-project icon font | done |
 | `src/styles/` | Shared CSS, exported as `@pixum/design-system/styles` | `index.css` imports fonts, icon defaults and all tokens |
@@ -230,7 +230,7 @@ Built from the Figma "modal-bottom-sheet" and "interactive-bottom-sheet" (with t
 <BottomSheet variant="interactive" open={open} onClose={() => setOpen(false)} title="Headline" headerContent={<ChipGroup …/>}>…</BottomSheet>
 ```
 
-- `variant` `modal` (default) or `interactive`. `onInfo` is modal only, `headerContent` (chips, a checkbox) and `open` are interactive only.
+- `variant` `modal` (default) or `interactive`. `onInfo` is modal only, `headerContent` (chips, a checkbox), `actions` (small `IconButton`s left of Close) and `open` are interactive only.
 - **Modal:** the look only, white with a rounded top (`role="dialog"`). Placing it at the bottom and the scrim are up to the screen. Width is 100% up to 640px, Figma: 392px.
 - **Interactive:** blue, with hairlines around the header, for content the user keeps working with. It positions itself inside its nearest positioned parent, so put it in the screen container (`position: relative`). It opens at 50% of that height. Dragging the handle up opens it to 90%, dragging it down closes it (it calls `onClose`, and goes back to 50% if there is none). A click on the handle, or Enter on it, switches between 50% and 90%. Escape calls `onClose`. The content scrolls under the fixed header. `open={false}` slides it out and makes it `inert`.
 - **Icons:** needs `info` and `close`.
@@ -329,7 +329,7 @@ Built from the Figma "Navigation" page. The status bar and the home indicator ar
 | `photo-selection` | `preview` (the props of `SelectionPreview`), `count`, `label`, `subline`, `action` |
 
 - **Slots:** `actions` takes `IconButton`s (use `bordered={false}`, as in Figma) or a link `Button`. Button names are English ("Back", "Close", "Search"), and `backLabel`, `closeLabel` and `searchLabel` replace them. All other texts come from the props.
-- **Icons:** `arrow_back`, `close`, `more_vert`, `search` (Navbar), `add`, `dashboard`, `water_drop`, `edit` (Tabbar), and the ones of `SearchBar`, `SourceBar` and `BottomBarIcon`.
+- **Icons:** `arrow_back`, `close`, `more_vert`, `search` (Navbar), `edit` (Tabbar), and the ones of `SearchBar`, `SourceBar` and `BottomBarIcon`.
 
 ### BottomBarIcon
 
