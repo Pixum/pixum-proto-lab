@@ -74,6 +74,18 @@ export function PageEditor({ spreads, page, onPageChange, onLayoutChange, onBack
     vv.addEventListener('resize', update)
     return () => vv.removeEventListener('resize', update)
   }, [typing])
+  // No scrolling while the keyboard is open: the page is zoomed to the text field and must stay put.
+  useEffect(() => {
+    if (!typing) return
+    const stop = (e: TouchEvent) => e.preventDefault()
+    const reset = () => window.scrollTo(0, 0)
+    document.addEventListener('touchmove', stop, { passive: false })
+    window.visualViewport?.addEventListener('scroll', reset)
+    return () => {
+      document.removeEventListener('touchmove', stop)
+      window.visualViewport?.removeEventListener('scroll', reset)
+    }
+  }, [typing])
   // Shown for a few seconds when a layout change left texts without a block.
   const [unplacedToast, setUnplacedToast] = useState(false)
   useEffect(() => {
@@ -191,7 +203,7 @@ export function PageEditor({ spreads, page, onPageChange, onLayoutChange, onBack
       </main>
       {typing && (
         // Pointer down must not take the focus from the text field: its blur would save the text.
-        <div className={styles.styleBar} style={{ bottom: keyboard }} onPointerDown={(e) => e.preventDefault()}>
+        <div className={styles.styleBar} style={{ bottom: keyboard }} onMouseDown={(e) => e.preventDefault()}>
           <ChipGroup aria-label="Textstil" value={draftStyle} onChange={(v) => setDraftStyle(v as TextStyleName)}>
             {TEXT_STYLES.map((s) => (
               <Chip key={s.value} value={s.value}>{s.label}</Chip>
