@@ -89,6 +89,11 @@ function SlotEditor({ style, singleLine, initialValue, onCommit }: { style: CSSP
       className={styles.editor}
       ref={ref}
       defaultValue={initialValue}
+      // Keeps iOS from showing its autofill bar (key, card, pin), so the style chips take that spot.
+      autoComplete="off"
+      autoCorrect="off"
+      spellCheck={false}
+      data-form-type="other"
       style={style}
       onClick={(e) => e.stopPropagation()}
       onBlur={(e) => onCommit(e.currentTarget.value)}

@@ -125,14 +125,13 @@
   }
 }
 
-/* The text style chips, right above the keyboard. */
+/* The text style chips, in the keyboard's accessory row. The right side stays free for iOS's close-keyboard button. */
 .styleBar {
   position: absolute;
   left: 0;
-  right: 0;
+  right: 64px;
   z-index: 3;
   display: flex;
-  justify-content: center;
-  padding: 12px 16px;
-  background: var(--color-surface);
+  justify-content: flex-start;
+  padding: 8px 16px;
 }
