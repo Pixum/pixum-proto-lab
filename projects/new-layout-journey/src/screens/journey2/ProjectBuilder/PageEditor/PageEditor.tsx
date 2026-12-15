@@ -98,7 +98,7 @@ export function PageEditor({ spreads, page, onPageChange, onLayoutChange, onBack
   // Zoom the page so the text field fills the free area above the keyboard. Measured before the zoom is applied.
   useLayoutEffect(() => {
     if (!typing) return setZoom(undefined)
-    const field = content.current!.querySelector('textarea')
+    const field = content.current!.querySelector('[data-slot-editor]')
     if (!field) return
     const f = field.getBoundingClientRect()
     const box = layer.current!.getBoundingClientRect()
@@ -190,8 +190,8 @@ export function PageEditor({ spreads, page, onPageChange, onLayoutChange, onBack
         </div>
       </main>
       {typing && (
-        // Pointer down must not take the focus from the text field: its blur would save the text.
-        <div className={styles.styleBar} style={{ bottom: keyboard }} onPointerDown={(e) => e.preventDefault()}>
+        // Mouse down must not take the focus from the text field: its blur would save the text. (iOS ignores preventDefault on pointerdown.)
+        <div className={styles.styleBar} style={{ bottom: keyboard }} onMouseDown={(e) => e.preventDefault()}>
           <ChipGroup aria-label="Textstil" value={draftStyle} onChange={(v) => setDraftStyle(v as TextStyleName)}>
             {TEXT_STYLES.map((s) => (
               <Chip key={s.value} value={s.value}>{s.label}</Chip>
