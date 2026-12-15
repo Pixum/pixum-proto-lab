@@ -3,6 +3,7 @@ import { BottomSheet, Button, IconButton, Navbar, Topbar } from '@pixum/design-s
 import { defaultValues, type VariableValue } from '../../../variables/schema'
 import { useVariables } from '../../../variables/store'
 import { spreads } from '../../spreads'
+import { clipartOf, useDesign } from '../../../cliparts'
 import designs from '../designs.json'
 import { journeyImage } from '../images'
 import shared from '../Journey.module.css'
@@ -19,10 +20,14 @@ export function DesignTemplates({ onBack, onNext }: { onBack: () => void; onNext
   const [index, setIndex] = useState(0)
   const [slide, setSlide] = useState(0)
   const design = designs[index]
+  // The preview spreads with the cliparts of the chosen design.
+  const designId = useDesign((s) => s.id)
+  const previews = PREVIEW_SPREADS.map((spread, s) => spread.map((page, j) => page && { ...page, clipart: clipartOf(designId, (s + 1) * 2 + j) }))
   const page = (step: number) => setSlide((i) => (i + step + SLIDES) % SLIDES)
   const choose = (i: number) => {
     // The previews and the Project Builder read the look from this store. Start from the defaults so no earlier look leaks in.
     useVariables.getState().setValues({ ...defaultValues(), ...(designs[i].settings as Record<string, VariableValue>) })
+    useDesign.getState().setId(designs[i].id)
     setIndex(i)
     setSlide(0)
     setOpen(true)
@@ -50,7 +55,7 @@ export function DesignTemplates({ onBack, onNext }: { onBack: () => void; onNext
             {slide === 0 ? (
               <img className={styles.previewImage} src={journeyImage(design.image)} alt="" />
             ) : (
-              <SpreadPreview spread={PREVIEW_SPREADS[slide - 1]} />
+              <SpreadPreview spread={previews[slide - 1]} />
             )}
             <div className={styles.arrows}>
               <IconButton aria-label="Zurück blättern" onClick={() => page(-1)}>

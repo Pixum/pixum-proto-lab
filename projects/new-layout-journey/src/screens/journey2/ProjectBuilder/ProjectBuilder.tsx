@@ -5,6 +5,7 @@ import { PageEditor } from './PageEditor/PageEditor'
 import { SpreadList } from './SpreadList/SpreadList'
 import { assignPhotos, spreads, type Spreads } from './spreads'
 import type { LayoutDef, PageTexts, TextSlot, TextStyleName } from '../../../layouts/types'
+import { clipartOf, newSticker, useDesign, type ClipartEdit, type Sticker } from '../../../cliparts'
 import { useVariables } from '../../../variables/store'
 import styles from './ProjectBuilder.module.css'
 
@@ -18,15 +19,21 @@ export function ProjectBuilder({ onBack, onFinish }: { onBack?: () => void; onFi
   const [backgrounds, setBackgrounds] = useState<Record<number, string>>({})
   // Texts added in the page editor, by page number.
   const [texts, setTexts] = useState<Record<number, PageTexts>>({})
+  // Cliparts the user dragged or deleted, by page number. A dragged clipart keeps its place whatever the layout or variables do.
+  const [clipartEdits, setClipartEdits] = useState<Record<number, ClipartEdit>>({})
+  // Cliparts added from the Sticker sheet, by page number.
+  const [stickers, setStickers] = useState<Record<number, Sticker[]>>({})
+  const design = useDesign((s) => s.id)
+  useEffect(() => setClipartEdits({}), [design])
   // Picking the global background in the Design sheet overwrites the pages' own colors.
   const globalBackground = useVariables((s) => s.values.background as string)
   useEffect(() => setBackgrounds({}), [globalBackground])
   const pages: Spreads = useMemo(
     () => spreads.map((spread, i) => spread.map((page, j) => {
       const content = picked[i * 2 + j] ?? page
-      return content && { ...content, background: backgrounds[i * 2 + j], texts: texts[i * 2 + j] }
+      return content && { ...content, background: backgrounds[i * 2 + j], texts: texts[i * 2 + j], clipart: clipartOf(design, i * 2 + j, clipartEdits[i * 2 + j]), stickers: stickers[i * 2 + j] }
     })),
-    [picked, backgrounds, texts],
+    [picked, backgrounds, texts, design, clipartEdits, stickers],
   )
   const screen = useRef<HTMLDivElement>(null)
   // The page editor and the Design page fill the screen and don't scroll: lock the document (phones) and the phone frame (desktop).
@@ -129,7 +136,7 @@ export function ProjectBuilder({ onBack, onFinish }: { onBack?: () => void; onFi
           />
         </div>
       )}
-      {editing !== null && <PageEditor spreads={pages} page={editing} onPageChange={setEditing} onLayoutChange={pickLayout} onBackgroundChange={(page, color) => setBackgrounds((b) => ({ ...b, [page]: color }))} onTextAdd={addText} onTextStyle={setTextStyle} onTextDelete={deleteText} onClosed={() => setEditing(null)} />}
+      {editing !== null && <PageEditor spreads={pages} page={editing} onPageChange={setEditing} onLayoutChange={pickLayout} onBackgroundChange={(page, color) => setBackgrounds((b) => ({ ...b, [page]: color }))} onTextAdd={addText} onTextStyle={setTextStyle} onTextDelete={deleteText} onClipartMove={(page, x, y) => setClipartEdits((c) => ({ ...c, [page]: { x, y } }))} onClipartDelete={(page) => setClipartEdits((c) => ({ ...c, [page]: 'deleted' }))} onStickerAdd={(page, src) => { const k = newSticker(src); setStickers((s) => ({ ...s, [page]: [...(s[page] ?? []), k] })); return k.id }} onStickerMove={(page, id, x, y) => setStickers((s) => ({ ...s, [page]: s[page].map((k) => (k.id === id ? { ...k, x, y } : k)) }))} onStickerDelete={(page, id) => setStickers((s) => ({ ...s, [page]: s[page].filter((k) => k.id !== id) }))} onClosed={() => setEditing(null)} />}
     </div>
   )
 }

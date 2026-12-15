@@ -1,3 +1,4 @@
+import type { Clipart, Sticker } from '../../../cliparts'
 import { library } from '../../../layouts/library'
 import type { LayoutDef, PageTexts } from '../../../layouts/types'
 
@@ -31,7 +32,7 @@ const bookPages = pages.map((page, i) => (i === 0 || i === pages.length - 1 ? nu
 export const spreads = Array.from({ length: bookPages.length / 2 }, (_, i) => bookPages.slice(i * 2, i * 2 + 2))
 
 // `background` is set once the user picks a color for this page only; `texts` once the user adds text.
-export type PageContent = { layout: LayoutDef; photos: string[]; background?: string; texts?: PageTexts }
+export type PageContent = { layout: LayoutDef; photos: string[]; background?: string; texts?: PageTexts; clipart?: Clipart; stickers?: Sticker[] }
 export type Spreads = (PageContent | null)[][]
 
 // Photos for a layout picked later: the first N of the page's own photos, so a layout change keeps the ones already shown.

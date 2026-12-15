@@ -80,6 +80,11 @@
   mask-image: url('../../icons/tab-layouts.svg');
 }
 
+.sticker {
+  -webkit-mask-image: url('../../icons/tab-sticker.svg');
+  mask-image: url('../../icons/tab-sticker.svg');
+}
+
 .background {
   -webkit-mask-image: url('../../icons/tab-background.svg');
   mask-image: url('../../icons/tab-background.svg');

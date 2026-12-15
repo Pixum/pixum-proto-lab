@@ -12,7 +12,7 @@ export function SpreadList({ spreads, onSelect }: { spreads: Spreads; onSelect: 
             {spread.map((page, j) => (
               page ? (
                 <button type="button" className={styles.page} key={j} aria-label={`Seite ${i * 2 + j} bearbeiten`} data-list-page={i * 2 + j} onClick={() => onSelect(i * 2 + j)}>
-                  <LayoutPage layout={page.layout} photos={page.photos} background={page.background} texts={page.texts} />
+                  <LayoutPage layout={page.layout} photos={page.photos} background={page.background} texts={page.texts} clipart={page.clipart} stickers={page.stickers} />
                 </button>
               ) : (
                 <div className={styles.page} key={j}>

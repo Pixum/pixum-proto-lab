@@ -69,11 +69,33 @@
   width: 100%;
 }
 
-/* A clipart: placed and tilted inline, on top of photos and text, never clickable. */
+/* Clips a clipart at the page edge. Separate from the page, so the floating toolbar above the page is not cut off. */
+.clipLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* A clipart: placed and tilted inline, on top of photos and text, not clickable unless it is selectable. */
 .clipart {
   position: absolute;
+  pointer-events: none;
+}
+
+.clipart img {
+  display: block;
+  width: 100%;
   height: auto;
   pointer-events: none;
+  user-select: none;
+}
+
+/* In the page editor: tap to select, drag to move. */
+.clipartSelectable {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
 }
 
 /* A body text block replaces a placeholder or spacer: wraps, clipped to the block, vertical position set inline. */
@@ -109,7 +131,7 @@
   place-content: center;
   padding: 0;
   border: 1px dashed #262433;
-  background: rgba(255, 255, 255, 0.6);
+  background: transparent;
   cursor: pointer;
 }
 
@@ -119,7 +141,7 @@
   box-sizing: border-box;
   resize: none;
   border: 1px dashed #262433;
-  background: rgba(255, 255, 255, 0.85);
+  background: transparent;
   outline: none;
 }
 

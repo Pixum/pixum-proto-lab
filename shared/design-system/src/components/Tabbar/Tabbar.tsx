@@ -4,7 +4,7 @@ import { SelectionPreview, type SelectionPreviewProps } from '../SelectionPrevie
 import styles from './Tabbar.module.css'
 
 type Action = { label: string; onClick?: () => void }
-type EditorTab = { id: 'embossing' | 'add' | 'layouts' | 'background'; label: string; onClick?: () => void }
+type EditorTab = { id: 'embossing' | 'add' | 'layouts' | 'sticker' | 'background'; label: string; onClick?: () => void }
 
 // Each type has its own props, as in Figma, and TypeScript rejects the rest.
 export type TabbarProps = { className?: string } & (

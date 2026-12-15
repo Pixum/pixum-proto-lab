@@ -5,8 +5,9 @@ import { useVariables } from '../variables/store'
 import { useLayoutSettings } from './useLayoutSettings'
 import { useTextStyle } from './useTextStyle'
 import type { LayoutDef, PageTexts, TextSlot, TextStyleName } from './types'
-import addIcon from './add.svg'
+import addIcon from './add-circle.svg'
 import styles from './LayoutPage.module.css'
+import type { Sticker } from '../cliparts'
 
 // Sample text for every body text block, until real text exists.
 const BODY_TEXT =
@@ -38,32 +39,75 @@ function clipartPoint(rect: { left: number; top: number; width: number; height: 
   return { x, y, tilt: x < cx ? -1 : 1 }
 }
 
+type ClipartSelect = { selected: boolean; onSelect: () => void; onMove: (x: number, y: number) => void; onDelete: () => void }
+
 // A clipart kept inside its page: the whole tilted image must fit, so near an edge it moves inward by the
 // smallest amount instead of leaving the page. Needs the image's proportions, known once it has loaded.
-function Clipart({ src, x, y, tilt, page }: { src: string; x: number; y: number; tilt: number; page: PageSize }) {
+// Once the user has placed it (`free`) it may sit anywhere, also partly outside: only its center stays on the page.
+// With `select` it can be tapped (selected, with a delete toolbar) and dragged; the toolbar is hidden while dragging.
+function Clipart({ src, x, y, tilt, page, free, select }: { src: string; x: number; y: number; tilt: number; page: PageSize; free: boolean; select?: ClipartSelect }) {
   const [ratio, setRatio] = useState<number>() // natural height / width
+  const [drag, setDrag] = useState<{ x: number; y: number }>() // center in px while being dragged
+  const layer = useRef<HTMLDivElement>(null)
+  const start = useRef<{ px: number; py: number; cx: number; cy: number; moved: boolean }>(undefined)
   const w = CLIPART_WIDTH * page.width
   const h = w * (ratio ?? 1)
   const a = (CLIPART_TILT * Math.PI) / 180
   // Size of the box around the tilted image.
   const boxW = w * Math.cos(a) + h * Math.sin(a)
   const boxH = w * Math.sin(a) + h * Math.cos(a)
-  const cx = Math.min(Math.max(x, boxW / 2), page.width - boxW / 2)
-  const cy = Math.min(Math.max(y, boxH / 2), page.height - boxH / 2)
+  const place = drag ?? (free ? { x, y } : { x: Math.min(Math.max(x, boxW / 2), page.width - boxW / 2), y: Math.min(Math.max(y, boxH / 2), page.height - boxH / 2) })
+  const clamp = (v: number, max: number) => Math.min(Math.max(v, 0), max)
+  // The page is scaled by the editor's zoom: pointer distances are converted to page px.
+  const toPage = () => page.width / layer.current!.getBoundingClientRect().width
   return (
-    <img
-      className={styles.clipart}
-      src={src}
-      alt=""
-      onLoad={(e) => setRatio(e.currentTarget.naturalHeight / e.currentTarget.naturalWidth || 1)}
-      style={{
-        left: `${(cx / page.width) * 100}%`,
-        top: `${(cy / page.height) * 100}%`,
-        width: `${CLIPART_WIDTH * 100}%`,
-        transform: `translate(-50%, -50%) rotate(${tilt * CLIPART_TILT}deg)`,
-        visibility: ratio ? 'visible' : 'hidden', // not before the size is known, so it never shows outside the page
-      }}
-    />
+    <>
+      <div ref={layer} className={styles.clipLayer}>
+        <div
+          className={`${styles.clipart} ${select ? styles.clipartSelectable : ''}`}
+          data-selected={select?.selected || undefined}
+          style={{
+            left: `${(place.x / page.width) * 100}%`,
+            top: `${(place.y / page.height) * 100}%`,
+            width: `${CLIPART_WIDTH * 100}%`,
+            transform: `translate(-50%, -50%) rotate(${tilt * CLIPART_TILT}deg)`,
+            visibility: ratio ? 'visible' : 'hidden', // not before the size is known, so it never shows outside the page
+          }}
+          onClick={select && ((e) => e.stopPropagation())}
+          onPointerDown={select && ((e) => {
+            e.stopPropagation()
+            e.currentTarget.setPointerCapture(e.pointerId)
+            start.current = { px: e.clientX, py: e.clientY, cx: place.x, cy: place.y, moved: false }
+          })}
+          onPointerMove={select && ((e) => {
+            const s = start.current
+            if (!s) return
+            const k = toPage()
+            const dx = (e.clientX - s.px) * k
+            const dy = (e.clientY - s.py) * k
+            if (!s.moved && Math.hypot(e.clientX - s.px, e.clientY - s.py) < 4) return // a tap, not a drag
+            if (!s.moved) select.onSelect()
+            s.moved = true
+            setDrag({ x: clamp(s.cx + dx, page.width), y: clamp(s.cy + dy, page.height) })
+          })}
+          onPointerUp={select && (() => {
+            const s = start.current
+            start.current = undefined
+            if (s && !s.moved) select.onSelect()
+            if (s?.moved && drag) select.onMove(drag.x / page.width, drag.y / page.height)
+            setDrag(undefined)
+          })}
+          onPointerCancel={select && (() => { start.current = undefined; setDrag(undefined) })}
+        >
+          <img src={src} alt="" draggable={false} onLoad={(e) => setRatio(e.currentTarget.naturalHeight / e.currentTarget.naturalWidth || 1)} />
+        </div>
+      </div>
+      {select?.selected && !drag && ratio && (
+        <Floating style={{ left: `${(place.x / page.width) * 100}%`, top: `${((place.y - boxH / 2) / page.height) * 100}%` }}>
+          <ToolbarEditor onDelete={select.onDelete} />
+        </Floating>
+      )}
+    </>
   )
 }
 
@@ -151,19 +195,22 @@ type Props = {
   headline?: boolean // adds the headline rows at the top (grid grows by 2 rows)
   caption?: boolean // adds the caption rows at the bottom (grid grows by 2 rows)
   bodyBlocks?: number[] // indexes in layout.elements of the placeholders or spacers that become body text
-  clipart?: { src: string; block: number } // `block` is an index in layout.elements: centered in a spacer, on the outer corner of a placeholder
+  clipart?: { src: string; block: number; x?: number; y?: number } // `x` and `y` (fractions of the page, its center) once the user has dragged it; then `block` only gives the tilt.// `block` is an index in layout.elements: centered in a spacer, on the outer corner of a placeholder
   guides?: boolean // shows the grid cells and the spacers
   labels?: boolean // writes format and size into each placeholder
   background?: string // this page's own background color; without it the global one
   photos?: string[] // photo URLs, one per placeholder in reading order; without them placeholders stay pink
   texts?: PageTexts // texts typed by the user; they replace the sample text and the photo of the block they sit on
   textEdit?: { onCommit: (slot: TextSlot, value: string) => void; onEdit: (slot: TextSlot) => void; initial?: TextSlot; style?: TextStyleName } // while set, every free slot is offered for a text; once one is tapped only that one stays. `initial` edits a placed text right away; `style` overrides the style of the slot being typed in
+  stickers?: Sticker[] // cliparts added from the Sticker sheet, placed by their center
+  stickerSelect?: (id: number) => ClipartSelect // like clipartSelect, per sticker
+  clipartSelect?: ClipartSelect // while set, the clipart can be tapped (selected, with a delete toolbar) and dragged
   textSelect?: { selected: TextSlot | null; onSelect: (slot: TextSlot) => void; onStyle: (style: TextStyleName) => void; onEdit: () => void; onDelete: () => void; toolbar?: ReactNode } // while set, placed texts can be tapped; the selected one gets the toolbar (`toolbar` replaces the default one for texts)
 }
 
 // The layout renderer: draws one layout JSON on a page, using the global variables
 // (gap, page padding, corner radius, background color). View only.
-export default function LayoutPage({ layout, headline = false, caption = false, bodyBlocks, clipart, guides = false, labels = false, photos, background, texts, textEdit, textSelect }: Props) {
+export default function LayoutPage({ layout, headline = false, caption = false, bodyBlocks, clipart, clipartSelect, stickers, stickerSelect, guides = false, labels = false, photos, background, texts, textEdit, textSelect }: Props) {
   const [editing, setEditing] = useState<TextSlot | null>(null)
   const active = editing ?? textEdit?.initial ?? null // the slot being typed in
   const settings = useLayoutSettings()
@@ -219,7 +266,7 @@ export default function LayoutPage({ layout, headline = false, caption = false, 
       editorFor(slot)
     ) : active !== null ? null : (
       <button key={`slot-${slot}`} type="button" className={styles.slot} style={percentStyle(rectOf(slot), page)} aria-label="Text hier einfügen" onClick={(e) => { e.stopPropagation(); setEditing(slot); textEdit?.onEdit(slot) }}>
-        <img src={addIcon} width={24} height={24} alt="" />
+        <img src={addIcon} width={16} height={16} alt="" />
       </button>
     )
   const lines = gridLines(settings, rows)
@@ -272,7 +319,7 @@ export default function LayoutPage({ layout, headline = false, caption = false, 
         if (el.type === 'spacer') return guides ? <div key={i} className={styles.spacer} style={style} /> : null
         return (
           <div key={i} className={styles.placeholder} style={{ ...style, borderRadius: radius }} {...selectable(i)}>
-            {photoOf.get(el) && <img className={styles.photo} src={photoOf.get(el)} alt="" decoding="async" />}
+            {photoOf.get(el) && <img className={styles.photo} style={textEdit ? { opacity: 0.2 } : undefined} src={photoOf.get(el)} alt="" decoding="async" />}
             {labels && (
               <>
                 {el.format ?? 'any format'}
@@ -332,10 +379,15 @@ export default function LayoutPage({ layout, headline = false, caption = false, 
       {clipart && layout.elements[clipart.block] && (() => {
         const el = layout.elements[clipart.block]
         const p = clipartPoint(blockRect(el, settings, rows, rowOffset), el.type === 'spacer', page)
+        const free = clipart.x !== undefined && clipart.y !== undefined
         return (
-          <Clipart src={clipart.src} x={p.x} y={p.y} tilt={p.tilt} page={page} />
+          <Clipart src={clipart.src} x={free ? clipart.x! * page.width : p.x} y={free ? clipart.y! * page.height : p.y} tilt={p.tilt} page={page} free={free} select={clipartSelect} />
         )
       })()}
+
+      {stickers?.map((s) => (
+        <Clipart key={s.id} src={s.src} x={s.x * page.width} y={s.y * page.height} tilt={0} page={page} free select={stickerSelect?.(s.id)} />
+      ))}
     </div>
   )
 }

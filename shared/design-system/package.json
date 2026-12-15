@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./icons/*": "./src/icons/*",
     "./styles": {
       "types": "./src/styles/index.d.ts",
       "default": "./src/styles/index.css"

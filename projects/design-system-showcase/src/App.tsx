@@ -252,6 +252,11 @@ export function App() {
           <small>Without text style (images): edit and delete only</small>
           <ToolbarEditor onEdit={() => {}} onDelete={() => {}} />
         </div>
+
+        <div className="row">
+          <small>Without onEdit (cliparts): delete only</small>
+          <ToolbarEditor onDelete={() => {}} />
+        </div>
       </section>
       <section id="checkbox">
         <div className="section-head">
@@ -1013,6 +1018,7 @@ export function App() {
                 { id: 'embossing', label: 'Veredlung' },
                 { id: 'add', label: 'Hinzufügen' },
                 { id: 'layouts', label: 'Layouts' },
+                { id: 'sticker', label: 'Sticker' },
                 { id: 'background', label: 'Hintergrund' },
               ]}
             />

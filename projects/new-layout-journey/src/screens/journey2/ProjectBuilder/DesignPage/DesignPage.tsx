@@ -41,7 +41,7 @@ export function DesignPage({ spreads, initialStyle, onClose }: { spreads: Spread
       <DesignPreview spreads={spreads} text={tab === 'text'} />
       <div className={styles.controls}>
         {tab === 'layout' && <LayoutTab />}
-        {tab === 'text' && <TextTab initialId={initialStyle} onPickFont={setFontFor} />}
+        {tab === 'text' && <TextTab spreads={spreads} initialId={initialStyle} onPickFont={setFontFor} />}
         {tab === 'background' && (
           <div className={sheetStyles.background}>
             <SmartBackground />

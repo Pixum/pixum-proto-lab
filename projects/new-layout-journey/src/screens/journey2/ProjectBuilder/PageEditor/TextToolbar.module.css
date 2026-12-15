@@ -31,3 +31,12 @@
   outline: 2px solid var(--color-primary-fixed);
   outline-offset: -2px;
 }
+
+/* The keyboard icon from a file, drawn in the text color like the font icons. */
+.icon {
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}

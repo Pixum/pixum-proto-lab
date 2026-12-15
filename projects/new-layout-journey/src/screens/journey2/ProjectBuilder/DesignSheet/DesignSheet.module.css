@@ -144,3 +144,11 @@
   line-height: var(--text-callout-line-height);
   letter-spacing: var(--text-callout-letter-spacing);
 }
+
+/* The no-text toast floats at the bottom of the Design page (the nearest positioned parent). */
+.toast {
+  position: absolute;
+  inset: auto auto 16px 16px;
+  width: calc(100% - 32px); /* the toast's own width: 100% would overflow by the left inset */
+  z-index: 1;
+}

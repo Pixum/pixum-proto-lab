@@ -8,7 +8,7 @@ export function SpreadPreview({ spread }: { spread: Spreads[number] }) {
     <div className={styles.pages}>
       {spread.map((page, i) => (
         <div className={styles.page} key={i}>
-          {page ? <LayoutPage layout={page.layout} photos={page.photos} background={page.background} texts={page.texts} /> : <div className={styles.empty} />}
+          {page ? <LayoutPage layout={page.layout} photos={page.photos} background={page.background} texts={page.texts} clipart={page.clipart} /> : <div className={styles.empty} />}
         </div>
       ))}
     </div>
