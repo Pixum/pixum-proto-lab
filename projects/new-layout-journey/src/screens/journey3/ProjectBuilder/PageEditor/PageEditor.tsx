@@ -74,7 +74,7 @@ export function PageEditor({ spreads, page, onPageChange, onLayoutChange, onBack
   // Zoom the page so the text field fills the free area above the keyboard. Measured before the zoom is applied.
   useLayoutEffect(() => {
     if (!typing) return setZoom(undefined)
-    const field = content.current!.querySelector('[data-slot-editor]')
+    const field = content.current!.querySelector('textarea')
     if (!field) return
     const f = field.getBoundingClientRect()
     const box = layer.current!.getBoundingClientRect()

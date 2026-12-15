@@ -81,30 +81,22 @@ function percentStyle(rect: { left: number; top: number; width: number; height: 
 
 // The text field of a slot being typed in: sits on the slot's area, in the slot's text style. Leaving it commits.
 function SlotEditor({ style, singleLine, initialValue, onCommit }: { style: CSSProperties; singleLine: boolean; initialValue?: string; onCommit: (value: string) => void }) {
-  const ref = useRef<HTMLDivElement>(null)
-  // A contenteditable instead of a textarea: iOS shows its autofill bar (key, card, pin) only above form fields.
+  const ref = useRef<HTMLTextAreaElement>(null)
   // Not autoFocus: that would scroll the page editor, which zooms to the field instead.
-  useEffect(() => {
-    const el = ref.current!
-    el.textContent = initialValue ?? ''
-    el.focus({ preventScroll: true })
-    getSelection()?.selectAllChildren(el)
-    getSelection()?.collapseToEnd()
-  }, [initialValue])
+  useEffect(() => ref.current?.focus({ preventScroll: true }), [])
   return (
-    <div
+    <textarea
       className={styles.editor}
-      data-slot-editor
       ref={ref}
-      contentEditable="plaintext-only"
-      suppressContentEditableWarning
-      role="textbox"
-      aria-multiline={!singleLine}
+      defaultValue={initialValue}
+      // Keeps iOS from showing its autofill bar (key, card, pin), so the style chips take that spot.
+      autoComplete="off"
       autoCorrect="off"
       spellCheck={false}
+      data-form-type="other"
       style={style}
       onClick={(e) => e.stopPropagation()}
-      onBlur={(e) => onCommit(e.currentTarget.innerText.replace(/\n$/, ''))}
+      onBlur={(e) => onCommit(e.currentTarget.value)}
       onKeyDown={(e) => {
         if (singleLine && e.key === 'Enter') {
           e.preventDefault()

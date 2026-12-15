@@ -117,11 +117,7 @@
 .editor {
   position: absolute;
   box-sizing: border-box;
-  overflow: auto;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  -webkit-user-select: text;
-  user-select: text;
+  resize: none;
   border: 1px dashed #262433;
   background: rgba(255, 255, 255, 0.85);
   outline: none;
