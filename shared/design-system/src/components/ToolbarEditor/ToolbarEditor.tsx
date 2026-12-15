@@ -11,7 +11,8 @@ const STYLES: { value: ToolbarEditorStyle; label: string }[] = [
 ]
 
 export type ToolbarEditorProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'className' | 'role' | 'onChange'> & {
-  onEdit: () => void
+  /** Without it the edit button is left out, so only delete is shown (e.g. for a clipart). */
+  onEdit?: () => void
   onDelete: () => void
   className?: string
 } & (
@@ -53,9 +54,11 @@ export function ToolbarEditor({ value, onChange, onEdit, onDelete, className, st
             <span className={`${styles.icon} ${styles.fontFamily}`} aria-hidden="true" />
           </button>
         )}
-        <button type="button" className={styles.button} aria-label="Edit" onClick={onEdit}>
-          <span className={`${styles.icon} ${styles.edit}`} aria-hidden="true" />
-        </button>
+        {onEdit && (
+          <button type="button" className={styles.button} aria-label="Edit" onClick={onEdit}>
+            <span className={`${styles.icon} ${styles.edit}`} aria-hidden="true" />
+          </button>
+        )}
         <button type="button" className={styles.button} aria-label="Delete" onClick={onDelete}>
           <span className={`${styles.icon} ${styles.delete}`} aria-hidden="true" />
         </button>

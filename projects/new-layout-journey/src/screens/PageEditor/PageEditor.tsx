@@ -8,6 +8,7 @@ import { LayoutsSheet } from '../LayoutsSheet/LayoutsSheet'
 import { useVariables } from '../../variables/store'
 import { AddSheet } from './AddSheet'
 import { BackgroundSheet } from './BackgroundSheet'
+import { StickerSheet } from './StickerSheet'
 import type { Spreads } from '../spreads'
 import styles from './PageEditor.module.css'
 
@@ -33,14 +34,15 @@ function zoomTransform(layer: HTMLElement, page: number) {
 // Editor for one page. It zooms in from the tapped page in the list and zooms back out to it.
 // All spreads sit in one strip that slides sideways when the page changes; the neighbour of the active page is cut off.
 // Page numbers are the same as in the list (0 and the last page are empty and not editable).
-type Props = { spreads: Spreads; page: number; onPageChange: (page: number) => void; onLayoutChange: (page: number, layout: LayoutDef) => number; onBackgroundChange: (page: number, color: string) => void; onTextAdd: (page: number, slot: TextSlot, value: string) => void; onTextStyle: (page: number, slot: TextSlot, style: TextStyleName) => void; onTextDelete: (page: number, slot: TextSlot) => void; onClosed: () => void }
+type Props = { spreads: Spreads; page: number; onPageChange: (page: number) => void; onLayoutChange: (page: number, layout: LayoutDef) => number; onBackgroundChange: (page: number, color: string) => void; onTextAdd: (page: number, slot: TextSlot, value: string) => void; onTextStyle: (page: number, slot: TextSlot, style: TextStyleName) => void; onTextDelete: (page: number, slot: TextSlot) => void; onClipartMove: (page: number, x: number, y: number) => void; onClipartDelete: (page: number) => void; onStickerAdd: (page: number, src: string) => number; onStickerMove: (page: number, id: number, x: number, y: number) => void; onStickerDelete: (page: number, id: number) => void; onClosed: () => void }
 
-export function PageEditor({ spreads, page, onPageChange, onLayoutChange, onBackgroundChange, onTextAdd, onTextStyle, onTextDelete, onClosed }: Props) {
+export function PageEditor({ spreads, page, onPageChange, onLayoutChange, onBackgroundChange, onTextAdd, onTextStyle, onTextDelete, onClipartMove, onClipartDelete, onStickerAdd, onStickerMove, onStickerDelete, onClosed }: Props) {
   const lastPage = spreads.length * 2 - 2
   const layer = useRef<HTMLDivElement>(null)
   const [closing, setClosing] = useState(false)
   const [layoutsOpen, setLayoutsOpen] = useState(false)
   const [addOpen, setAddOpen] = useState(false)
+  const [stickerOpen, setStickerOpen] = useState(false)
   const [backgroundOpen, setBackgroundOpen] = useState(false)
   const [designOpen, setDesignOpen] = useState(false)
   // While true, the current page offers its free slots for a text; any tap outside a slot ends it.
@@ -60,6 +62,8 @@ export function PageEditor({ spreads, page, onPageChange, onLayoutChange, onBack
   const [zoom, setZoom] = useState<CSSProperties>()
   const content = useRef<HTMLElement>(null)
   const globalBackground = useVariables((s) => s.values.background as string)
+  // The clipart of the current page selected by tapping it (it gets the delete toolbar): true for the design's own, a sticker's id for an added one.
+  const [clipartSelected, setClipartSelected] = useState<boolean | number>(false)
 
   useLayoutEffect(() => {
     if (reducedMotion()) return
@@ -91,6 +95,7 @@ export function PageEditor({ spreads, page, onPageChange, onLayoutChange, onBack
     setTextMode(false)
     setTyping(false)
     setSelected(null)
+    setClipartSelected(false)
     setEditSlot(undefined)
   }
 
@@ -120,7 +125,7 @@ export function PageEditor({ spreads, page, onPageChange, onLayoutChange, onBack
       <Topbar className={`${styles.topbar} ${typing ? styles.hidden : ''}`}>
         <Navbar type="page-editor" title={`Seite ${page}`} onClose={close} closeLabel="Schließen" done={{ label: 'Fertig', onClick: close }} />
       </Topbar>
-      <main ref={content} className={`${styles.content} ${layoutsOpen || backgroundOpen || designOpen ? styles.sheetOpen : ''}`} style={zoom} onClick={endText}>
+      <main ref={content} className={`${styles.content} ${layoutsOpen || stickerOpen || backgroundOpen || designOpen ? styles.sheetOpen : ''}`} style={zoom} onClick={endText}>
         <div className={styles.viewport}>
           <div className={styles.sizer}>
             <div className={styles.strip} style={{ transform: `translateX(${x})` }}>
@@ -133,10 +138,14 @@ export function PageEditor({ spreads, page, onPageChange, onLayoutChange, onBack
                           photos={p.photos}
                           background={p.background}
                           texts={p.texts}
+                          clipart={p.clipart}
+                          stickers={p.stickers}
+                          stickerSelect={i * 2 + j === page && !textMode ? (id) => ({ selected: clipartSelected === id, onSelect: () => { setSelected(null); setClipartSelected(id) }, onMove: (x, y) => onStickerMove(page, id, x, y), onDelete: () => { onStickerDelete(page, id); setClipartSelected(false) } }) : undefined}
+                          clipartSelect={i * 2 + j === page && !textMode ? { selected: clipartSelected === true, onSelect: () => { setSelected(null); setClipartSelected(true) }, onMove: (x, y) => onClipartMove(page, x, y), onDelete: () => { onClipartDelete(page); setClipartSelected(false) } } : undefined}
                           textEdit={textMode && i * 2 + j === page ? { onCommit: (slot, value) => { endText(); if (value) onTextAdd(page, slot, value) }, onEdit: () => setTyping(true), initial: editSlot } : undefined}
                           textSelect={!textMode && i * 2 + j === page ? {
                             selected,
-                            onSelect: setSelected,
+                            onSelect: (slot) => { setClipartSelected(false); setSelected(slot) },
                             onStyle: (style) => selected !== null && onTextStyle(page, selected, style),
                             onEdit: () => { setEditSlot(selected ?? undefined); setTextMode(true); setTyping(true) },
                             onDelete: () => { if (selected !== null) onTextDelete(page, selected); setSelected(null) },
@@ -162,9 +171,10 @@ export function PageEditor({ spreads, page, onPageChange, onLayoutChange, onBack
         <Tabbar
           type="page-editor"
           tabs={[
-            { id: 'add', label: 'Hinzufügen', onClick: () => { setSelected(null); setAddOpen(true) } },
-            { id: 'layouts', label: 'Layouts', onClick: () => { setSelected(null); setLayoutsOpen(true) } },
-            { id: 'background', label: 'Hintergrund', onClick: () => { setSelected(null); setBackgroundOpen(true) } },
+            { id: 'add', label: 'Hinzufügen', onClick: () => { setSelected(null); setClipartSelected(false); setAddOpen(true) } },
+            { id: 'layouts', label: 'Layouts', onClick: () => { setSelected(null); setClipartSelected(false); setLayoutsOpen(true) } },
+            { id: 'sticker', label: 'Sticker', onClick: () => { setSelected(null); setClipartSelected(false); setStickerOpen(true) } },
+            { id: 'background', label: 'Hintergrund', onClick: () => { setSelected(null); setClipartSelected(false); setBackgroundOpen(true) } },
           ]}
         />
       </Bottombar>
@@ -176,7 +186,8 @@ export function PageEditor({ spreads, page, onPageChange, onLayoutChange, onBack
         onSettings={() => { setLayoutsOpen(false); setDesignOpen(true) }}
         onShuffle={shuffle}
       />
-      <DesignSheet open={designOpen} onClose={() => setDesignOpen(false)} />
+      <DesignSheet spreads={spreads} open={designOpen} onClose={() => setDesignOpen(false)} />
+      <StickerSheet open={stickerOpen} onClose={() => setStickerOpen(false)} onAdd={(src) => { setClipartSelected(onStickerAdd(page, src)); setStickerOpen(false) }} />
       <BackgroundSheet
         open={backgroundOpen}
         onClose={() => setBackgroundOpen(false)}
