@@ -124,3 +124,15 @@
     transition: none;
   }
 }
+
+/* The text style chips, right above the keyboard. */
+.styleBar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  padding: 12px 16px;
+  background: var(--color-surface);
+}

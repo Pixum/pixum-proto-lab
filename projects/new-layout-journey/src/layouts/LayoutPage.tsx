@@ -152,8 +152,8 @@ type Props = {
   background?: string // this page's own background color; without it the global one
   photos?: string[] // photo URLs, one per placeholder in reading order; without them placeholders stay pink
   texts?: PageTexts // texts typed by the user; they replace the sample text and the photo of the block they sit on
-  textEdit?: { onCommit: (slot: TextSlot, value: string) => void; onEdit: () => void; initial?: TextSlot } // while set, every free slot is offered for a text; once one is tapped only that one stays. `initial` edits a placed text right away
-  textSelect?: { selected: TextSlot | null; onSelect: (slot: TextSlot) => void; onStyle: (style: TextStyleName) => void; onEdit: () => void; onDelete: () => void } // while set, placed texts can be tapped; the selected one gets the toolbar
+  textEdit?: { onCommit: (slot: TextSlot, value: string) => void; onEdit: (slot: TextSlot) => void; initial?: TextSlot; style?: TextStyleName } // while set, every free slot is offered for a text; once one is tapped only that one stays. `initial` edits a placed text right away; `style` overrides the style of the slot being typed in
+  textSelect?: { selected: TextSlot | null; onSelect: (slot: TextSlot) => void; onStyle: (style: TextStyleName) => void; onEdit: () => void; onDelete: () => void; toolbar?: ReactNode } // while set, placed texts can be tapped; the selected one gets the toolbar (`toolbar` replaces the default one for texts)
 }
 
 // The layout renderer: draws one layout JSON on a page, using the global variables
@@ -164,9 +164,9 @@ export default function LayoutPage({ layout, headline = false, caption = false, 
   const settings = useLayoutSettings()
   const page = settings.page
   const pageBackground = background ?? settings.background
-  const headlineStyle = useTextStyle('headline', pageBackground)
-  const captionStyle = useTextStyle('caption', pageBackground)
-  const bodyStyle = useTextStyle('body', pageBackground)
+  const headlineStyle = useTextStyle('headline', background)
+  const captionStyle = useTextStyle('caption', background)
+  const bodyStyle = useTextStyle('body', background)
   const values = useVariables((s) => s.values)
   const bodyVAlign = useVariables((s) => s.values.bodyVAlign as keyof typeof V_ALIGN)
   // The headline and caption rows exist when they hold a text, and while a slot is being picked (so they can be offered).
@@ -193,7 +193,7 @@ export default function LayoutPage({ layout, headline = false, caption = false, 
   const editorFor = (slot: TextSlot, initialValue?: string) => (
     <SlotEditor
       key={`slot-${slot}`}
-      style={{ ...percentStyle(rectOf(slot), page), ...cssOf[styleOf(slot)], padding: slotPadding(slot) }}
+      style={{ ...percentStyle(rectOf(slot), page), ...cssOf[(slot === active && textEdit?.style) || styleOf(slot)], padding: slotPadding(slot) }}
       singleLine={typeof slot !== 'number'}
       initialValue={initialValue}
       onCommit={commit(slot)}
@@ -213,7 +213,7 @@ export default function LayoutPage({ layout, headline = false, caption = false, 
     active === slot ? (
       editorFor(slot)
     ) : active !== null ? null : (
-      <button key={`slot-${slot}`} type="button" className={styles.slot} style={percentStyle(rectOf(slot), page)} aria-label="Text hier einfügen" onClick={(e) => { e.stopPropagation(); setEditing(slot); textEdit?.onEdit() }}>
+      <button key={`slot-${slot}`} type="button" className={styles.slot} style={percentStyle(rectOf(slot), page)} aria-label="Text hier einfügen" onClick={(e) => { e.stopPropagation(); setEditing(slot); textEdit?.onEdit(slot) }}>
         <img src={addIcon} width={24} height={24} alt="" />
       </button>
     )
@@ -318,7 +318,7 @@ export default function LayoutPage({ layout, headline = false, caption = false, 
               // An image: the toolbar is only shown, edit and delete do nothing yet.
               <ToolbarEditor onEdit={() => {}} onDelete={() => {}} />
             ) : (
-              <ToolbarEditor value={styleOf(slot)} onChange={textSelect.onStyle} onEdit={textSelect.onEdit} onDelete={textSelect.onDelete} />
+              (textSelect.toolbar ?? <ToolbarEditor value={styleOf(slot)} onChange={textSelect.onStyle} onEdit={textSelect.onEdit} onDelete={textSelect.onDelete} />)
             )}
           </Floating>
         )

@@ -1,0 +1,31 @@
+/* Fonts of the text style picker that the design system does not have (it ships Inter and Bricolage Grotesque). */
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('./assets/fonts/Geist_Mono/GeistMono-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: 'Ballet';
+  src: url('./assets/fonts/Ballet/Ballet-Regular-VariableFont_opsz.ttf') format('truetype');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Charis SIL';
+  src: url('./assets/fonts/Charis_SIL/CharisSIL-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Charis SIL';
+  src: url('./assets/fonts/Charis_SIL/CharisSIL-Bold.ttf') format('truetype');
+  font-weight: 700;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('./assets/fonts/Instrument_Serif/InstrumentSerif-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Luckiest Guy';
+  src: url('./assets/fonts/Luckiest_Guy/LuckiestGuy-Regular.ttf') format('truetype');
+  font-weight: 400;
+}

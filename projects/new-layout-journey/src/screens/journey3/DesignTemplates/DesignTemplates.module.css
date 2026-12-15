@@ -1,0 +1,113 @@
+.content {
+  padding: 4px 16px 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px 16px;
+}
+
+/* Prototype-local card: the shared ProductTile is square, the Figma design cards are landscape. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.image {
+  width: 100%;
+  aspect-ratio: 400 / 293;
+  object-fit: cover;
+}
+
+.name {
+  padding: 0 8px;
+  color: var(--color-on-surface);
+  font-family: var(--text-subheadline-font-family);
+  font-weight: var(--text-subheadline-font-weight);
+  font-size: var(--text-subheadline-font-size);
+  line-height: var(--text-subheadline-line-height);
+  letter-spacing: var(--text-subheadline-letter-spacing);
+}
+
+/* The modal sheet and its scrim fill the visible screen from the bottom (same technique as ProjectBuilder's sheet layer). */
+.sheetLayer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  height: var(--screen-height);
+  margin-top: calc(-1 * var(--screen-height));
+  display: flex;
+  align-items: flex-end;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.sheetLayer[data-open='true'] {
+  pointer-events: auto;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-scrim);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.sheetLayer[data-open='true'] .scrim {
+  opacity: 1;
+}
+
+.sheetLayer > :not(.scrim) {
+  position: relative;
+  width: 100%;
+}
+
+.preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 260px;
+}
+
+.previewImage {
+  width: 194px;
+  aspect-ratio: 400 / 293;
+  object-fit: contain;
+}
+
+.arrows {
+  position: absolute;
+  inset: 0 -8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.dot,
+.dotActive {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--border-radius-full);
+  background: var(--color-surface-container-high);
+}
+
+.dotActive {
+  background: var(--color-primary);
+}

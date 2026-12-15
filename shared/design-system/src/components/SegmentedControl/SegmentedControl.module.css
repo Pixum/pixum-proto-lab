@@ -1,4 +1,4 @@
-/* Segmented Control, from the Figma "Segmented Control" (icon segments). Pressed, hover and disabled are not defined in Figma. */
+/* Segmented Control, from the Figma "Segmented Control" (icon or text segments). Pressed, hover and disabled are not defined in Figma. */
 
 .control {
   display: flex;
@@ -54,4 +54,15 @@
   mask-position: center;
   -webkit-mask-size: contain;
   mask-size: contain;
+}
+
+/* A text segment: callout text, in the segment's text color. */
+.text {
+  min-width: 0;
+  font-family: var(--text-callout-font-family);
+  font-weight: var(--text-callout-font-weight);
+  font-size: var(--text-callout-font-size);
+  line-height: var(--text-callout-line-height);
+  letter-spacing: var(--text-callout-letter-spacing);
+  text-align: center;
 }

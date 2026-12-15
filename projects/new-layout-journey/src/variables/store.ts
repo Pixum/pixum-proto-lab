@@ -21,7 +21,7 @@ export const useVariables = create<VariableStore>()(
       setValue: (id, value) =>
         set((s) => {
           const values = { ...s.values, [id]: value }
-          // A new background must keep the text readable (WCAG AA, 4.5:1): text colors below it are adjusted.
+          // A new background must keep the text readable (15:1 if possible): text colors are adjusted once, so a color picked afterwards stays as picked.
           if (id === 'background') for (const key of textColorKeys) values[key] = ensureContrast(values[key] as string, value as string)
           return { values }
         }),

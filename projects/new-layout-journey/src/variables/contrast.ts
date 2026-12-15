@@ -37,8 +37,9 @@ function fromHsl(h: number, s: number, l: number) {
 
 // Returns the text color unchanged if it has at least `min` contrast (AA for normal text is 4.5) on the
 // background. Otherwise keeps hue and saturation and moves the lightness the shortest way to reach it.
-// Black or white always reaches at least 4.58:1 on any background, so the search always finds a color.
-export function ensureContrast(text: string, background: string, min = 4.5) {
+// If `min` cannot be reached (mid-tone backgrounds top out at about 4.6:1 to 8:1 with black or white),
+// the result is black or white, whichever contrasts more.
+export function ensureContrast(text: string, background: string, min = 15) {
   if (contrastRatio(text, background) >= min) return text
   const [h, s, l] = toHsl(text)
   for (let step = 0.005; step <= 1.0001; step += 0.005) {

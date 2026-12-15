@@ -36,68 +36,23 @@
   position: relative;
 }
 
-/* Only "Fertig", as in Figma: the Navbar's text pill, without the Navbar's close icon and title. */
-.bar {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  height: 48px;
-  padding: 0 16px;
+.tabs {
+  padding: 7px 16px 16px;
 }
 
-.done {
+/* The segmented control in the look of the Navbar's pills: 44px high, translucent white, with the same shadow. Local to this page. */
+.tabs [role='radiogroup'] {
   height: 44px;
-  margin: 0;
-  padding: 0 16px;
-  border: 0;
-  border-radius: var(--border-radius-full);
   background-color: var(--color-transparent-86);
   box-shadow: var(--elevation-1);
-  color: var(--color-on-surface);
-  font-family: var(--text-callout-font-family);
-  font-weight: var(--text-callout-font-weight);
-  font-size: var(--text-callout-font-size);
-  line-height: var(--text-callout-line-height);
-  letter-spacing: var(--text-callout-letter-spacing);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
-.done:focus-visible {
-  outline: 2px solid var(--color-primary-fixed);
-  outline-offset: 2px;
+.tabs [role='radio'] {
+  align-self: stretch;
+  padding-block: 0;
 }
-
-.titles {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.title {
-  margin: 0;
-  color: var(--color-on-surface);
-  font-family: var(--text-headline-font-family);
-  font-weight: var(--text-headline-font-weight);
-  font-size: var(--text-headline-font-size);
-  line-height: var(--text-headline-line-height);
-  letter-spacing: var(--text-headline-letter-spacing);
-}
-
-.header {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 0 16px 16px;
-}
-
-.description {
-  margin: 0;
-  color: var(--color-on-surface-variant);
-  font-family: var(--text-callout-font-family);
-  font-weight: var(--text-callout-font-weight);
-  font-size: var(--text-callout-font-size);
-  line-height: var(--text-callout-line-height);
-  letter-spacing: var(--text-callout-letter-spacing);
+.tabs [role='radio'][aria-checked='true'] {
+  background-color: var(--color-surface-container-high);
+  box-shadow: none;
 }
 
 .controls {

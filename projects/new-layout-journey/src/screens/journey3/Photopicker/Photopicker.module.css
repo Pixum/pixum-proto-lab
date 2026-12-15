@@ -1,0 +1,35 @@
+.title {
+  margin: 16px 16px 0;
+  color: var(--color-on-surface);
+  font-family: var(--text-headline-font-family);
+  font-weight: var(--text-headline-font-weight);
+  font-size: var(--text-headline-font-size);
+  line-height: var(--text-headline-line-height);
+  letter-spacing: var(--text-headline-letter-spacing);
+}
+
+.count {
+  margin: 0 16px 16px;
+  color: var(--color-on-surface-variant);
+  font-family: var(--text-footnote-font-family);
+  font-size: var(--text-footnote-font-size);
+  line-height: var(--text-footnote-line-height);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+/* Secondary-only bar: same box as the shared Tabbar (16px sides), the button fills the width. */
+.single {
+  display: flex;
+  width: 100%;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.single > * {
+  flex: 1;
+}
