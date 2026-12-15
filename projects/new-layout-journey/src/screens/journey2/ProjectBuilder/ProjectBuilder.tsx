@@ -81,7 +81,7 @@ export function ProjectBuilder({ onBack, onFinish }: { onBack?: () => void; onFi
       else unplaced.push({ text: e.text, style: e.style })
     }
     setTexts((t) => ({ ...t, [page]: { ...t[page], body, styles, unplaced } }))
-    setPicked((p) => (p[page]?.layout.id === layout.id ? p : { ...p, [page]: { layout, photos: assignPhotos(layout, page * 5) } }))
+    setPicked((p) => (p[page]?.layout.id === layout.id ? p : { ...p, [page]: { layout, photos: assignPhotos(layout, page) } }))
     return Math.max(0, unplaced.length - (cur.unplaced?.length ?? 0))
   }
   return (

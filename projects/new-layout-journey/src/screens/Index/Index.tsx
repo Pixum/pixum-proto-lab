@@ -4,7 +4,7 @@ import contrast from './contrast.svg'
 import styles from './Index.module.css'
 
 // First screen of the user test: one entry point per journey variant.
-export function Index({ onStart }: { onStart: (variant: 1 | 2) => void }) {
+export function Index({ onStart }: { onStart: (variant: 1 | 2 | 3) => void }) {
   // The theme lives on <html> (see colors.css), so it stays while the journeys run. Light until switched; a reload resets it.
   const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark')
   const toggleTheme = () => {
@@ -31,6 +31,7 @@ export function Index({ onStart }: { onStart: (variant: 1 | 2) => void }) {
         <List>
           <ListRow chevron title="Journey 1" onClick={() => onStart(1)} />
           <ListRow chevron title="Journey 2" onClick={() => onStart(2)} />
+          <ListRow chevron title="Journey 3" onClick={() => onStart(3)} />
         </List>
       </main>
     </div>

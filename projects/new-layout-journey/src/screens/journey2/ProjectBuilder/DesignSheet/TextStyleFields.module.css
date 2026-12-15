@@ -1,4 +1,4 @@
-/* Text tab controls, from the Figma "interactive-bottom-sheet": 64px boxes, 8px apart, on surface-container-high. */
+/* Text tab controls, from the Figma "Frame 1984078290": 64px boxes, 8px apart, on surface-container. */
 .row {
   display: flex;
   gap: 8px;
@@ -9,7 +9,7 @@
   box-sizing: border-box;
   height: 64px;
   border-radius: var(--border-radius-sm);
-  background: var(--color-surface-container-high);
+  background: var(--color-surface-container);
   color: var(--color-on-surface);
   font-family: var(--text-body-font-family);
   font-weight: var(--text-body-font-weight);
@@ -75,8 +75,10 @@
 
 .stepper {
   display: flex;
-  flex: none;
+  flex: 1;
+  min-width: 0;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
   padding: 12px 16px;
 }
@@ -149,7 +151,6 @@
 }
 .selected {
   border-color: var(--color-primary-fixed);
-  background: var(--color-surface-container-high);
   color: var(--color-on-primary-container);
 }
 .segment:focus-visible {
@@ -162,7 +163,7 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 100px;
+  width: 110px;
 }
 .colorIcon {
   position: relative;

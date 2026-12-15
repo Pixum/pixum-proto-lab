@@ -4,13 +4,21 @@ import fotobuch from './assets/fotobuch.jpg'
 import tassen from './assets/tassen.jpg'
 import thumbBack from './assets/thumb-back.jpg'
 import thumbFront from './assets/thumb-front.jpg'
-import { ActionBar, ActionBarIcon, ActionSheet, Alert, BottomBarIcon, Bottombar, BottomSheet, Button, Checkbox, Chip, ChipGroup, Flag, FolderThumbnail, IconButton, ImageLabel, ImagePicker, InlineTip, List, ListItem, ListRow, Navbar, PhotoFolder, ProductTile, Radio, SearchBar, SegmentedControl, SelectionPreview, SingleChoiceItem, SourceBar, SourceBarIcon, Stepper, Switch, Tabbar, TextField, Toast, ToolbarEditor, Topbar, type SourceVariant, type ToolbarEditorStyle } from '@pixum/design-system'
+import { ActionBar, ActionBarIcon, ActionSheet, Alert, BottomBarIcon, Bottombar, BottomSheet, Button, Checkbox, Chip, ChipGroup, Flag, FolderThumbnail, IconButton, ImageLabel, ImagePicker, InlineTip, List, ListItem, ListRow, Navbar, PhotoFolder, ProductTile, Radio, SearchBar, SegmentedControl, SelectionPreview, Slider, SingleChoiceItem, SourceBar, SourceBarIcon, Stepper, Switch, Tabbar, TextField, Toast, ToolbarEditor, Topbar, type SourceVariant, type ToolbarEditorStyle } from '@pixum/design-system'
 import margin1 from './assets/margin-1.svg'
 import shuffle from './assets/shuffle.svg'
 import tune from './assets/tune.svg'
 import margin2 from './assets/margin-2.svg'
 import margin3 from './assets/margin-3.svg'
 import margin4 from './assets/margin-4.svg'
+
+const sliderOptions = ['0', '8', '16', '24'].map((v) => ({ value: v, label: `${v} px` }))
+
+const tabOptions = [
+  { value: 'layout', label: 'Layout' },
+  { value: 'background', label: 'Hintergrund' },
+  { value: 'text', label: 'Text' },
+]
 
 const marginOptions = [
   { value: '1', label: 'No margin', icon: margin1 },
@@ -41,6 +49,8 @@ export function App() {
   const [dark, setDark] = useState(false)
   const [chip, setChip] = useState(false)
   const [margin, setMargin] = useState('3')
+  const [gap, setGap] = useState('8')
+  const [segment, setSegment] = useState('layout')
   const [textStyle, setTextStyle] = useState<ToolbarEditorStyle>('body')
   const [format, setFormat] = useState<string | undefined>('square')
   const [agree, setAgree] = useState(false)
@@ -172,7 +182,7 @@ export function App() {
           <Button size="link" href="#overview">Back to overview</Button>
         </div>
         <p className="note">
-          One choice from icon segments (Figma shows 4). Each option needs an accessible label. The arrow keys move the selection.
+          One choice from icon segments (Figma shows 4) or text segments (Figma shows 3). An icon option needs an accessible label, a text option shows its label. The arrow keys move the selection.
         </p>
 
         <div className="row">
@@ -188,6 +198,38 @@ export function App() {
           <small>Interactive</small>
           <div style={{ width: 360 }}>
             <SegmentedControl aria-label="Margin" options={marginOptions} value={margin} onChange={setMargin} />
+          </div>
+        </div>
+
+        <div className="row">
+          <small>Text segments</small>
+          <div style={{ width: 360 }}>
+            <SegmentedControl aria-label="Ansicht" options={tabOptions} value={segment} onChange={setSegment} />
+          </div>
+        </div>
+      </section>
+      <section id="slider">
+        <div className="section-head">
+          <h2>Slider</h2>
+          <Button size="link" href="#overview">Back to overview</Button>
+        </div>
+        <p className="note">
+          One choice from a few steps on a track. The knob snaps to the steps, each has a tick. Drag, tap or use the arrow keys.
+        </p>
+
+        <div className="row">
+          <small>Selected: first, second, third, fourth</small>
+          {sliderOptions.map((o) => (
+            <div key={o.value} style={{ width: 346 }}>
+              <Slider aria-label={`Abstand, ${o.label} selected`} options={sliderOptions} value={o.value} onChange={() => {}} />
+            </div>
+          ))}
+        </div>
+
+        <div className="row">
+          <small>Interactive</small>
+          <div style={{ width: 346 }}>
+            <Slider aria-label="Abstand" options={sliderOptions} value={gap} onChange={setGap} />
           </div>
         </div>
       </section>

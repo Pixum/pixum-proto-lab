@@ -97,6 +97,8 @@ export function TextStyleFields({ def, onPickFont }: { def: TextStyleDef; onPick
           <span>{font}</span>
           <Icon src={dropdown} />
         </button>
+      </div>
+      <div className={styles.row}>
         <div className={`${styles.box} ${styles.stepper}`} role="group" aria-label={`${def.label} Schriftgröße`}>
           <button type="button" className={styles.step} aria-label="Schriftgröße verringern" disabled={size <= min} onClick={() => setSize(SCALE.filter((v) => v < size).at(-1) ?? min)}>
             <Icon src={remove} />
@@ -138,9 +140,6 @@ export function TextStyleFields({ def, onPickFont }: { def: TextStyleDef; onPick
             <Icon src={add} />
           </button>
         </div>
-      </div>
-      <div className={styles.row}>
-        <Segments label={`${def.label} Ausrichtung`} options={ALIGNMENTS} value={align} onChange={(v) => setValue(`${p}Align`, v)} />
         <label className={`${styles.box} ${styles.colorField}`}>
           <span className={styles.colorIcon}>
             <Icon src={fontColor} />
@@ -149,6 +148,9 @@ export function TextStyleFields({ def, onPickFont }: { def: TextStyleDef; onPick
           </span>
           <input className={styles.overlay} type="color" aria-label={`${def.label} Farbe`} value={color} onChange={(e) => setValue(`${p}Color`, e.target.value)} />
         </label>
+      </div>
+      <div className={styles.row}>
+        <Segments label={`${def.label} Ausrichtung`} options={ALIGNMENTS} value={align} onChange={(v) => setValue(`${p}Align`, v)} />
       </div>
       {def.default.valign && (
         <div className={styles.row}>

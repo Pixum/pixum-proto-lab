@@ -6,7 +6,7 @@ import { useLayoutSettings } from './useLayoutSettings'
 // CSS for one global text style (e.g. 'caption'), read from the variables.
 // Sizes are px on the reference page (see pageFormat), so they are written in cqw (1 % of the page's own width)
 // and scale with the page. Use inside a LayoutPage.
-// With a `background` (the page's own), the color is adjusted to stay readable on it (WCAG AA), like the global background does.
+// With a `background` (only a page's own; the global one adjusts the stored colors, see the store), the color is adjusted to stay readable on it.
 export function useTextStyle(prefix: string, background?: string): CSSProperties {
   const font = useVariables((s) => s.values[`${prefix}Font`] as string)
   const size = useVariables((s) => s.values[`${prefix}Size`] as number)

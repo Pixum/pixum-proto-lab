@@ -9,29 +9,20 @@ const layoutIds = [
   '3-lll', '4-pllp', '5-lpllp', '3-plp', '4-pplp', '5-pplll',
 ]
 
-// Sample photos (src/assets/photos). The file name does not tell the orientation without loading it,
-// so the portrait ones are listed by number (the last part of the file name).
-// shortcut: a new portrait photo needs its number added here.
-const PORTRAIT_NUMBERS = new Set([141, 142, 143, 144, 146, 151, 154, 155, 164, 172, 174, 175, 182, 183])
+// Sample photos (src/assets/photos).
 const urls = import.meta.glob<string>('../../../assets/photos/*.webp', { eager: true, query: '?url', import: 'default' })
 const photos = Object.entries(urls)
   .sort(([a], [b]) => a.localeCompare(b))
-  .map(([path, url]) => ({ url, portrait: PORTRAIT_NUMBERS.has(Number(/_(\d+)\.webp$/.exec(path)?.[1])) }))
-const pools = {
-  portrait: photos.filter((p) => p.portrait).map((p) => p.url),
-  landscape: photos.filter((p) => !p.portrait).map((p) => p.url),
-}
+  .map(([, url]) => url)
 
-// One photo per placeholder in reading order; each takes the next photo of its orientation,
-// a pool that runs out starts over. A free-format placeholder ("any") takes a portrait photo.
-const next = { portrait: 0, landscape: 0 }
-const pages = layoutIds.map((id) => {
+// Every page owns 9 fixed photos in a fixed order; a layout with N placeholders shows the first N, whatever their orientation.
+// The step 7 shares no factor with 30 photos, so no two pages have the same start.
+const PHOTOS_PER_PAGE = 9
+const pagePhotos = (page: number) => Array.from({ length: PHOTOS_PER_PAGE }, (_, i) => photos[(page * 7 + i) % photos.length])
+
+const pages = layoutIds.map((id, i) => {
   const layout = library.layoutsById[id]
-  const photoUrls = layout.orientations.map((o) => {
-    const kind = o === 'landscape' ? 'landscape' : 'portrait'
-    return pools[kind][next[kind]++ % pools[kind].length]
-  })
-  return { layout, photos: photoUrls }
+  return { layout, photos: pagePhotos(i).slice(0, layout.orientations.length) }
 })
 
 // Page 1 and the last page are always empty: the content starts on page 2.
@@ -43,10 +34,7 @@ export const spreads = Array.from({ length: bookPages.length / 2 }, (_, i) => bo
 export type PageContent = { layout: LayoutDef; photos: string[]; background?: string; texts?: PageTexts }
 export type Spreads = (PageContent | null)[][]
 
-// Photos for a layout picked later: one per placeholder by orientation, starting at `seed` so pages differ.
-export function assignPhotos(layout: LayoutDef, seed: number) {
-  return layout.orientations.map((o, i) => {
-    const pool = pools[o === 'landscape' ? 'landscape' : 'portrait']
-    return pool[(seed + i) % pool.length]
-  })
+// Photos for a layout picked later: the first N of the page's own photos, so a layout change keeps the ones already shown.
+export function assignPhotos(layout: LayoutDef, page: number) {
+  return pagePhotos(page).slice(0, layout.orientations.length)
 }

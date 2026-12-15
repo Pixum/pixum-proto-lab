@@ -63,3 +63,9 @@
     animation: none;
   }
 }
+
+/* The name of each font in that font: the item's title takes the font of the wrapper (and a regular weight, which every font has). */
+.font [class*='_title_'] {
+  font-family: inherit;
+  font-weight: 400;
+}

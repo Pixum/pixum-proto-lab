@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import tassen from './assets/tassen.jpg'
-import { ActionBar, ActionBarIcon, ActionSheet, Alert, BottomBarIcon, BottomSheet, Button, Checkbox, Chip, Flag, FolderThumbnail, IconButton, ImageLabel, ImagePicker, InlineTip, List, ListItem, ListRow, Navbar, PhotoFolder, ProductTile, Radio, SearchBar, SegmentedControl, SelectionPreview, SingleChoiceItem, SourceBar, Stepper, Switch, Tabbar, TextField, Toast, ToolbarEditor } from '@pixum/design-system'
+import { ActionBar, ActionBarIcon, ActionSheet, Alert, BottomBarIcon, BottomSheet, Button, Checkbox, Chip, Flag, FolderThumbnail, IconButton, ImageLabel, ImagePicker, InlineTip, List, ListItem, ListRow, Navbar, PhotoFolder, ProductTile, Radio, SearchBar, SegmentedControl, SelectionPreview, Slider, SingleChoiceItem, SourceBar, Stepper, Switch, Tabbar, TextField, Toast, ToolbarEditor } from '@pixum/design-system'
 
 import margin1 from './assets/margin-1.svg'
 import margin3 from './assets/margin-3.svg'
@@ -48,7 +48,7 @@ const entries: { id: string; name: string; description: string; preview: ReactNo
   {
     id: 'segmented-control',
     name: 'Segmented Control',
-    description: 'Eine Auswahl aus Icon-Segmenten.',
+    description: 'Eine Auswahl aus Icon- oder Text-Segmenten.',
     preview: (
       <div style={{ width: 240 }}>
         <SegmentedControl
@@ -60,6 +60,16 @@ const entries: { id: string; name: string; description: string; preview: ReactNo
           value="3"
           onChange={() => {}}
         />
+      </div>
+    ),
+  },
+  {
+    id: 'slider',
+    name: 'Slider',
+    description: 'Eine Auswahl aus wenigen Stufen auf einer Leiste.',
+    preview: (
+      <div style={{ width: 240 }}>
+        <Slider aria-label="Abstand" options={[{ value: '0', label: '0 px' }, { value: '8', label: '8 px' }, { value: '16', label: '16 px' }, { value: '24', label: '24 px' }]} value="16" onChange={() => {}} />
       </div>
     ),
   },

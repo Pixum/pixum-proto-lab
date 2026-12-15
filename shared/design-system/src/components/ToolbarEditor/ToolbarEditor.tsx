@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type HTMLAttributes } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type HTMLAttributes } from 'react'
 import styles from './ToolbarEditor.module.css'
 
 export type ToolbarEditorStyle = 'headline' | 'body' | 'caption'
@@ -31,14 +31,19 @@ export type ToolbarEditorProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'
  */
 export function ToolbarEditor({ value, onChange, onEdit, onDelete, className, style, ...rest }: ToolbarEditorProps) {
   const withStyles = value !== undefined && onChange !== undefined
-  const [view, setView] = useState<'actions' | 'styles'>('actions')
+  const [picked, setView] = useState<'actions' | 'styles'>('actions')
+  // Without text styles there is only the actions view, whatever was picked before (e.g. text toolbar on its styles view, then an image is selected).
+  const view = withStyles ? picked : 'actions'
+  useEffect(() => {
+    if (!withStyles) setView('actions')
+  }, [withStyles])
   const actions = useRef<HTMLDivElement>(null)
   const choices = useRef<HTMLDivElement>(null)
   // The pill is as wide as the visible view; the width is animated between the two.
   const [width, setWidth] = useState<number>()
   useLayoutEffect(() => {
     setWidth((view === 'actions' ? actions : choices).current!.offsetWidth)
-  }, [view])
+  }, [view, withStyles])
 
   return (
     <div role="toolbar" aria-label={withStyles ? 'Text' : 'Image'} className={[styles.toolbar, className].filter(Boolean).join(' ')} style={{ ...style, width }} {...rest}>

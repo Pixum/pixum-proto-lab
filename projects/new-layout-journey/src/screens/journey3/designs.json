@@ -1,0 +1,10 @@
+[
+  {"id": "basis", "name": "Basis Design", "image": "basis.png", "settings": {}},
+  {"id": "design-2", "name": "Polaroid", "image": "design-2.png", "settings": {"background": "#e7d8b3"}},
+  {"id": "design-3", "name": "Roadtrip", "image": "design-3.png", "settings": {"background": "#c5f7cb"}},
+  {"id": "design-4", "name": "Paris", "image": "design-4.png", "settings": {"gap": 0, "paddingX": 0, "paddingY": 0, "radius": 0}},
+  {"id": "design-5", "name": "Freunde", "image": "design-5.png", "settings": {}},
+  {"id": "design-6", "name": "Botanik", "image": "design-6.png", "settings": {"gap": 20, "paddingX": 0, "paddingY": 0, "radius": 60}},
+  {"id": "design-7", "name": "Geburtstag", "image": "design-7.png", "settings": {"background": "#638aa6"}},
+  {"id": "design-8", "name": "Strandurlaub", "image": "design-8.png", "settings": {}}
+]

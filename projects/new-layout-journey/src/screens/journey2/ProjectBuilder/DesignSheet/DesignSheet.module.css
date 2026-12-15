@@ -1,14 +1,34 @@
-/* Layout tab, from the Figma "interactive-bottom-sheet": variables 24px apart, label 4px above its control. */
+/* Shared by the tabs; the Layout tab is a grouped list. */
+/* The Text tab: chips, then the controls 16px below. */
 .tab {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
+}
+
+/* One grouped list (Figma "Grouped List"): rows 12px apart with a 1px separator between them. */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 -5px;
+  padding: 8px 0;
+  border-radius: 26px;
+  overflow: clip;
+}
+.variable + .variable {
+  border-top: 1px solid var(--color-outline-variant);
+  padding-top: 12px;
 }
 
 .variable {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+}
+/* The slider, inset 12px like the label. */
+.variable > :last-child {
+  width: calc(100% - 24px);
+  margin: 0 12px;
 }
 
 .labelRow {
@@ -19,25 +39,15 @@
   min-height: 24px;
 }
 
-.label,
-.labelSmall {
+.label {
   flex: 1;
   min-width: 0;
   color: var(--color-on-surface-variant);
-}
-.label {
   font-family: var(--text-callout-font-family);
   font-weight: var(--text-callout-font-weight);
   font-size: var(--text-callout-font-size);
   line-height: var(--text-callout-line-height);
   letter-spacing: var(--text-callout-letter-spacing);
-}
-.labelSmall {
-  font-family: var(--text-footnote-font-family);
-  font-weight: var(--text-footnote-font-weight);
-  font-size: var(--text-footnote-font-size);
-  line-height: var(--text-footnote-line-height);
-  letter-spacing: var(--text-footnote-letter-spacing);
 }
 
 /* Link toggle: the 24px icon from Figma, drawn in the text color. */
@@ -77,12 +87,60 @@
   flex-direction: column;
   gap: 8px;
 }
-.groupTitle {
+
+/* The Text tab's chips are one row that scrolls sideways, as in the BottomSheet header. The padding and
+   negative margin keep the focus ring of the chips from being clipped. */
+.chips {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: 4px;
+  margin: -4px;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+/* The Background tab (Figma "color"): the smart background block, a full-width divider, then the swatches. */
+.background {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.divider {
+  height: 0;
+  margin: 0 -16px;
+  border: 0;
+  border-top: 1px solid var(--color-outline-variant);
+}
+.smart {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.smartText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.smartTitle,
+.smartDescription {
   margin: 0;
+}
+.smartTitle {
   color: var(--color-on-surface);
   font-family: var(--text-subheadline-font-family);
   font-weight: var(--text-subheadline-font-weight);
   font-size: var(--text-subheadline-font-size);
   line-height: var(--text-subheadline-line-height);
   letter-spacing: var(--text-subheadline-letter-spacing);
+}
+.smartDescription {
+  color: var(--color-on-surface-variant);
+  font-family: var(--text-callout-font-family);
+  font-weight: var(--text-callout-font-weight);
+  font-size: var(--text-callout-font-size);
+  line-height: var(--text-callout-line-height);
+  letter-spacing: var(--text-callout-letter-spacing);
 }

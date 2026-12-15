@@ -1,19 +1,27 @@
+import { useState } from 'react'
+import { Chip, ChipGroup } from '@pixum/design-system'
 import { variableSchema, type TextStyleDef } from '../../../../variables/schema'
 import { TextStyleFields } from './TextStyleFields'
 import styles from './DesignSheet.module.css'
 
 const textStyles = variableSchema.filter((d): d is TextStyleDef => d.type === 'textStyle')
 
-// Text tab: the global text styles (headline, body, caption), font, size, alignment and color as in Figma.
-export function TextTab({ onPickFont }: { onPickFont: (def: TextStyleDef) => void }) {
+// Text tab: chips for the global text styles (headline, body, caption), below them font, size, alignment and color of the chosen one, as in Figma.
+export function TextTab({ initialId, onPickFont }: { initialId?: string; onPickFont: (def: TextStyleDef) => void }) {
+  const [id, setId] = useState(initialId ?? textStyles[0].id)
+  const def = textStyles.find((d) => d.id === id) ?? textStyles[0]
   return (
     <div className={styles.tab}>
-      {textStyles.map((def) => (
-        <section key={def.id} className={styles.group}>
-          <h3 className={styles.groupTitle}>{def.label}</h3>
-          <TextStyleFields def={def} onPickFont={() => onPickFont(def)} />
-        </section>
-      ))}
+      <ChipGroup aria-label="Textstil" className={styles.chips} value={id} onChange={setId}>
+        {textStyles.map((d) => (
+          <Chip key={d.id} value={d.id}>
+            {d.group}
+          </Chip>
+        ))}
+      </ChipGroup>
+      <section className={styles.group}>
+        <TextStyleFields key={def.id} def={def} onPickFont={() => onPickFont(def)} />
+      </section>
     </div>
   )
 }

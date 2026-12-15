@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
-import { Bottombar, IconButton, Navbar, Tabbar, Toast, Topbar } from '@pixum/design-system'
+import { Bottombar, Chip, ChipGroup, IconButton, Navbar, Tabbar, Toast, Topbar } from '@pixum/design-system'
 import LayoutPage from '../../../../layouts/LayoutPage'
 import type { LayoutDef, TextSlot, TextStyleName } from '../../../../layouts/types'
 import { library } from '../../../../layouts/library'
@@ -8,6 +8,7 @@ import { LayoutsSheet } from '../LayoutsSheet/LayoutsSheet'
 import { useVariables } from '../../../../variables/store'
 import { AddSheet } from './AddSheet'
 import { BackgroundSheet } from './BackgroundSheet'
+import { TextToolbar } from './TextToolbar'
 import type { Spreads } from '../spreads'
 import styles from './PageEditor.module.css'
 
@@ -18,6 +19,14 @@ const ZOOM = { duration: 300, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', fill: 'b
 const ZOOM_MARGIN = 16
 const KEYBOARD_FREE = 0.45
 const MAX_ZOOM = 4
+
+// The style chips offered while typing, as on the Design page's Text tab.
+const TEXT_STYLES: { value: TextStyleName; label: string }[] = [
+  { value: 'headline', label: 'Headline' },
+  { value: 'body', label: 'Body' },
+  { value: 'caption', label: 'Caption' },
+]
+const defaultStyle = (slot: TextSlot): TextStyleName => (slot === 'headline' || slot === 'caption' ? slot : 'body')
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -50,6 +59,21 @@ export function PageEditor({ spreads, page, onPageChange, onLayoutChange, onBack
   // A placed text selected by tapping it (it gets the toolbar), and the placed text being edited from the toolbar.
   const [selected, setSelected] = useState<TextSlot | null>(null)
   const [editSlot, setEditSlot] = useState<TextSlot>()
+  // The style picked in the chips above the keyboard for the text being typed, and the style the Design page opens on.
+  const [draftStyle, setDraftStyle] = useState<TextStyleName>('body')
+  const [designStyle, setDesignStyle] = useState<TextStyleName>()
+  const currentTexts = spreads[page >> 1][page % 2]?.texts
+  const styleOf = (slot: TextSlot) => currentTexts?.styles?.[slot] ?? defaultStyle(slot)
+  // Space the keyboard takes at the bottom, so the chips sit right above it.
+  const [keyboard, setKeyboard] = useState(0)
+  useEffect(() => {
+    const vv = window.visualViewport
+    if (!typing || !vv) return setKeyboard(0)
+    const update = () => setKeyboard(Math.max(0, window.innerHeight - vv.height - vv.offsetTop))
+    update()
+    vv.addEventListener('resize', update)
+    return () => vv.removeEventListener('resize', update)
+  }, [typing])
   // Shown for a few seconds when a layout change left texts without a block.
   const [unplacedToast, setUnplacedToast] = useState(false)
   useEffect(() => {
@@ -133,12 +157,19 @@ export function PageEditor({ spreads, page, onPageChange, onLayoutChange, onBack
                           photos={p.photos}
                           background={p.background}
                           texts={p.texts}
-                          textEdit={textMode && i * 2 + j === page ? { onCommit: (slot, value) => { endText(); if (value) onTextAdd(page, slot, value) }, onEdit: () => setTyping(true), initial: editSlot } : undefined}
+                          textEdit={textMode && i * 2 + j === page ? { onCommit: (slot, value) => { endText(); if (value) { onTextAdd(page, slot, value); onTextStyle(page, slot, draftStyle) } }, onEdit: (slot) => { setDraftStyle(defaultStyle(slot)); setTyping(true) }, initial: editSlot, style: draftStyle } : undefined}
                           textSelect={!textMode && i * 2 + j === page ? {
                             selected,
                             onSelect: setSelected,
                             onStyle: (style) => selected !== null && onTextStyle(page, selected, style),
                             onEdit: () => { setEditSlot(selected ?? undefined); setTextMode(true); setTyping(true) },
+                            toolbar: selected !== null && (
+                              <TextToolbar
+                                onEdit={() => { setDraftStyle(styleOf(selected)); setEditSlot(selected); setTextMode(true); setTyping(true) }}
+                                onFont={() => { setDesignStyle(styleOf(selected)); setDesignOpen(true) }}
+                                onDelete={() => { onTextDelete(page, selected); setSelected(null) }}
+                              />
+                            ),
                             onDelete: () => { if (selected !== null) onTextDelete(page, selected); setSelected(null) },
                           } : undefined}
                         /> : <div className={styles.empty} />}
@@ -158,6 +189,16 @@ export function PageEditor({ spreads, page, onPageChange, onLayoutChange, onBack
           </IconButton>
         </div>
       </main>
+      {typing && (
+        // Pointer down must not take the focus from the text field: its blur would save the text.
+        <div className={styles.styleBar} style={{ bottom: keyboard }} onPointerDown={(e) => e.preventDefault()}>
+          <ChipGroup aria-label="Textstil" value={draftStyle} onChange={(v) => setDraftStyle(v as TextStyleName)}>
+            {TEXT_STYLES.map((s) => (
+              <Chip key={s.value} value={s.value}>{s.label}</Chip>
+            ))}
+          </ChipGroup>
+        </div>
+      )}
       <Bottombar className={styles.bottombar}>
         <Tabbar
           type="page-editor"
@@ -176,7 +217,7 @@ export function PageEditor({ spreads, page, onPageChange, onLayoutChange, onBack
         onSettings={() => { setLayoutsOpen(false); setDesignOpen(true) }}
         onShuffle={shuffle}
       />
-      {designOpen && <DesignPage spreads={spreads} onClose={() => setDesignOpen(false)} />}
+      {designOpen && <DesignPage spreads={spreads} initialStyle={designStyle} onClose={() => { setDesignOpen(false); setDesignStyle(undefined) }} />}
       <BackgroundSheet
         open={backgroundOpen}
         onClose={() => setBackgroundOpen(false)}
