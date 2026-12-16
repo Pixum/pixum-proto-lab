@@ -220,6 +220,7 @@ export default function LayoutPage({ layout, headline = false, caption = false, 
   const captionStyle = useTextStyle('caption', background)
   const bodyStyle = useTextStyle('body', background)
   const values = useVariables((s) => s.values)
+  const vAlignOf = (slot: 'headline' | 'caption') => ({ alignItems: V_ALIGN[(values[`${styleOf(slot)}VAlign`] as keyof typeof V_ALIGN) ?? 'middle'] })
   const bodyVAlign = useVariables((s) => s.values.bodyVAlign as keyof typeof V_ALIGN)
   // The headline and caption rows exist when they hold a text, and while a slot is being picked (so they can be offered).
   const headlineText = texts?.headline ?? (headline ? 'Time for a trip' : undefined)
@@ -335,7 +336,7 @@ export default function LayoutPage({ layout, headline = false, caption = false, 
         (active === 'headline' ? (
           editorFor('headline', headlineText)
         ) : (
-          <div className={`${styles.headline} ${guides ? styles.textGuide : ''}`} style={headlineRect} {...selectable('headline')}>
+          <div className={`${styles.headline} ${guides ? styles.textGuide : ''}`} style={{ ...headlineRect, ...vAlignOf('headline') }} {...selectable('headline')}>
             <span className={styles.headlineText} style={cssOf[styleOf('headline')]}>
               {headlineText}
             </span>
@@ -346,7 +347,7 @@ export default function LayoutPage({ layout, headline = false, caption = false, 
         (active === 'caption' ? (
           editorFor('caption', captionText)
         ) : (
-          <div className={`${styles.caption} ${guides ? styles.textGuide : ''}`} style={captionRect} {...selectable('caption')}>
+          <div className={`${styles.caption} ${guides ? styles.textGuide : ''}`} style={{ ...captionRect, ...vAlignOf('caption') }} {...selectable('caption')}>
             <span className={styles.captionText} style={cssOf[styleOf('caption')]}>
               {captionText}
             </span>

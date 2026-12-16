@@ -1,65 +1,43 @@
-/* A modal over the whole screen: a scrim, with the sheet at the bottom. */
-.layer {
+/* A full page over the design page: it pushes in from the right and slides back out. Only the list scrolls. */
+.page {
   position: absolute;
   inset: 0;
-  z-index: 3; /* above the interactive sheets (z-index 2 in the page editor) */
+  z-index: 4; /* above the design page (3) */
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  background: var(--color-surface);
+  animation: push-in 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.closing {
+  pointer-events: none;
+  animation: push-out 300ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
 }
 
-.scrim {
-  position: absolute;
-  inset: 0;
-  background: var(--color-scrim);
-}
-
-.layer > :last-child {
+.topbar {
   position: relative;
 }
 
-/* Slide in from the bottom with the scrim fading in, like the interactive sheet in the design system. */
-.sheet {
-  animation: slide-in 300ms cubic-bezier(0.32, 0.72, 0, 1);
-}
-.scrim {
-  animation: fade-in 300ms cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-/* Closing: slides out and the scrim fades out; taps are ignored meanwhile. */
-.closing {
-  pointer-events: none;
-}
-.closing .sheet {
-  animation: slide-out 300ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
-}
-.closing .scrim {
-  animation: fade-out 300ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 16px 32px;
 }
 
-@keyframes slide-in {
+@keyframes push-in {
   from {
-    transform: translateY(100%);
+    transform: translateX(100%);
   }
 }
-@keyframes slide-out {
+@keyframes push-out {
   to {
-    transform: translateY(100%);
-  }
-}
-@keyframes fade-out {
-  to {
-    opacity: 0;
-  }
-}
-@keyframes fade-in {
-  from {
-    opacity: 0;
+    transform: translateX(100%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sheet,
-  .scrim {
+  .page {
     animation: none;
   }
 }

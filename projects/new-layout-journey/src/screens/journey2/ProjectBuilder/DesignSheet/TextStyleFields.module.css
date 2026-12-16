@@ -1,21 +1,69 @@
-/* Text tab controls, from the Figma "Frame 1984078290": 64px boxes, 8px apart, on surface-container. */
-.row {
+/* Text tab list, from the Figma "Item list": rows of 56px with a title and the control on the right, a divider between rows. */
+.list {
   display: flex;
-  gap: 8px;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 0;
 }
-
-.box {
+.row {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   box-sizing: border-box;
-  height: 64px;
-  border-radius: var(--border-radius-sm);
-  background: var(--color-surface-container);
+  width: 100%;
+  min-height: 56px;
+  margin: 0;
+  padding: 8px 16px 8px 8px;
+  border: 0;
+  background: none;
   color: var(--color-on-surface);
+  text-align: left;
   font-family: var(--text-body-font-family);
   font-weight: var(--text-body-font-weight);
   font-size: var(--text-body-font-size);
   line-height: var(--text-body-line-height);
   letter-spacing: var(--text-body-letter-spacing);
+}
+.row + .row::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  border-top: var(--border-width-thin) solid var(--color-outline-variant);
+}
+.action {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.action:focus-visible,
+.action:has(:focus-visible) {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: -2px;
+}
+.title {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  font-family: var(--text-subheadline-font-family);
+  font-weight: var(--text-subheadline-font-weight);
+  font-size: var(--text-subheadline-font-size);
+  line-height: var(--text-subheadline-line-height);
+  letter-spacing: var(--text-subheadline-letter-spacing);
+}
+.control {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  height: 44px;
+}
+/* The project's own 16 px stroke icons, scaled to 24 px. */
+.control svg {
+  width: 24px;
+  height: 24px;
 }
 
 .icon {
@@ -32,12 +80,6 @@
   mask-size: contain;
 }
 
-/* The project's own 16 px stroke icons, scaled to 24 px. */
-.segment svg {
-  width: 24px;
-  height: 24px;
-}
-
 /* An invisible native control covering its box. */
 .overlay {
   position: absolute;
@@ -50,37 +92,8 @@
   opacity: 0;
   cursor: pointer;
 }
-.fontField:focus-visible {
-  outline: 2px solid var(--color-primary-fixed);
-  outline-offset: 2px;
-}
-.colorField:has(:focus-visible) {
-  outline: 2px solid var(--color-primary-fixed);
-  outline-offset: 2px;
-}
-
-.fontField {
-  display: flex;
-  margin: 0;
-  border: 0;
-  text-align: left;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  flex: 1;
-  align-items: center;
-  justify-content: space-between;
-  min-width: 0;
-  padding: 12px 16px;
-}
-
 .stepper {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 16px;
+  gap: 12px;
 }
 .step {
   display: block;
@@ -125,46 +138,6 @@
   color: var(--color-on-surface-variant);
 }
 
-.alignment {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  min-width: 0;
-  padding: 8px;
-}
-.segment {
-  display: flex;
-  flex: 1 1 0;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  min-width: 0;
-  height: 48px;
-  margin: 0;
-  padding: 4px;
-  border: var(--border-width-medium) solid transparent;
-  border-radius: var(--border-radius-2xs);
-  background: none;
-  color: var(--color-on-surface);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.selected {
-  border-color: var(--color-primary-fixed);
-  color: var(--color-on-primary-container);
-}
-.segment:focus-visible {
-  outline: 2px solid var(--color-primary-fixed);
-  outline-offset: 2px;
-}
-
-.colorField {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 110px;
-}
 .colorIcon {
   position: relative;
   display: block;

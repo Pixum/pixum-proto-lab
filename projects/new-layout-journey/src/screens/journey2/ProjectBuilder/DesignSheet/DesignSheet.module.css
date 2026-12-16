@@ -100,6 +100,22 @@
 .chips::-webkit-scrollbar {
   display: none;
 }
+/* The chips as in the Figma Text tab: pills, 4px apart, hairline border also when selected, at least 80px wide. Local to this tab. */
+.chips {
+  gap: 4px;
+}
+.chips [role='radio'] {
+  min-width: 80px;
+  height: auto;
+  padding: 8px calc(12px - var(--border-width-hairline));
+  border: var(--border-width-hairline) solid var(--color-outline-variant);
+  border-radius: var(--border-radius-full);
+  background-color: transparent;
+}
+.chips [role='radio'][aria-checked='true'] {
+  padding-left: calc(10px - var(--border-width-hairline));
+  background-color: var(--color-surface-container-high);
+}
 
 /* The Background tab (Figma "color"): the smart background block, a full-width divider, then the swatches. */
 .background {
