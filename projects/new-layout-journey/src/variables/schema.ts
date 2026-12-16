@@ -45,7 +45,7 @@ export type TextStyleDef = Base & {
     lineHeight: number // times the font size
     letterSpacing: number // px
     align: TextAlign
-    valign?: VAlign // only for styles in a box with room to spare (Body): adds <prefix>VAlign
+    valign?: VAlign // vertical position in the text box: adds <prefix>VAlign
   }
 }
 
@@ -100,7 +100,7 @@ export const variableSchema: AnyVariableDef[] = [
     group: 'Headline',
     type: 'textStyle',
     prefix: 'headline',
-    default: { font: 'Inter', size: 64, weight: 800, color: '#111111', lineHeight: 0.95, letterSpacing: -0.4, align: 'left' },
+    default: { font: 'Inter', size: 64, weight: 800, color: '#111111', lineHeight: 0.95, letterSpacing: -0.4, align: 'left', valign: 'middle' },
   },
   {
     id: 'body',
@@ -116,7 +116,7 @@ export const variableSchema: AnyVariableDef[] = [
     group: 'Caption',
     type: 'textStyle',
     prefix: 'caption',
-    default: { font: 'Inter', size: 16, weight: 400, color: '#262626', lineHeight: 1.4, letterSpacing: 0, align: 'center' },
+    default: { font: 'Inter', size: 16, weight: 400, color: '#262626', lineHeight: 1.4, letterSpacing: 0, align: 'center', valign: 'middle' },
   },
 ]
 

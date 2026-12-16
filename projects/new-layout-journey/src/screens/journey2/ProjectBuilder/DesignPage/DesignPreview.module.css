@@ -30,6 +30,7 @@
 }
 
 .textPage {
+  --color-placeholder: var(--color-surface-container-high); /* no photos: light blue blocks */
   flex: none;
   height: 188px;
   margin: 0 auto;

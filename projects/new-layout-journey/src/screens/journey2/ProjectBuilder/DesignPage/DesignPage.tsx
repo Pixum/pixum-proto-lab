@@ -26,6 +26,7 @@ export function DesignPage({ spreads, initialStyle, onClose }: { spreads: Spread
   const [tab, setTab] = useState(initialStyle ? 'text' : 'layout')
   const background = useVariables((s) => s.values.background as string)
   const setValue = useVariables((s) => s.setValue)
+  const [textStyle, setTextStyle] = useState<TextStyleName>(initialStyle ?? 'headline') // the chosen text style: the Text tab and the preview follow it
   const [fontFor, setFontFor] = useState<TextStyleDef | null>(null) // the text style whose font is being chosen
   const [closing, setClosing] = useState(false)
   // Slides out first and calls `onClose` when that ends (at once with reduced motion).
@@ -38,10 +39,10 @@ export function DesignPage({ spreads, initialStyle, onClose }: { spreads: Spread
       <div className={styles.tabs}>
         <SegmentedControl aria-label="Design-Einstellungen" options={TABS} value={tab} onChange={setTab} />
       </div>
-      <DesignPreview spreads={spreads} text={tab === 'text'} />
+      <DesignPreview spreads={spreads} text={tab === 'text'} textStyle={textStyle} />
       <div className={styles.controls}>
         {tab === 'layout' && <LayoutTab />}
-        {tab === 'text' && <TextTab spreads={spreads} initialId={initialStyle} onPickFont={setFontFor} />}
+        {tab === 'text' && <TextTab spreads={spreads} id={textStyle} onChange={setTextStyle} onPickFont={setFontFor} />}
         {tab === 'background' && (
           <div className={sheetStyles.background}>
             <SmartBackground />
