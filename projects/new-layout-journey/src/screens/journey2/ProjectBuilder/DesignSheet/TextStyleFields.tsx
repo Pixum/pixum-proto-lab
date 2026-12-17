@@ -45,7 +45,7 @@ function CycleRow<T extends string>({ title, label, options, value, onChange }: 
 const { min, max } = TEXT_STYLE_RANGES.size
 
 // The size scale of word processors (Google Docs), within the allowed range. Typing allows any size in between.
-const SCALE = [8, 9, 10, 11, 12, 14, 18, 24, 30, 36, 48, 60, 72]
+const SCALE = [8, 9, 10, 11, 12, 14, 18, 24, 30, 36, 48, 60, 72, 84, 96, 120]
 
 // The Text tab list from Figma for one text style: font, size, color and alignment.
 // The font field opens the font sheet (onPickFont).
@@ -103,6 +103,7 @@ export function TextStyleFields({ def, onPickFont }: { def: TextStyleDef; onPick
               pattern="[0-9]*"
               aria-label={`${def.label} Schriftgröße in pt`}
               value={typed ?? String(size)}
+              style={{ width: `${Math.max(2, (typed ?? String(size)).length)}ch` }}
               onFocus={(e) => { setTyped(String(size)); setOpen(true); e.currentTarget.select() }}
               onClick={() => setOpen(true)}
               onChange={(e) => setTyped(e.target.value.replace(/\D/g, ''))}

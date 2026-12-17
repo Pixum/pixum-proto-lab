@@ -9,8 +9,8 @@ import styles from './DesignSheet.module.css'
 const options = (key: string, what: string): SliderOption[] => choiceOptions[key].map((v) => ({ value: String(v), label: `${what} ${v} px` }))
 
 const MARGIN = options('paddingX', 'Seitenrand')
-const MARGIN_TOP = options('paddingY', 'Rand oben und unten')
-const MARGIN_SIDES = options('paddingX', 'Rand links und rechts')
+const MARGIN_TOP = options('paddingY', 'Seitenrand oben und unten')
+const MARGIN_SIDES = options('paddingX', 'Seitenrand links und rechts')
 const GAP = options('gap', 'Abstand')
 const CORNERS = options('radius', 'Eckenradius')
 
@@ -61,11 +61,11 @@ export function LayoutTab() {
         </Variable>
       ) : (
         <>
-          <Variable label="Rand oben und unten" action={linkButton}>
-            <Slider aria-label="Rand oben und unten" options={MARGIN_TOP} value={String(paddingY)} onChange={(v) => setValue('paddingY', Number(v))} />
+          <Variable label="Seitenrand oben und unten" action={linkButton}>
+            <Slider aria-label="Seitenrand oben und unten" options={MARGIN_TOP} value={String(paddingY)} onChange={(v) => setValue('paddingY', Number(v))} />
           </Variable>
-          <Variable label="Rand links und rechts">
-            <Slider aria-label="Rand links und rechts" options={MARGIN_SIDES} value={String(paddingX)} onChange={(v) => setValue('paddingX', Number(v))} />
+          <Variable label="Seitenrand links und rechts">
+            <Slider aria-label="Seitenrand links und rechts" options={MARGIN_SIDES} value={String(paddingX)} onChange={(v) => setValue('paddingX', Number(v))} />
           </Variable>
         </>
       )}

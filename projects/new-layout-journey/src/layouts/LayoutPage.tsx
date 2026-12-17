@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ToolbarEditor } from '@pixum/design-system'
-import { blockRect, CAPTION_ROWS, GRID_COLUMNS, gridLines, HEADLINE_ROWS, rowCount, type PageSize } from './geometry'
+import { blockRect, CAPTION_ROWS, edgeRect, gridLines, HEADLINE_ROWS, rowCount, type PageSize } from './geometry'
 import { useVariables } from '../variables/store'
 import { useLayoutSettings } from './useLayoutSettings'
 import { useTextStyle } from './useTextStyle'
@@ -233,9 +233,9 @@ export default function LayoutPage({ layout, headline = false, caption = false, 
   const rowOffset = showHeadline ? HEADLINE_ROWS : 0
   const rectOf = (slot: TextSlot) =>
     slot === 'headline'
-      ? blockRect({ col: 1, row: 1, colSpan: GRID_COLUMNS, rowSpan: HEADLINE_ROWS }, settings, rows)
+      ? edgeRect('top', HEADLINE_ROWS, settings, rows)
       : slot === 'caption'
-        ? blockRect({ col: 1, row: rows - CAPTION_ROWS + 1, colSpan: GRID_COLUMNS, rowSpan: CAPTION_ROWS }, settings, rows)
+        ? edgeRect('bottom', CAPTION_ROWS, settings, rows)
         : blockRect(layout.elements[slot], settings, rows, rowOffset)
   const headlineRect = percentStyle(rectOf('headline'), page)
   const captionRect = percentStyle(rectOf('caption'), page)

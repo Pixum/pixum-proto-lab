@@ -44,6 +44,16 @@ export function gridLines(s: GridSettings, rows: number) {
   }
 }
 
+// Headline/caption box: columns as in the grid, but it grows outwards to `gap` from the page's top (or bottom)
+// edge instead of stopping at the padding. The inner edge is where the grid block would end.
+export function edgeRect(edge: 'top' | 'bottom', rowSpan: number, s: GridSettings, rows: number) {
+  const row = edge === 'top' ? 1 : rows - rowSpan + 1
+  const b = blockRect({ col: 1, row, colSpan: GRID_COLUMNS, rowSpan }, s, rows)
+  const top = edge === 'top' ? s.gap : b.top
+  const bottom = edge === 'top' ? b.top + b.height : s.page.height - s.gap
+  return { left: b.left, width: b.width, top, height: Math.max(0, bottom - top) }
+}
+
 // Position and size of a grid block on the reference page, in px.
 // `rowOffset` shifts the block down (the layout's rows start below a headline).
 export function blockRect(block: GridBlock, s: GridSettings, rows: number, rowOffset = 0) {

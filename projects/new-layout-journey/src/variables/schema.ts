@@ -66,7 +66,7 @@ export const FONT_FAMILIES = Object.keys(FONT_WEIGHTS)
 
 // Allowed values of a text style.
 export const TEXT_STYLE_RANGES = {
-  size: { min: 8, max: 72, step: 1 },
+  size: { min: 8, max: 120, step: 1 },
   lineHeight: { min: 0.8, max: 2.4, step: 0.05 },
   letterSpacing: { min: -2, max: 10, step: 0.1 },
 }
