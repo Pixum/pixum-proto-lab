@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import tassen from './assets/tassen.jpg'
-import { ActionBar, ActionBarIcon, ActionSheet, Alert, BottomBarIcon, BottomSheet, Button, Checkbox, Chip, Flag, FolderThumbnail, IconButton, ImageLabel, ImagePicker, InlineTip, List, ListItem, ListRow, Navbar, PhotoFolder, ProductTile, Radio, SearchBar, SegmentedControl, SelectionPreview, Slider, SingleChoiceItem, SourceBar, Stepper, Switch, Tabbar, TextField, Toast, ToolbarEditor } from '@pixum/design-system'
+import { ActionBar, ActionBarIcon, ActionSheet, Alert, BottomBarIcon, BottomSheet, Button, Checkbox, Chip, Flag, FolderThumbnail, IconButton, ImageLabel, ImagePicker, InlineTip, List, ListItem, ListRow, Navbar, PhotoFolder, ProductTile, Radio, SearchBar, SegmentedControl, SelectionPreview, Slider, SingleChoiceItem, SourceBar, Stepper, Switch, Tabbar, TextField, Toast, ToolbarEditor, ToolbarZoom } from '@pixum/design-system'
 
 import margin1 from './assets/margin-1.svg'
 import margin3 from './assets/margin-3.svg'
@@ -78,6 +78,12 @@ const entries: { id: string; name: string; description: string; preview: ReactNo
     name: 'Editor-Toolbar',
     description: 'Schwebende Toolbar für das ausgewählte Element: Textstil, Bearbeiten, Löschen.',
     preview: <ToolbarEditor value="body" onChange={() => {}} onEdit={() => {}} onDelete={() => {}} />,
+  },
+  {
+    id: 'toolbar-zoom',
+    name: 'Zoom-Toolbar',
+    description: 'Schwebende Toolbar mit Zoom-Buttons (Plus und Minus), je Button deaktivierbar.',
+    preview: <ToolbarZoom onZoomIn={() => {}} onZoomOut={() => {}} zoomInDisabled />,
   },
   {
     id: 'checkbox',
