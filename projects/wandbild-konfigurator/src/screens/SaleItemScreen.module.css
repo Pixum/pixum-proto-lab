@@ -1,0 +1,51 @@
+.screen {
+  position: relative;
+  min-height: 100dvh;
+}
+
+/* Top padding = Figma "top-bar-padding" (105px: status bar 54 + navbar 48 + 3) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 51px 16px 64px;
+  list-style: none;
+}
+
+.topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Desktop frame: the simulated status bar (54px) overlays the screen. */
+@media (min-width: 600px) {
+  .screen {
+    min-height: min(844px, 100dvh);
+  }
+
+  .grid {
+    padding-top: 105px;
+  }
+
+  .topbar {
+    padding-top: 54px;
+  }
+}
+
+/* Figma shows the navbar without the translucent pill behind the back button. */
+.topbar :global([class*='_pill_']) {
+  background: none;
+  box-shadow: none;
+}
+
+/* Figma shows the artwork whole and inset on a light square (radius md), not cropped like the shared small tile.
+   Prototype-only override of ProductTile; percentages are Figma's 22% / 11% insets. */
+.grid :global([class*='_image_']) {
+  box-sizing: border-box;
+  padding: 11% 22%;
+  object-fit: contain;
+  border-radius: var(--border-radius-md);
+  background-color: var(--color-surface-container);
+}

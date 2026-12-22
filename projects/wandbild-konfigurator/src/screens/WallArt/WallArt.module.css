@@ -1,0 +1,29 @@
+.wallArt {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  touch-action: none;
+  cursor: grab;
+}
+
+.wallArt.selected {
+  /* The toolbar is a child of the wall art, so the selected one is raised above the others to keep its toolbar on top. */
+  z-index: 1;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+/* Centered above the selected wall art, its bottom 12px above the top edge. */
+.toolbar {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: max-content;
+  margin-bottom: 12px;
+  transform: translateX(-50%);
+  cursor: default;
+}

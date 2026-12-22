@@ -1,0 +1,68 @@
+.screen {
+  position: relative;
+  isolation: isolate; /* the z-indexes below stay inside the screen, under the frame's status bar */
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Desktop frame: the simulated status bar (54px, see PhoneFrame.module.css) overlays the screen. */
+@media (min-width: 600px) {
+  .screen {
+    height: min(844px, 100dvh);
+  }
+
+  .topbar {
+    padding-top: 54px;
+  }
+}
+
+.room {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pannable {
+  cursor: grab;
+  touch-action: none;
+}
+
+.image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none; /* size and position are set inline: the whole photo, centered and moved */
+  user-select: none;
+}
+
+/* Figma: 8px from the left, 8px above the bottombar. After the wall art in the DOM, so it is above it. */
+.zoom {
+  position: absolute;
+  z-index: 1;
+  left: 8px;
+  bottom: 8px;
+}
+
+.topbar {
+  position: absolute;
+  z-index: 2; /* above the wall art and the zoom toolbar (z-index 1) */
+  top: 0;
+  left: 0;
+  pointer-events: none; /* the wall under the bar can be dragged; its buttons stay tappable */
+}
+
+.topbar button {
+  pointer-events: auto;
+}
+
+/* The link in the navbar has no underline and is dark.
+   Prototype-only override of the shared Navbar/Button look (matches their hashed CSS-module class names). */
+.topbar :global([class*='_link_']) {
+  border-bottom: 0;
+  /* The actions pill adds 6px: 10 + 6 = 16px, like the "Fertig" pill in the page editor. */
+  padding: 0 10px;
+  color: var(--color-on-surface);
+}
