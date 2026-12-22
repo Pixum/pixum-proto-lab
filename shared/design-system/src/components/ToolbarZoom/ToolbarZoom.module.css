@@ -1,0 +1,68 @@
+/* Toolbar zoom, from the Figma "toolbar-zoo" (48 x 100: two 48px icon buttons, 2px padding above and below).
+   Pressed = :active, focused = :focus-visible. Figma defines no hover state. */
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 48px;
+  padding: calc(2px - var(--border-width-hairline)) 0; /* Figma draws the border inside the 100px */
+  border: var(--border-width-hairline) solid var(--color-outline-variant);
+  border-radius: var(--border-radius-xl);
+  background-color: var(--color-surface-container);
+  box-shadow: var(--elevation-2);
+}
+
+.button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--border-radius-full);
+  background: none;
+  color: var(--color-on-surface);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-primary-fixed);
+  outline-offset: -2px;
+}
+
+.button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* The Figma SVGs, colored by the text color */
+.icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.add {
+  -webkit-mask-image: url('../../icons/add.svg');
+  mask-image: url('../../icons/add.svg');
+}
+
+.remove {
+  -webkit-mask-image: url('../../icons/remove.svg');
+  mask-image: url('../../icons/remove.svg');
+}

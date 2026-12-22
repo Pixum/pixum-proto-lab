@@ -1,0 +1,40 @@
+.screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  height: 100dvh;
+  /* Figma: 110px from the top (status bar 54 + navbar 48 + 8), image area down to 65px above the bottom */
+  padding: 56px 16px 65px;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.bottombar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+/* Desktop frame: the simulated status bar (54px) overlays the screen. */
+@media (min-width: 600px) {
+  .screen {
+    height: min(844px, 100dvh);
+    padding-top: 110px;
+  }
+
+  .topbar {
+    padding-top: 54px;
+  }
+}

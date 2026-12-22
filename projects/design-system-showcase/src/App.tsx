@@ -4,7 +4,7 @@ import fotobuch from './assets/fotobuch.jpg'
 import tassen from './assets/tassen.jpg'
 import thumbBack from './assets/thumb-back.jpg'
 import thumbFront from './assets/thumb-front.jpg'
-import { ActionBar, ActionBarIcon, ActionSheet, Alert, BottomBarIcon, Bottombar, BottomSheet, Button, Checkbox, Chip, ChipGroup, Flag, FolderThumbnail, IconButton, ImageLabel, ImagePicker, InlineTip, List, ListItem, ListRow, Navbar, PhotoFolder, ProductTile, Radio, SearchBar, SegmentedControl, SelectionPreview, Slider, SingleChoiceItem, SourceBar, SourceBarIcon, Stepper, Switch, Tabbar, TextField, Toast, ToolbarEditor, Topbar, type SourceVariant, type ToolbarEditorStyle } from '@pixum/design-system'
+import { ActionBar, ActionBarIcon, ActionSheet, Alert, BottomBarIcon, Bottombar, BottomSheet, Button, Checkbox, Chip, ChipGroup, Flag, FolderThumbnail, IconButton, ImageLabel, ImagePicker, InlineTip, List, ListItem, ListRow, Navbar, PhotoFolder, ProductTile, Radio, SearchBar, SegmentedControl, SelectionPreview, Slider, SingleChoiceItem, SourceBar, SourceBarIcon, Stepper, Switch, Tabbar, TextField, Toast, ToolbarEditor, ToolbarZoom, Topbar, type SourceVariant, type ToolbarEditorStyle } from '@pixum/design-system'
 import margin1 from './assets/margin-1.svg'
 import shuffle from './assets/shuffle.svg'
 import tune from './assets/tune.svg'
@@ -256,6 +256,31 @@ export function App() {
         <div className="row">
           <small>Without onEdit (cliparts): delete only</small>
           <ToolbarEditor onDelete={() => {}} />
+        </div>
+      </section>
+      <section id="toolbar-zoom">
+        <div className="section-head">
+          <h2>Toolbar zoom</h2>
+          <Button size="link" href="#overview">Back to overview</Button>
+        </div>
+        <p className="note">
+          Floating contextual toolbar with the zoom buttons. Each button can be disabled (dimmed to 30%), e.g. at the maximum or minimum
+          zoom. The container positions it.
+        </p>
+
+        <div className="row">
+          <small>Default</small>
+          <ToolbarZoom onZoomIn={() => {}} onZoomOut={() => {}} />
+        </div>
+
+        <div className="row">
+          <small>Zoom in disabled (as in Figma)</small>
+          <ToolbarZoom onZoomIn={() => {}} onZoomOut={() => {}} zoomInDisabled />
+        </div>
+
+        <div className="row">
+          <small>Zoom out disabled</small>
+          <ToolbarZoom onZoomIn={() => {}} onZoomOut={() => {}} zoomOutDisabled />
         </div>
       </section>
       <section id="checkbox">
